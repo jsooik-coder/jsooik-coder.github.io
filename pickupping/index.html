@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>픽업핑</title>
+<style>
+  :root{color-scheme:light}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:linear-gradient(135deg,#7C4DFF,#FF4D8D);padding:24px}
+  .card{background:#fff;border-radius:32px;padding:32px 24px;max-width:380px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+  .emoji{font-size:64px;line-height:1}
+  h1{margin:14px 0 6px;font-size:22px;color:#3B3470}
+  p{margin:0 0 22px;color:#7C6FC4;font-size:15px;line-height:1.5}
+  a.btn{display:block;background:#7C4DFF;color:#fff;text-decoration:none;font-weight:800;font-size:20px;padding:18px;border-radius:26px}
+  a.btn:active{transform:scale(.97)}
+  small{display:block;margin-top:16px;color:#9a93c9;font-size:12px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="emoji" id="emoji">📍</div>
+  <h1 id="title">픽업핑 · 호출 떴다 👀</h1>
+  <p id="sub">10분만 위치 열면 끝~ 언제든 끌 수 있음 ✌️</p>
+  <a class="btn" id="btn" href="#">📍 눌러서 ㄱㄱ</a>
+  <small id="note">앱이 안 열리면 위 버튼을 한 번 더 눌러줘!</small>
+</div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var from = q.get("from") === "daughter" ? "daughter" : "dad";
+  var T = {
+    dad:{emoji:"🚗", title:"📍 픽업핑 · 아빠 호출 떴다 👀", sub:"10분만 위치 열면 끝~ 언제든 끌 수 있음 ✌️", btn:"🚗 아빠가 부르네?? 누르면 ㄱㄱ"},
+    daughter:{emoji:"🚌", title:"📍 픽업핑 · 딸이 콕 찔렀어 👀", sub:"10분만 위치 열면 픽업 준비 끝~ ✨", btn:"🚌 딸 출발각?? 누르면 ㄱㄱ"}
+  }[from];
+  document.getElementById("emoji").textContent = T.emoji;
+  document.getElementById("title").textContent = T.title;
+  document.getElementById("sub").textContent = T.sub;
+  var btn = document.getElementById("btn");
+  btn.textContent = T.btn;
+  var isAndroid = /android/i.test(navigator.userAgent);
+  var url = "intent://jsooik-coder.github.io/pickupping/?from=" + from +
+            "#Intent;scheme=https;package=com.family.pickup;end";
+  if (isAndroid) {
+    btn.href = url;
+    setTimeout(function(){ location.href = url; }, 500);
+  } else {
+    btn.removeAttribute("href");
+    document.getElementById("note").textContent = "안드로이드 폰에서 눌러줘! 🙏";
+  }
+})();
+</script>
+</body>
+</html>
