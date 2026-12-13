@@ -29,10 +29,16 @@
 (function(){
   var q = new URLSearchParams(location.search);
   var from = q.get("from") === "daughter" ? "daughter" : "dad";
-  var T = {
-    dad:{emoji:"🚗", title:"📍 픽업핑 · 아빠 호출 떴다 👀", sub:"10분만 위치 열면 끝~ 언제든 끌 수 있음 ✌️", btn:"🚗 아빠가 부르네?? 누르면 ㄱㄱ"},
-    daughter:{emoji:"🚌", title:"📍 픽업핑 · 딸이 콕 찔렀어 👀", sub:"10분만 위치 열면 픽업 준비 끝~ ✨", btn:"🚌 딸 출발각?? 누르면 ㄱㄱ"}
-  }[from];
+  var reqId = q.get("reqId") || "";
+  var name = (q.get("n") || (from === "dad" ? "아빠" : "딸")).slice(0, 8);
+  var couple = (name === "남푠" || name === "어부인");
+  var T = from === "dad"
+    ? {emoji:"🚗", title:"📍 픽업핑 · " + name + " 호출 떴다 👀",
+       sub: couple ? "30분만 위치 열면 모시러 가요~ 언제든 끌 수 있음 ✌️" : "30분만 위치 열면 끝~ 만나면 자동으로 꺼져 ✌️",
+       btn: couple ? "🚗 " + name + "님이 모시러 온대요 · 누르면 ㄱㄱ" : "🚗 " + name + " 호출! 누르면 ㄱㄱ"}
+    : {emoji:"🚌", title:"📍 픽업핑 · " + name + " 콕 찔렀어 👀",
+       sub: couple ? "30분만 위치 열면 데리러 와줄 수 있어요 ✨" : "30분만 위치 열면 픽업 준비 끝~ ✨",
+       btn: couple ? "🚌 " + name + "님이 모시러 오래요 · 누르면 ㄱㄱ" : "🚌 " + name + " 출발각?? 누르면 ㄱㄱ"};
   document.getElementById("emoji").textContent = T.emoji;
   document.getElementById("title").textContent = T.title;
   document.getElementById("sub").textContent = T.sub;
@@ -40,6 +46,8 @@
   btn.textContent = T.btn;
   var isAndroid = /android/i.test(navigator.userAgent);
   var url = "intent://jsooik-coder.github.io/pickupping/?from=" + from +
+            (reqId ? "&reqId=" + encodeURIComponent(reqId) : "") +
+            "&n=" + encodeURIComponent(name) +
             "#Intent;scheme=https;package=com.family.pickup;end";
   if (isAndroid) {
     btn.href = url;
