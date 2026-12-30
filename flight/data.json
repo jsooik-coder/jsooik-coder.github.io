@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-30 21:25 KST",
+ "updated_at": "2026-12-30 22:20 KST",
  "active_trip": "ICN-LIS-2027-04-06",
  "routes": [
   {
@@ -1255,6 +1255,186 @@
     }
    ],
    "note": "6월 일요일 출발 KLM 자체편 기준 4,742,600원(가는편 Standard 2,611,000 + 귀국 Standard 2,131,600). 가는편 Light 2,365,400원, Flex 2,955,400원, 6/22 귀국 KLM 12:00(AMS 6h00)도 2,131,600원. 같은 날 최저 운임은 가는편 AF 12:25(CDG 11h45) 2,222,400원, KE+KLM 11:55(AMS 1h55) 2,495,200원(3석) · 귀국 AF 05:35(CDG 6h15) 1,366,600원, AF 09:50(CDG 2h00) 1,402,400원, KLM+AF 05:00(AMS 3h30+CDG 1h45) 1,493,000원, Transavia+KLM 09:20(AMS 8h30) 1,584,600원, KLM+AF 05:00(1h55+3h15) 1,650,400원(3석). KLM 자체편 좌석 경고 없음."
+  },
+  {
+   "id": "sas-openjaw-lis-in-opo-out-0406-0415",
+   "region": "eu",
+   "month": "4",
+   "departDay": "화",
+   "airline": "SAS",
+   "title": "SAS 오픈조 · 리스본 in / 포르투 out",
+   "route": "ICN→LIS / OPO→ICN · 오픈조 (리스본 in / 포르투 out)",
+   "dates": "4/6(화)~4/15(목)",
+   "nights": "9박 10일",
+   "total": 2135600,
+   "diff": null,
+   "hub": "CPH",
+   "outLayover": "7시간 15분",
+   "inLayover": "미확인",
+   "transfer": "✓ 통합 발권 · 수하물 연결 (자가환승 아님)",
+   "transferWarn": false,
+   "outTime": "23:30 ICN → 16:10+1 LIS (24h40)",
+   "inTime": "11:50 OPO → 18:35+1 ICN (22h45)",
+   "outLegs": [
+    "SK988 · 4/6(화) 23:30 ICN → 4/7(수) 05:55 CPH (13h25)",
+    "↳ CPH 환승 7시간 15분",
+    "SK2801 · 4/7(수) 13:10 CPH → 4/7(수) 16:10 LIS (4h00)"
+   ],
+   "inLegs": [
+    "SK2774 · 4/15(목) 11:50 OPO → CPH (CPH 도착 시각·환승시간 미확인)",
+    "↳ CPH 환승 시간 미확인",
+    "SK987 · 4/15(목) 23:55 CPH → 4/16(금) 18:35 ICN (11h40)"
+   ],
+   "tags": [
+    {
+     "text": "오픈조 · 리스본 in / 포르투 out",
+     "cls": "ok"
+    },
+    {
+     "text": "역대 최저!",
+     "cls": "down"
+    },
+    {
+     "text": "오픈조 · 잔여 2석 주의",
+     "cls": "warn"
+    }
+   ],
+   "note": "오픈조(다구간) · 통합 발권(자가환승 아님) · 위탁 23kg 포함. 역대 최저! 성인 2인 Standard 총액 2,135,600원(세금 포함 841,000원 · 가는편 STANDARD 634,000/인 잔여 2석, 오는편 433,800/인). 가는편 SK988 23:30 ICN → CPH → 16:10+1 LIS 24h40(첫날 16:10 도착이라 반나절 손실), 오는편 SK2774 OPO 11:50 → CPH → 18:35+1 ICN 22h45. CPH 환승 세부 시간은 가는편 7h15만 같은 시각·같은 도착편 왕복 조회(4/6~14) 기준으로 확인, 오는편은 미확인. (flysas.com/kr-ko 다구간 조회 · 2026-12-30 22:13 KST · 예약·결제 없음)"
+  },
+  {
+   "id": "sas-openjaw-opo-in-lis-out-0406-0415",
+   "region": "eu",
+   "month": "4",
+   "departDay": "화",
+   "airline": "SAS",
+   "title": "SAS 오픈조 · 포르투 in / 리스본 out",
+   "route": "ICN→OPO / LIS→ICN · 오픈조 (포르투 in / 리스본 out)",
+   "dates": "4/6(화)~4/15(목)",
+   "nights": "9박 10일",
+   "total": 2243200,
+   "diff": null,
+   "hub": "CPH",
+   "outLayover": "미확인",
+   "inLayover": "7시간 05분",
+   "transfer": "✓ 통합 발권 · TAP 공동운항",
+   "transferWarn": false,
+   "outTime": "23:30 ICN → 11:00+1 OPO (19h30)",
+   "inTime": "12:10 LIS → 18:35+1 ICN (22h25)",
+   "outLegs": [
+    "SK988 · 4/6(화) 23:30 ICN → CPH (CPH 도착 시각 미확인)",
+    "↳ CPH 환승 시간 미확인 (총 19h30)",
+    "SAS · 4/7(수) CPH → 11:00 OPO (편명·출발 시각 미확인)"
+   ],
+   "inLegs": [
+    "SK8906/TP754 · 4/15(목) 12:10 LIS → CPH (TAP Portugal 공동운항 · CPH 도착 시각 미확인)",
+    "↳ CPH 환승 7시간 05분",
+    "SK987 · 4/15(목) 23:55 CPH → 4/16(금) 18:35 ICN (11h40)"
+   ],
+   "tags": [
+    {
+     "text": "오픈조 · 포르투 in / 리스본 out",
+     "cls": "ok"
+    },
+    {
+     "text": "TAP 공동운항",
+     "cls": ""
+    },
+    {
+     "text": "CPH 환승시간 일부 미확인",
+     "cls": "warn"
+    }
+   ],
+   "note": "오픈조(다구간) · 통합 발권 · 오는편 TAP Portugal 공동운항(SK8906/TP754). 성인 2인 Standard 총액 2,243,200원(세금 포함 859,400원 · 가는편 STANDARD 556,300/인 잔여 4석, 오는편 565,300/인 잔여 7석 · 오는편은 LIGHT 없음). 가는편 SK988 23:30 ICN → CPH → 11:00+1 OPO 19h30, 오는편 LIS 12:10 → CPH → 18:35+1 ICN 22h25. CPH 환승 세부 시간은 오는편 7h05만 같은 날짜·같은 시각의 왕복 4/15 조회와 동일 일정 기준으로 확인, 가는편은 미확인. TAP 구간은 수하물·기내 서비스 규정이 다를 수 있음. (flysas.com/kr-ko 다구간 조회 · 2026-12-30 22:14 KST · 예약·결제 없음)"
+  },
+  {
+   "id": "klm-openjaw-lis-in-opo-out-0406-0415",
+   "region": "eu",
+   "month": "4",
+   "departDay": "화",
+   "airline": "KLM",
+   "title": "KLM 오픈조 · 리스본 in / 포르투 out",
+   "route": "ICN→LIS / OPO→ICN · 오픈조 (리스본 in / 포르투 out)",
+   "dates": "4/6(화)~4/15(목)",
+   "nights": "9박 10일",
+   "total": 2521200,
+   "diff": null,
+   "hub": "AMS",
+   "outLayover": "3시간 40분",
+   "inLayover": "1시간 55분",
+   "transfer": "✓ 통합 발권 · 수하물 연결 (자가환승 아님)",
+   "transferWarn": false,
+   "outTime": "22:25 ICN → 10:55+1 LIS (20h30)",
+   "inTime": "16:20 OPO → 16:25+1 ICN (16h05)",
+   "outLegs": [
+    "KL0856 · 4/6(화) 22:25 ICN → 4/7(수) 05:10 AMS (13h45)",
+    "↳ AMS 환승 3시간 40분",
+    "KL1579 · 4/7(수) 08:50 AMS → 4/7(수) 10:55 LIS (3h05)"
+   ],
+   "inLegs": [
+    "KL1574 · 4/15(목) 16:20 OPO → 4/15(목) 19:55 AMS (2h35)",
+    "↳ AMS 환승 1시간 55분",
+    "KL0855 · 4/15(목) 21:50 AMS → 4/16(금) 16:25 ICN (11h35)"
+   ],
+   "tags": [
+    {
+     "text": "오픈조 · 리스본 in / 포르투 out",
+     "cls": "ok"
+    },
+    {
+     "text": "전 구간 KLM 자사편",
+     "cls": ""
+    },
+    {
+     "text": "귀국 환승 1h55 다소 짧음",
+     "cls": "warn"
+    }
+   ],
+   "note": "오픈조(다구간) · 전 구간 KLM 자사편 · 통합 발권/수하물 연결. 성인 2인 Standard 총액 2,521,200원(1인 1,260,600원 · 항공+수수료 2,273,000 + 세금 248,200 · 가는편 1,123,000/2인, 오는편 프로모션 1,398,200/2인). 같은 날 KLM ICN↔LIS 왕복 2,494,200원보다 27,000원 비싸지만 리스본↔포르투 기차(2인 6~8만 원)를 아끼면 실질 3~5만 원 절약. 귀국 OPO→AMS→ICN 환승 1h55로 다소 짧음(AMS 솅겐→비솅겐 최소 연결 약 50분 대비 1시간 여유). (klm.co.kr 다구간 예약 요약 화면 · 2026-12-30 22:06 KST · 예약·결제 없음)"
+  },
+  {
+   "id": "klm-openjaw-opo-in-lis-out-0406-0415",
+   "region": "eu",
+   "month": "4",
+   "departDay": "화",
+   "airline": "KLM",
+   "title": "KLM 오픈조 · 포르투 in / 리스본 out",
+   "route": "ICN→OPO / LIS→ICN · 오픈조 (포르투 in / 리스본 out)",
+   "dates": "4/6(화)~4/15(목)",
+   "nights": "9박 10일",
+   "total": 2522000,
+   "diff": null,
+   "hub": "AMS",
+   "outLayover": "4시간 05분",
+   "inLayover": "2시간 15분",
+   "transfer": "✓ 통합 발권 · 수하물 연결 (자가환승 아님)",
+   "transferWarn": false,
+   "outTime": "22:25 ICN → 10:55+1 OPO (20h30)",
+   "inTime": "15:40 LIS → 16:25+1 ICN (16h45)",
+   "outLegs": [
+    "KL0856 · 4/6(화) 22:25 ICN → 4/7(수) 05:10 AMS (13h45)",
+    "↳ AMS 환승 4시간 05분",
+    "KL1571 · 4/7(수) 09:15 AMS → 4/7(수) 10:55 OPO (2h40)"
+   ],
+   "inLegs": [
+    "KL1584 · 4/15(목) 15:40 LIS → 4/15(목) 19:35 AMS (2h55)",
+    "↳ AMS 환승 2시간 15분",
+    "KL0855 · 4/15(목) 21:50 AMS → 4/16(금) 16:25 ICN (11h35)"
+   ],
+   "tags": [
+    {
+     "text": "오픈조 · 포르투 in / 리스본 out",
+     "cls": "ok"
+    },
+    {
+     "text": "동선 추천 1순위",
+     "cls": "ok"
+    },
+    {
+     "text": "전 구간 KLM 자사편",
+     "cls": ""
+    }
+   ],
+   "note": "오픈조(다구간) · 동선 추천 1순위 · 전 구간 KLM 자사편 · 통합 발권/수하물 연결. 성인 2인 Standard 총액 2,522,000원(1인 1,261,000원 · 항공+수수료 2,255,400 + 세금 266,600 · 가는편 1,160,000/2인, 오는편 프로모션 1,362,000/2인). 가는편 AMS 환승 4h05·귀국 2h15로 KLM 조합 A(3h40/1h55)보다 환승 여유가 큼. A와는 800원 차이. (klm.co.kr 다구간 예약 요약 화면 · 2026-12-30 22:09 KST · 예약·결제 없음)"
   }
  ],
  "history": [
@@ -2674,6 +2854,186 @@
       }
      ],
      "note": "6월 일요일 출발 KLM 자체편 기준 4,742,600원(가는편 Standard 2,611,000 + 귀국 Standard 2,131,600). 가는편 Light 2,365,400원, Flex 2,955,400원, 6/22 귀국 KLM 12:00(AMS 6h00)도 2,131,600원. 같은 날 최저 운임은 가는편 AF 12:25(CDG 11h45) 2,222,400원, KE+KLM 11:55(AMS 1h55) 2,495,200원(3석) · 귀국 AF 05:35(CDG 6h15) 1,366,600원, AF 09:50(CDG 2h00) 1,402,400원, KLM+AF 05:00(AMS 3h30+CDG 1h45) 1,493,000원, Transavia+KLM 09:20(AMS 8h30) 1,584,600원, KLM+AF 05:00(1h55+3h15) 1,650,400원(3석). KLM 자체편 좌석 경고 없음."
+    },
+    {
+     "id": "sas-openjaw-lis-in-opo-out-0406-0415",
+     "region": "eu",
+     "month": "4",
+     "departDay": "화",
+     "airline": "SAS",
+     "title": "SAS 오픈조 · 리스본 in / 포르투 out",
+     "route": "ICN→LIS / OPO→ICN · 오픈조 (리스본 in / 포르투 out)",
+     "dates": "4/6(화)~4/15(목)",
+     "nights": "9박 10일",
+     "total": 2135600,
+     "diff": null,
+     "hub": "CPH",
+     "outLayover": "7시간 15분",
+     "inLayover": "미확인",
+     "transfer": "✓ 통합 발권 · 수하물 연결 (자가환승 아님)",
+     "transferWarn": false,
+     "outTime": "23:30 ICN → 16:10+1 LIS (24h40)",
+     "inTime": "11:50 OPO → 18:35+1 ICN (22h45)",
+     "outLegs": [
+      "SK988 · 4/6(화) 23:30 ICN → 4/7(수) 05:55 CPH (13h25)",
+      "↳ CPH 환승 7시간 15분",
+      "SK2801 · 4/7(수) 13:10 CPH → 4/7(수) 16:10 LIS (4h00)"
+     ],
+     "inLegs": [
+      "SK2774 · 4/15(목) 11:50 OPO → CPH (CPH 도착 시각·환승시간 미확인)",
+      "↳ CPH 환승 시간 미확인",
+      "SK987 · 4/15(목) 23:55 CPH → 4/16(금) 18:35 ICN (11h40)"
+     ],
+     "tags": [
+      {
+       "text": "오픈조 · 리스본 in / 포르투 out",
+       "cls": "ok"
+      },
+      {
+       "text": "역대 최저!",
+       "cls": "down"
+      },
+      {
+       "text": "오픈조 · 잔여 2석 주의",
+       "cls": "warn"
+      }
+     ],
+     "note": "오픈조(다구간) · 통합 발권(자가환승 아님) · 위탁 23kg 포함. 역대 최저! 성인 2인 Standard 총액 2,135,600원(세금 포함 841,000원 · 가는편 STANDARD 634,000/인 잔여 2석, 오는편 433,800/인). 가는편 SK988 23:30 ICN → CPH → 16:10+1 LIS 24h40(첫날 16:10 도착이라 반나절 손실), 오는편 SK2774 OPO 11:50 → CPH → 18:35+1 ICN 22h45. CPH 환승 세부 시간은 가는편 7h15만 같은 시각·같은 도착편 왕복 조회(4/6~14) 기준으로 확인, 오는편은 미확인. (flysas.com/kr-ko 다구간 조회 · 2026-12-30 22:13 KST · 예약·결제 없음)"
+    },
+    {
+     "id": "sas-openjaw-opo-in-lis-out-0406-0415",
+     "region": "eu",
+     "month": "4",
+     "departDay": "화",
+     "airline": "SAS",
+     "title": "SAS 오픈조 · 포르투 in / 리스본 out",
+     "route": "ICN→OPO / LIS→ICN · 오픈조 (포르투 in / 리스본 out)",
+     "dates": "4/6(화)~4/15(목)",
+     "nights": "9박 10일",
+     "total": 2243200,
+     "diff": null,
+     "hub": "CPH",
+     "outLayover": "미확인",
+     "inLayover": "7시간 05분",
+     "transfer": "✓ 통합 발권 · TAP 공동운항",
+     "transferWarn": false,
+     "outTime": "23:30 ICN → 11:00+1 OPO (19h30)",
+     "inTime": "12:10 LIS → 18:35+1 ICN (22h25)",
+     "outLegs": [
+      "SK988 · 4/6(화) 23:30 ICN → CPH (CPH 도착 시각 미확인)",
+      "↳ CPH 환승 시간 미확인 (총 19h30)",
+      "SAS · 4/7(수) CPH → 11:00 OPO (편명·출발 시각 미확인)"
+     ],
+     "inLegs": [
+      "SK8906/TP754 · 4/15(목) 12:10 LIS → CPH (TAP Portugal 공동운항 · CPH 도착 시각 미확인)",
+      "↳ CPH 환승 7시간 05분",
+      "SK987 · 4/15(목) 23:55 CPH → 4/16(금) 18:35 ICN (11h40)"
+     ],
+     "tags": [
+      {
+       "text": "오픈조 · 포르투 in / 리스본 out",
+       "cls": "ok"
+      },
+      {
+       "text": "TAP 공동운항",
+       "cls": ""
+      },
+      {
+       "text": "CPH 환승시간 일부 미확인",
+       "cls": "warn"
+      }
+     ],
+     "note": "오픈조(다구간) · 통합 발권 · 오는편 TAP Portugal 공동운항(SK8906/TP754). 성인 2인 Standard 총액 2,243,200원(세금 포함 859,400원 · 가는편 STANDARD 556,300/인 잔여 4석, 오는편 565,300/인 잔여 7석 · 오는편은 LIGHT 없음). 가는편 SK988 23:30 ICN → CPH → 11:00+1 OPO 19h30, 오는편 LIS 12:10 → CPH → 18:35+1 ICN 22h25. CPH 환승 세부 시간은 오는편 7h05만 같은 날짜·같은 시각의 왕복 4/15 조회와 동일 일정 기준으로 확인, 가는편은 미확인. TAP 구간은 수하물·기내 서비스 규정이 다를 수 있음. (flysas.com/kr-ko 다구간 조회 · 2026-12-30 22:14 KST · 예약·결제 없음)"
+    },
+    {
+     "id": "klm-openjaw-lis-in-opo-out-0406-0415",
+     "region": "eu",
+     "month": "4",
+     "departDay": "화",
+     "airline": "KLM",
+     "title": "KLM 오픈조 · 리스본 in / 포르투 out",
+     "route": "ICN→LIS / OPO→ICN · 오픈조 (리스본 in / 포르투 out)",
+     "dates": "4/6(화)~4/15(목)",
+     "nights": "9박 10일",
+     "total": 2521200,
+     "diff": null,
+     "hub": "AMS",
+     "outLayover": "3시간 40분",
+     "inLayover": "1시간 55분",
+     "transfer": "✓ 통합 발권 · 수하물 연결 (자가환승 아님)",
+     "transferWarn": false,
+     "outTime": "22:25 ICN → 10:55+1 LIS (20h30)",
+     "inTime": "16:20 OPO → 16:25+1 ICN (16h05)",
+     "outLegs": [
+      "KL0856 · 4/6(화) 22:25 ICN → 4/7(수) 05:10 AMS (13h45)",
+      "↳ AMS 환승 3시간 40분",
+      "KL1579 · 4/7(수) 08:50 AMS → 4/7(수) 10:55 LIS (3h05)"
+     ],
+     "inLegs": [
+      "KL1574 · 4/15(목) 16:20 OPO → 4/15(목) 19:55 AMS (2h35)",
+      "↳ AMS 환승 1시간 55분",
+      "KL0855 · 4/15(목) 21:50 AMS → 4/16(금) 16:25 ICN (11h35)"
+     ],
+     "tags": [
+      {
+       "text": "오픈조 · 리스본 in / 포르투 out",
+       "cls": "ok"
+      },
+      {
+       "text": "전 구간 KLM 자사편",
+       "cls": ""
+      },
+      {
+       "text": "귀국 환승 1h55 다소 짧음",
+       "cls": "warn"
+      }
+     ],
+     "note": "오픈조(다구간) · 전 구간 KLM 자사편 · 통합 발권/수하물 연결. 성인 2인 Standard 총액 2,521,200원(1인 1,260,600원 · 항공+수수료 2,273,000 + 세금 248,200 · 가는편 1,123,000/2인, 오는편 프로모션 1,398,200/2인). 같은 날 KLM ICN↔LIS 왕복 2,494,200원보다 27,000원 비싸지만 리스본↔포르투 기차(2인 6~8만 원)를 아끼면 실질 3~5만 원 절약. 귀국 OPO→AMS→ICN 환승 1h55로 다소 짧음(AMS 솅겐→비솅겐 최소 연결 약 50분 대비 1시간 여유). (klm.co.kr 다구간 예약 요약 화면 · 2026-12-30 22:06 KST · 예약·결제 없음)"
+    },
+    {
+     "id": "klm-openjaw-opo-in-lis-out-0406-0415",
+     "region": "eu",
+     "month": "4",
+     "departDay": "화",
+     "airline": "KLM",
+     "title": "KLM 오픈조 · 포르투 in / 리스본 out",
+     "route": "ICN→OPO / LIS→ICN · 오픈조 (포르투 in / 리스본 out)",
+     "dates": "4/6(화)~4/15(목)",
+     "nights": "9박 10일",
+     "total": 2522000,
+     "diff": null,
+     "hub": "AMS",
+     "outLayover": "4시간 05분",
+     "inLayover": "2시간 15분",
+     "transfer": "✓ 통합 발권 · 수하물 연결 (자가환승 아님)",
+     "transferWarn": false,
+     "outTime": "22:25 ICN → 10:55+1 OPO (20h30)",
+     "inTime": "15:40 LIS → 16:25+1 ICN (16h45)",
+     "outLegs": [
+      "KL0856 · 4/6(화) 22:25 ICN → 4/7(수) 05:10 AMS (13h45)",
+      "↳ AMS 환승 4시간 05분",
+      "KL1571 · 4/7(수) 09:15 AMS → 4/7(수) 10:55 OPO (2h40)"
+     ],
+     "inLegs": [
+      "KL1584 · 4/15(목) 15:40 LIS → 4/15(목) 19:35 AMS (2h55)",
+      "↳ AMS 환승 2시간 15분",
+      "KL0855 · 4/15(목) 21:50 AMS → 4/16(금) 16:25 ICN (11h35)"
+     ],
+     "tags": [
+      {
+       "text": "오픈조 · 포르투 in / 리스본 out",
+       "cls": "ok"
+      },
+      {
+       "text": "동선 추천 1순위",
+       "cls": "ok"
+      },
+      {
+       "text": "전 구간 KLM 자사편",
+       "cls": ""
+      }
+     ],
+     "note": "오픈조(다구간) · 동선 추천 1순위 · 전 구간 KLM 자사편 · 통합 발권/수하물 연결. 성인 2인 Standard 총액 2,522,000원(1인 1,261,000원 · 항공+수수료 2,255,400 + 세금 266,600 · 가는편 1,160,000/2인, 오는편 프로모션 1,362,000/2인). 가는편 AMS 환승 4h05·귀국 2h15로 KLM 조합 A(3h40/1h55)보다 환승 여유가 큼. A와는 800원 차이. (klm.co.kr 다구간 예약 요약 화면 · 2026-12-30 22:09 KST · 예약·결제 없음)"
     }
    ],
    "history": [
