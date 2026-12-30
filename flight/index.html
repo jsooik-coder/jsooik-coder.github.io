@@ -589,6 +589,7 @@
     let activeFilter = "all";
     const openIds = new Set();
     let loading = false;
+    let loadFailed = false;
 
     const won = (n) => Number(n).toLocaleString("ko-KR");
     const man = (n) => (Number(n) / 10000).toFixed(1) + "만";
@@ -623,7 +624,9 @@
         badge.style.display = "inline-block";
       } else {
         byId("heroPrice").textContent = "—";
-        byId("heroMeta").textContent = routes.length ? "유럽 노선 데이터 없음" : "데이터를 불러오지 못했어요";
+        byId("heroMeta").textContent = routes.length
+          ? "유럽 노선 데이터 없음"
+          : (loadFailed ? "데이터를 불러오지 못했어요" : "데이터 불러오는 중…");
         badge.textContent = "";
         badge.style.display = "none";
       }
@@ -641,7 +644,9 @@
       const routes = state.routes;
 
       if (!routes.length) {
-        list.innerHTML = `<div class="empty">항공권 데이터를 불러오지 못했어요.<br>아래 새로고침 버튼을 눌러 다시 시도해 주세요.</div>`;
+        list.innerHTML = loadFailed
+          ? `<div class="empty">항공권 데이터를 불러오지 못했어요.<br>아래 새로고침 버튼을 눌러 다시 시도해 주세요.</div>`
+          : `<div class="empty">데이터 불러오는 중…</div>`;
         return;
       }
 
@@ -735,7 +740,7 @@
       const box = byId("chartBox");
       const pts = Array.isArray(state.history) ? state.history : [];
       if (!pts.length) {
-        box.innerHTML = `<div class="empty">${state.routes.length ? "아직 누적 기록이 없어요." : "가격 추이를 불러오지 못했어요."}</div>`;
+        box.innerHTML = `<div class="empty">${state.routes.length ? "아직 누적 기록이 없어요." : (loadFailed ? "가격 추이를 불러오지 못했어요." : "데이터 불러오는 중…")}</div>`;
         return;
       }
       const w = 440, h = 190, pl = 44, pr = 18, pt = 18, pb = 28;
@@ -796,7 +801,7 @@
       const ul = byId("tipsList");
       const tips = Array.isArray(state.tips) ? state.tips : [];
       if (!tips.length) {
-        ul.innerHTML = `<li>체크 메모를 불러오지 못했어요.</li>`;
+        ul.innerHTML = `<li>${loadFailed ? "체크 메모를 불러오지 못했어요." : "체크 메모 불러오는 중…"}</li>`;
         return;
       }
       ul.innerHTML = tips.map((t) => `
@@ -836,9 +841,11 @@
         state.routes = data.routes;
         state.history = Array.isArray(data.history) ? data.history : [];
         state.tips = Array.isArray(data.tips) ? data.tips : [];
+        loadFailed = false;
         renderAll();
         setStatus(STATUS_DEFAULT, false);
       } catch (e) {
+        loadFailed = true;
         setStatus(`⚠️ 데이터를 불러오지 못했어요 (${e.message}) — 새로고침을 눌러 다시 시도해 주세요.`, true);
         if (!state.routes.length) renderAll();
       } finally {
