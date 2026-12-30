@@ -981,7 +981,7 @@
       const halo = `paint-order="stroke" stroke="var(--card)" stroke-width="4" stroke-linejoin="round"`;
       let hi = "";
       hi += `<text x="${xAt(maxI).toFixed(1)}" y="${(yAt(maxV) - 9).toFixed(1)}" text-anchor="middle" fill="var(--up)" font-size="14" font-weight="700" ${halo}>${escHtml(monthOf(pts[maxI].m))} 최고 ${maxV.toFixed(1)}만</text>`;
-      hi += `<text x="${(xAt(minI) + 3).toFixed(1)}" y="${(yAt(minV) - 12).toFixed(1)}" text-anchor="end" fill="var(--ok)" font-size="14" font-weight="700" ${halo}>${escHtml(monthOf(pts[minI].m))} 최저 ${minV.toFixed(1)}만</text>`;
+      hi += `<text x="${(xAt(minI) + 3).toFixed(1)}" y="${(yAt(minV) - 15).toFixed(1)}" text-anchor="end" fill="var(--ok)" font-size="14" font-weight="700" ${halo}>${escHtml(monthOf(pts[minI].m))} 최저 ${minV.toFixed(1)}만</text>`;
 
       const aria = `2026년 월별 ICN–LIS 1인 왕복 평균 항공권 시세 (${monthOf(pts[maxI].m)} 최고 ${maxV.toFixed(1)}만, ${monthOf(pts[minI].m)} 최저 ${minV.toFixed(1)}만)`;
       return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escHtml(aria)}">
