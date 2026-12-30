@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>리스본 항공권 추적</title>
-  <meta name="description" content="인천(ICN)–리스본(LIS) 2027년 4~6월 성인 2인 Standard 항공권 가격 추적">
+  <title>항공권 가격 추적 · 멀티 노선 (LIS · PRG · BUD)</title>
+  <meta name="description" content="인천(ICN)–리스본(LIS)·프라하(PRG)·부다페스트(BUD) 2027년 항공권 가격 추적">
   <meta name="theme-color" content="#0b1f3b">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="리스본 항공권">
+  <meta name="apple-mobile-web-app-title" content="항공권 가격 추적">
   <style>
     :root {
       --ground: #F6F7F9;
@@ -617,6 +617,71 @@
       padding: 4px 0 8px;
       line-height: 1.5;
     }
+
+    .trip-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 2px;
+      margin: 0 -2px;
+      min-width: 0;
+      scrollbar-width: none;
+    }
+    .trip-tabs::-webkit-scrollbar { display: none; }
+    .trip-tab {
+      appearance: none;
+      border: 1px solid rgb(128 128 128 / .22);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 14px;
+      min-height: 44px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 120ms ease-out, opacity 120ms ease-out;
+    }
+    .trip-tab:active { transform: scale(.97); }
+    .trip-tab[aria-selected="true"] {
+      background: var(--key);
+      color: var(--on-key);
+      border-color: transparent;
+    }
+    .trip-tab .trip-n { font-weight: 600; opacity: .72; }
+    .chip .chip-n {
+      margin-left: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      opacity: .62;
+    }
+    .chip .chip-n:empty { display: none; }
+    .tag.src-official { background: var(--down-bg); color: var(--down); }
+    .tag.src-api { background: var(--warn-bg); color: var(--warn); }
+    .tag.src-ref { background: rgb(128 128 128 / .14); color: var(--quiet); }
+    .tag.schengen-warn { background: var(--warn-bg); color: var(--warn); }
+    .empty-card {
+      grid-column: 1 / -1;
+      background: var(--fill);
+      border-radius: 14px;
+      padding: 22px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--quiet);
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+    .empty-card .empty-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .empty-card .btn { width: 100%; max-width: 320px; }
   </style>
 </head>
 <body>
@@ -627,11 +692,13 @@
           <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M21 3.5c-1.3-.4-3.1.2-4.6 1.5L13.2 7.7 5.6 6.1c-.5-.1-1 .1-1.3.5l-.4.6c-.3.5-.2 1.1.2 1.4L9 11.6l-2.2 2.9H4.4L3 16l3.2 2 2 3.2 1.5-1.4v-2.4l2.9-2.2 3.1 4.9c.3.5.9.6 1.4.3l.6-.4c.4-.3.6-.8.5-1.3l-1.6-7.6 2.7-3.2C22.3 7 22.4 4.5 21 3.5z"/></svg>
         </span>
         <div>
-          <h1>리스본 항공권 추적</h1>
-          <p class="sub" id="updatedAt">인천(ICN) ↔ 리스본(LIS) · 성인 2인 Standard 기준</p>
+          <h1>항공권 가격 추적</h1>
+          <p class="sub" id="updatedAt">ICN ↔ LIS · 2027년 4~6월 · 성인 2인 · 8~12박</p>
         </div>
       </div>
     </header>
+
+    <nav class="trip-tabs" id="tripTabs" role="tablist" aria-label="노선 선택"></nav>
 
     <section class="hero" aria-label="현재 최저가 요약">
       <div class="hero-top">
@@ -661,17 +728,17 @@
     <section class="card">
       <div class="section-head">
         <h2 class="section-title">일정별 Standard 비교</h2>
-        <span class="section-note">항목을 눌러 상세 보기</span>
+        <span class="section-note" id="routeCountNote">항목을 눌러 상세 보기</span>
       </div>
       <div class="chips" role="toolbar" aria-label="필터">
-        <button class="chip" type="button" data-filter="all" aria-pressed="true">전체</button>
-        <button class="chip" type="button" data-filter="KLM" aria-pressed="false">KLM</button>
-        <button class="chip" type="button" data-filter="SAS" aria-pressed="false">SAS</button>
-        <button class="chip" type="button" data-filter="4" aria-pressed="false">4월</button>
-        <button class="chip" type="button" data-filter="5" aria-pressed="false">5월</button>
-        <button class="chip" type="button" data-filter="6" aria-pressed="false">6월</button>
-        <button class="chip" type="button" data-filter="me" aria-pressed="false">중동 경유</button>
-        <button class="chip" type="button" data-filter="cn" aria-pressed="false">중국 경유</button>
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">전체<span class="chip-n" data-count="all"></span></button>
+        <button class="chip" type="button" data-filter="KLM" aria-pressed="false">KLM<span class="chip-n" data-count="KLM"></span></button>
+        <button class="chip" type="button" data-filter="SAS" aria-pressed="false">SAS<span class="chip-n" data-count="SAS"></span></button>
+        <button class="chip" type="button" data-filter="4" aria-pressed="false">4월<span class="chip-n" data-count="4"></span></button>
+        <button class="chip" type="button" data-filter="5" aria-pressed="false">5월<span class="chip-n" data-count="5"></span></button>
+        <button class="chip" type="button" data-filter="6" aria-pressed="false">6월<span class="chip-n" data-count="6"></span></button>
+        <button class="chip" type="button" data-filter="me" aria-pressed="false">중동 경유<span class="chip-n" data-count="me"></span></button>
+        <button class="chip" type="button" data-filter="cn" aria-pressed="false">중국 경유<span class="chip-n" data-count="cn"></span></button>
       </div>
       <div class="day-row">
         <span class="day-label" id="dayFilterLabel">출발 요일:</span>
@@ -693,7 +760,7 @@
         </div>
         <p class="chart-sub">우리 조회 기준 · KLM / SAS Standard 성인 2인 총액 (실측)</p>
         <div class="chart-box" id="chartBox"></div>
-        <div class="legend">
+        <div class="legend" id="chartLegend">
           <span class="legend-item"><span class="legend-line" style="background: var(--klm);"></span>KLM 4/6~4/15</span>
           <span class="legend-item"><span class="legend-line" style="background: var(--ok);"></span>KLM 5/18~5/27</span>
           <span class="legend-item"><span class="legend-line" style="background: var(--sas);"></span>SAS 4/6~4/14</span>
@@ -732,6 +799,8 @@
   </div>
 
   <script>
+
+    const IS_APP_PAGE = false;
     const DATA_URL = "./data.json";
     const STATUS_DEFAULT = "오전 9시 · 저녁 9시 자동 갱신 · 새로고침으로 최신 데이터 불러오기";
 
@@ -740,60 +809,183 @@
       routes: [],
       history: [],
       tips: [],
-      yearly_trend: null
+      yearly_trend: null,
+      trips: [],
+      active_trip_id: ""
     };
+
+    const TRIP_FLAGS = { LIS: "🇵🇹", PRG: "🇨🇿", BUD: "🇭🇺" };
+    const TRIP_NAMES = { LIS: "리스본", PRG: "프라하", BUD: "부다페스트" };
+    const SCHENGEN_HUBS = ["AMS", "CDG", "CPH", "FRA", "MUC", "ZRH", "VIE", "FCO", "MAD", "BRU", "HEL"];
+    const HUB_TIER_135 = ["CDG", "FRA", "AMS"];
+    const HUB_TIER_125 = ["MUC", "FCO", "MAD", "ZRH", "VIE", "CPH", "BRU"];
 
     let activeFilter = "all";
     const openIds = new Set();
     let loading = false;
     let loadFailed = false;
+    let loaded = false;
 
     const won = (n) => Number(n).toLocaleString("ko-KR");
     const man = (n) => (Number(n) / 10000).toFixed(1) + "만";
     const byId = (id) => document.getElementById(id);
+    const escHtml = (v) => String(v)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+    const monthOf = (m) => {
+      const parts = String(m).split(".");
+      return parts.length > 1 ? Number(parts[1]) + "월" : String(m);
+    };
+    const fmtMin = (m) => Math.floor(m / 60) + "시간 " + String(m % 60).padStart(2, "0") + "분";
 
-    function setStatus(text, isError) {
-      const el = byId("statusNote");
-      el.textContent = text;
-      el.className = "status-note" + (isError ? " error" : "");
+    function rememberActiveTrip(id) {
+      if (!IS_APP_PAGE) return;
+      try { sessionStorage.setItem("active_trip_ui", id); } catch (e) {}
+    }
+
+    function tripNow() {
+      if (state.trips.length) {
+        return state.trips.find((t) => t.id === state.active_trip_id) || state.trips[0];
+      }
+      return {
+        id: "",
+        label: "인천 ↔ 리스본",
+        origin: "ICN",
+        destination: "LIS",
+        period: "2027년 4~6월",
+        nights: "8~12박",
+        adults: 2,
+        status: "pending",
+        routes: state.routes,
+        history: state.history,
+        tips: state.tips,
+        yearly_trend: state.yearly_trend
+      };
+    }
+
+    function shortTripName(trip) {
+      if (trip && TRIP_NAMES[trip.destination]) return TRIP_NAMES[trip.destination];
+      return String((trip && trip.label) || "").replace(/^인천\s*↔\s*/, "") || "항공권";
+    }
+
+    function resetFilterChips() {
+      activeFilter = "all";
+      document.querySelectorAll(".chip").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-filter") === "all"));
+      });
+    }
+
+    function renderTripTabs() {
+      const nav = byId("tripTabs");
+      if (!nav) return;
+      const trips = state.trips;
+      if (!trips.length) {
+        nav.innerHTML = "";
+        return;
+      }
+      const active = tripNow();
+      nav.innerHTML = trips.map((t) => {
+        const flag = TRIP_FLAGS[t.destination] || "✈️";
+        const name = shortTripName(t);
+        const n = Array.isArray(t.routes) ? t.routes.length : 0;
+        const code = t.destination || "";
+        const meta = n > 0 ? code + " · " + n : code;
+        const sel = active && t.id === active.id;
+        return '<button class="trip-tab" type="button" role="tab" data-trip-id="' + escHtml(t.id) + '" aria-selected="' + sel + '" aria-controls="routeList">' + flag + " " + escHtml(name) + ' <span class="trip-n">(' + escHtml(meta) + ')</span></button>';
+      }).join("");
+      nav.querySelectorAll(".trip-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.active_trip_id = btn.getAttribute("data-trip-id");
+          rememberActiveTrip(state.active_trip_id);
+          resetFilterChips();
+          renderAll();
+        });
+      });
     }
 
     function renderUpdated() {
-      const base = "인천(ICN) ↔ 리스본(LIS) · 성인 2인 Standard";
+      const trip = tripNow();
+      const bits = [];
+      if (trip.origin || trip.destination) bits.push((trip.origin || "") + " ↔ " + (trip.destination || ""));
+      if (trip.period) bits.push(trip.period);
+      if (trip.adults) bits.push("성인 " + trip.adults + "인");
+      if (trip.nights) bits.push(trip.nights);
+      const base = bits.join(" · ");
       byId("updatedAt").textContent = state.updated_at
-        ? `${base} · 기준 ${state.updated_at}`
-        : `${base} 기준`;
+        ? base + " · 기준 " + state.updated_at
+        : base;
     }
 
     function renderHero() {
-      const routes = state.routes;
+      const trip = tripNow();
+      const routes = Array.isArray(trip.routes) ? trip.routes : [];
       const coreRoutes = routes.filter((r) => !r.region || r.region === "eu");
       const sorted = [...coreRoutes].sort((a, b) => a.total - b.total);
       const badge = byId("heroBadge");
+      const labelEl = byId("heroLabel");
+      if (labelEl) {
+        labelEl.textContent = sorted.length
+          ? "전체 최저 Standard (위탁 23kg×1/인 포함)"
+          : (loaded ? trip.label + " · 수집 대기 중" : "전체 최저 Standard (위탁 23kg×1/인 포함)");
+      }
 
       if (sorted.length) {
         const best = sorted[0];
         byId("heroPrice").textContent = won(best.total);
         byId("heroMeta").textContent =
-          `${best.airline} · ${best.dates} ${best.nights} · ${best.hub} 환승 ${best.outLayover.replace("시간 ", "h").replace("분", "")} / ${best.inLayover.replace("시간 ", "h").replace("분", "")}`;
+          best.airline + " · " + best.dates + " " + best.nights + " · " + best.hub + " 환승 " +
+          String(best.outLayover || "").replace("시간 ", "h").replace("분", "") + " / " +
+          String(best.inLayover || "").replace("시간 ", "h").replace("분", "");
         const badgeTag = (best.tags || []).find((t) => t.cls === "warn");
         badge.textContent = badgeTag ? badgeTag.text : "위탁 23kg 포함";
         badge.style.display = "inline-block";
       } else {
         byId("heroPrice").textContent = "—";
-        byId("heroMeta").textContent = routes.length
-          ? "유럽 노선 데이터 없음"
-          : (loadFailed ? "데이터를 불러오지 못했어요" : "데이터 불러오는 중…");
+        let metaText = "데이터 불러오는 중…";
+        if (loaded) {
+          metaText = (loadFailed && !state.trips.length)
+            ? "데이터를 불러오지 못했어요"
+            : "아직 수집된 " + trip.label + " 항공권이 없어요";
+        }
+        byId("heroMeta").textContent = metaText;
         badge.textContent = "";
         badge.style.display = "none";
       }
 
-      const klmApr = coreRoutes.find((r) => r.id === "klm-0406-0415");
+      const klmApr = coreRoutes.find((r) => r.id === "klm-0406-0415") ||
+        coreRoutes.filter((r) => r.month === "4").sort((a, b) => a.total - b.total)[0];
       const mayMin = coreRoutes.filter((r) => r.month === "5").sort((a, b) => a.total - b.total)[0];
       const junMin = coreRoutes.filter((r) => r.month === "6").sort((a, b) => a.total - b.total)[0];
       byId("statApr").textContent = klmApr ? man(klmApr.total) : "—";
       byId("statMay").textContent = mayMin ? man(mayMin.total) : "—";
       byId("statJun").textContent = junMin ? man(junMin.total) : "—";
+    }
+
+    function filterCounts(routes) {
+      const eu = routes.filter((r) => !r.region || r.region === "eu");
+      return {
+        all: eu.length,
+        KLM: routes.filter((r) => r.airline === "KLM").length,
+        SAS: routes.filter((r) => r.airline === "SAS").length,
+        "4": eu.filter((r) => r.month === "4").length,
+        "5": eu.filter((r) => r.month === "5").length,
+        "6": eu.filter((r) => r.month === "6").length,
+        me: routes.filter((r) => r.region === "me").length,
+        cn: routes.filter((r) => r.region === "cn").length
+      };
+    }
+
+    function renderFilterCounts() {
+      const trip = tripNow();
+      const routes = Array.isArray(trip.routes) ? trip.routes : [];
+      const counts = filterCounts(routes);
+      document.querySelectorAll(".chip-n[data-count]").forEach((el) => {
+        const key = el.getAttribute("data-count");
+        const v = counts[key];
+        el.textContent = (loaded && v) ? String(v) : "";
+      });
     }
 
     function departDayOf(r) {
@@ -803,14 +995,99 @@
       return m ? m[1] : "";
     }
 
+    function parseLayoverMinutes(text) {
+      if (typeof text !== "string") return null;
+      const hm = text.match(/(\d+)\s*시간(?:\s*(\d+)\s*분)?/);
+      if (hm) {
+        const h = Number(hm[1]);
+        const m = hm[2] ? Number(hm[2]) : 0;
+        if (isNaN(h) || isNaN(m)) return null;
+        return h * 60 + m;
+      }
+      const mm = text.match(/(\d+)\s*분/);
+      if (mm) return Number(mm[1]);
+      return null;
+    }
+
+    function hubCodes(hub) {
+      return String(hub || "").toUpperCase().split(/[\/+,·\s]+/).filter(Boolean);
+    }
+
+    function schengenInfo(hub) {
+      const codes = hubCodes(hub);
+      const schengen = codes.filter((c) => SCHENGEN_HUBS.indexOf(c) >= 0);
+      if (!schengen.length) return null;
+      let tier = "일반";
+      let threshold = 90;
+      let tierCode = schengen[0];
+      schengen.forEach((c) => {
+        if (HUB_TIER_135.indexOf(c) >= 0) {
+          if (threshold < 120) { threshold = 120; tier = "초대형"; tierCode = c; }
+        } else if (HUB_TIER_125.indexOf(c) >= 0) {
+          if (threshold < 105) { threshold = 105; tier = "대형"; tierCode = c; }
+        }
+      });
+      return { codes: schengen, tier: tier, threshold: threshold, tierCode: tierCode };
+    }
+
+    function schengenWarning(r) {
+      const info = schengenInfo(r && r.hub);
+      if (!info) return null;
+      const out = parseLayoverMinutes(r.outLayover);
+      const inn = parseLayoverMinutes(r.inLayover);
+      const vals = [out, inn].filter((v) => typeof v === "number" && !isNaN(v));
+      if (!vals.length) return null;
+      const minMin = Math.min.apply(null, vals);
+      if (minMin >= info.threshold) return null;
+      return { info: info, minMin: minMin };
+    }
+
+    function sourceBadge(r) {
+      const reg = r.region || "eu";
+      if (r.source === "ignav") return { text: "API 추정", cls: "src-api" };
+      if (reg === "me" || reg === "cn") return { text: "참고 시세", cls: "src-ref" };
+      if (r.source === "official" || reg === "eu") return { text: "공식 확정", cls: "src-official" };
+      return { text: "참고 시세", cls: "src-ref" };
+    }
+
+    function emptyTripCard(trip) {
+      const flag = TRIP_FLAGS[trip.destination] || "✈️";
+      const name = shortTripName(trip);
+      let promptBtn = "";
+      if (IS_APP_PAGE) {
+        const promptText = trip.label + " " + (trip.period || "") + " 성인 " + (trip.adults || 2) + "인 항공권을 지금 조회해서 항공권 가격 추적 미니앱에 채워 줘";
+        promptBtn = '<a class="btn primary" href="prompt:' + escHtml(promptText) + '">' + flag + " " + escHtml(name) + ' 지금 조회 요청</a>';
+      }
+      return '<div class="empty-card">' +
+        '<div class="empty-title">아직 수집된 ' + escHtml(trip.label) + ' 항공권이 없어요.</div>' +
+        '<div>채팅으로 기간을 알려 주시거나 Ignav API 키를 저장하시면 달력 스캔으로 바로 채워 드립니다.</div>' +
+        promptBtn +
+        '</div>';
+    }
+
+    function setCountNote(text) {
+      const el = byId("routeCountNote");
+      if (el) el.textContent = text;
+    }
+
     function renderRoutes() {
       const list = byId("routeList");
-      const routes = state.routes;
+      const trip = tripNow();
+      const routes = Array.isArray(trip.routes) ? trip.routes : [];
 
       if (!routes.length) {
-        list.innerHTML = loadFailed
-          ? `<div class="empty">항공권 데이터를 불러오지 못했어요.<br>아래 새로고침 버튼을 눌러 다시 시도해 주세요.</div>`
-          : `<div class="empty">데이터 불러오는 중…</div>`;
+        if (!loaded) {
+          setCountNote("항목을 눌러 상세 보기");
+          list.innerHTML = `<div class="empty">데이터 불러오는 중…</div>`;
+          return;
+        }
+        if (loadFailed && !state.trips.length) {
+          setCountNote("항목을 눌러 상세 보기");
+          list.innerHTML = `<div class="empty">항공권 데이터를 불러오지 못했어요.<br>아래 새로고침 버튼을 눌러 다시 시도해 주세요.</div>`;
+          return;
+        }
+        setCountNote("0건 · 수집 대기 중");
+        list.innerHTML = emptyTripCard(trip);
         return;
       }
 
@@ -828,6 +1105,7 @@
         .sort((a, b) => a.total - b.total);
 
       if (!filtered.length) {
+        setCountNote("0건 표시");
         if (isDayFilter) {
           const day = activeFilter.slice(4);
           const allTue = routes.every((r) => departDayOf(r) === "화");
@@ -841,6 +1119,8 @@
         return;
       }
 
+      setCountNote(filtered.length + "건 표시 · 항목을 눌러 상세 보기");
+
       list.innerHTML = filtered.map((r) => {
         const dotColor = r.airline === "KLM"
           ? "var(--klm)"
@@ -848,6 +1128,14 @@
             ? "var(--sas)"
             : (r.region === "me" ? "var(--warn)" : "var(--up)");
         const isOpen = openIds.has(r.id);
+        const sb = sourceBadge(r);
+        const sw = schengenWarning(r);
+        let badgesHtml = '<span class="tag ' + sb.cls + '">' + sb.text + '</span>';
+        if (sw) {
+          const tip = "최소 환승 " + fmtMin(sw.minMin) + " · 권장 " + fmtMin(sw.info.threshold) +
+            " (" + sw.info.tierCode + " " + sw.info.tier + ")";
+          badgesHtml += '<span class="tag schengen-warn" title="' + escHtml(tip) + '">⚠ 솅겐 환승 주의</span>';
+        }
         const tagsHtml = (r.tags || [])
           .map((t) => `<span class="tag ${t.cls || ""}">${t.text}</span>`)
           .join("");
@@ -868,7 +1156,7 @@
                 <div class="row-pp">1인 ${won(Math.round(r.total / 2))}원</div>
               </div>
             </div>
-            ${tagsHtml ? `<div class="tags">${tagsHtml}</div>` : ""}
+            <div class="tags">${badgesHtml}${tagsHtml}</div>
             <div class="detail">
               <div class="leg-group">
                 <div class="leg-label">가는편</div>
@@ -913,9 +1201,16 @@
 
     function renderChart() {
       const box = byId("chartBox");
-      const pts = Array.isArray(state.history) ? state.history : [];
+      const legend = byId("chartLegend");
+      const trip = tripNow();
+      const pts = Array.isArray(trip.history) ? trip.history : [];
       if (!pts.length) {
-        box.innerHTML = `<div class="empty">${state.routes.length ? "아직 누적 기록이 없어요." : (loadFailed ? "가격 추이를 불러오지 못했어요." : "데이터 불러오는 중…")}</div>`;
+        let msg = "데이터 불러오는 중…";
+        if (loaded) {
+          msg = (loadFailed && !state.trips.length) ? "가격 추이를 불러오지 못했어요." : "아직 누적 기록이 없어요.";
+        }
+        box.innerHTML = `<div class="empty">${msg}</div>`;
+        if (legend) legend.style.display = "none";
         return;
       }
       const w = 440, h = 190, pl = 44, pr = 18, pt = 18, pb = 28;
@@ -927,8 +1222,10 @@
       });
       if (!vals.length) {
         box.innerHTML = `<div class="empty">아직 누적 기록이 없어요.</div>`;
+        if (legend) legend.style.display = "none";
         return;
       }
+      if (legend) legend.style.display = "flex";
       const minV = Math.floor((Math.min(...vals) - 100000) / 100000) * 100000;
       const maxV = Math.ceil((Math.max(...vals) + 100000) / 100000) * 100000;
       const span = Math.max(100000, maxV - minV);
@@ -971,16 +1268,6 @@
         </svg>
       `;
     }
-
-    const escHtml = (v) => String(v)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-    const monthOf = (m) => {
-      const parts = String(m).split(".");
-      return parts.length > 1 ? Number(parts[1]) + "월" : String(m);
-    };
 
     function buildAvgSvg(yt) {
       const W = 360, H = 230, pl = 38, pr = 14, pt = 34, pb = 32;
@@ -1128,11 +1415,17 @@
     function renderYearlyTrend(yt, failed) {
       const box = document.getElementById("trendCharts");
       if (!box) return;
-      if (!yt) {
+      const labelEl = document.getElementById("trendLabel");
+      const trip = tripNow();
+      if (!loaded) {
         box.innerHTML = `<div class="empty">${failed ? "연간 참고 트렌드를 불러오지 못했어요." : "연간 참고 트렌드 불러오는 중…"}</div>`;
         return;
       }
-      const labelEl = document.getElementById("trendLabel");
+      if (!yt) {
+        if (labelEl) labelEl.textContent = trip.label + " · 연간 참고 트렌드는 아직 데이터가 없어 준비 중이에요.";
+        box.innerHTML = `<div class="empty">연간 참고 트렌드 준비 중</div>`;
+        return;
+      }
       if (labelEl && yt.label) labelEl.textContent = yt.label;
       const avgSvg = buildAvgSvg(yt);
       const fuelSvg = buildFuelSvg(yt);
@@ -1185,28 +1478,41 @@
 
     function renderTips() {
       const ul = byId("tipsList");
-      const tips = Array.isArray(state.tips) ? state.tips : [];
+      const trip = tripNow();
+      const tips = Array.isArray(trip.tips) ? trip.tips : [];
       if (!tips.length) {
-        ul.innerHTML = `<li>${loadFailed ? "체크 메모를 불러오지 못했어요." : "체크 메모 불러오는 중…"}</li>`;
+        ul.innerHTML = `<li>${!loaded ? (loadFailed ? "체크 메모를 불러오지 못했어요." : "체크 메모 불러오는 중…") : "아직 등록된 체크 메모가 없어요."}</li>`;
         return;
       }
-      ul.innerHTML = tips.map((t) => `
-        <li><strong>${t.title}</strong>${t.body}</li>
-      `).join("");
+      ul.innerHTML = tips.map((t) => {
+        if (typeof t === "string") return `<li>${escHtml(t)}</li>`;
+        return `<li><strong>${escHtml(t.title || "")}</strong>${escHtml(t.body || "")}</li>`;
+      }).join("");
     }
 
     function renderAll() {
+      renderTripTabs();
       renderUpdated();
       renderHero();
+      renderFilterCounts();
       renderRoutes();
       renderChart();
       renderTips();
-      renderYearlyTrend(state.yearly_trend, loadFailed);
+      const trip = tripNow();
+      renderYearlyTrend(loaded ? (trip.yearly_trend || null) : null, loadFailed);
+    }
+
+    function setStatus(text, isError) {
+      const el = byId("statusNote");
+      if (!el) return;
+      el.textContent = text;
+      el.className = "status-note" + (isError ? " error" : "");
     }
 
     function setLoading(on) {
       loading = on;
       const btn = byId("refreshBtn");
+      if (!btn) return;
       btn.disabled = on;
       btn.textContent = on ? "불러오는 중…" : "🔄 새로고침";
     }
@@ -1222,20 +1528,53 @@
         const res = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        if (!data || !Array.isArray(data.routes)) throw new Error("데이터 형식이 올바르지 않습니다");
+        if (!data || (!Array.isArray(data.routes) && !Array.isArray(data.trips))) {
+          throw new Error("데이터 형식이 올바르지 않습니다");
+        }
 
         state.updated_at = data.updated_at || "";
-        state.routes = data.routes;
+        state.routes = Array.isArray(data.routes) ? data.routes : [];
         state.history = Array.isArray(data.history) ? data.history : [];
         state.tips = Array.isArray(data.tips) ? data.tips : [];
         state.yearly_trend = data.yearly_trend || null;
+
+        if (Array.isArray(data.trips) && data.trips.length) {
+          state.trips = data.trips.map((t) => Object.assign({}, t, {
+            routes: Array.isArray(t.routes) ? t.routes : [],
+            history: Array.isArray(t.history) ? t.history : [],
+            tips: Array.isArray(t.tips) ? t.tips : [],
+            yearly_trend: t.yearly_trend || null
+          }));
+          state.active_trip_id = data.active_trip || (state.trips[0] && state.trips[0].id) || "";
+          if (!state.trips.some((t) => t.id === state.active_trip_id)) {
+            state.active_trip_id = state.trips[0].id;
+          }
+        } else {
+          state.trips = [{
+            id: "ICN-LIS-2027-04-06",
+            label: "인천 ↔ 리스본",
+            origin: "ICN",
+            destination: "LIS",
+            period: "2027년 4~6월",
+            nights: "8~12박",
+            adults: 2,
+            status: state.routes.length ? "active" : "pending",
+            routes: state.routes,
+            history: state.history,
+            tips: state.tips,
+            yearly_trend: state.yearly_trend
+          }];
+          state.active_trip_id = state.trips[0].id;
+        }
+
+        loaded = true;
         loadFailed = false;
         renderAll();
         setStatus(STATUS_DEFAULT, false);
       } catch (e) {
         loadFailed = true;
         setStatus(`⚠️ 데이터를 불러오지 못했어요 (${e.message}) — 새로고침을 눌러 다시 시도해 주세요.`, true);
-        if (!state.routes.length) renderAll();
+        if (!state.trips.length) renderAll();
       } finally {
         setLoading(false);
       }
