@@ -1,1 +1,855 @@
-ok
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>리스본 항공권 추적</title>
+  <meta name="description" content="인천(ICN)–리스본(LIS) 2027년 4~6월 성인 2인 Standard 항공권 가격 추적">
+  <meta name="theme-color" content="#0b1f3b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="리스본 항공권">
+  <style>
+    :root {
+      --ground: #F6F7F9;
+      --card: #FFFFFF;
+      --fill: #F3F4F6;
+      --text: #111214;
+      --quiet: #6B7078;
+      --faint: #9AA0A8;
+      --key: #111214;
+      --on-key: #FFFFFF;
+      --down: #1D4ED8;
+      --down-bg: #EFF6FF;
+      --up: #B91C1C;
+      --up-bg: #FEF2F2;
+      --warn: #B45309;
+      --warn-bg: #FFFBEB;
+      --ok: #15803D;
+      --ok-bg: #F0FDF4;
+      --klm: #0076B6;
+      --sas: #1D2C59;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #101114;
+        --card: #1B1D22;
+        --fill: rgb(255 255 255 / .08);
+        --text: #F4F5F7;
+        --quiet: #B6BAC4;
+        --faint: #7E8490;
+        --key: #F4F5F7;
+        --on-key: #111214;
+        --down: #60A5FA;
+        --down-bg: rgb(96 165 250 / .16);
+        --up: #F87171;
+        --up-bg: rgb(248 113 113 / .16);
+        --warn: #FBBF24;
+        --warn-bg: rgb(251 191 36 / .16);
+        --ok: #4ADE80;
+        --ok-bg: rgb(74 222 128 / .16);
+        --klm: #38BDF8;
+        --sas: #93C5FD;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: Pretendard, system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 2px 2px;
+    }
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .title-icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: #0b1f3b;
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+    }
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--quiet);
+    }
+    .hero {
+      border-radius: 20px;
+      padding: 20px;
+      background: linear-gradient(135deg, #0b1f3b 0%, #14335f 55%, #1d4e89 100%);
+      color: #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hero-label {
+      font-size: 13px;
+      color: rgb(255 255 255 / .78);
+    }
+    .hero-price {
+      margin-top: 4px;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    .hero-unit {
+      font-size: 18px;
+      font-weight: 500;
+      color: rgb(255 255 255 / .8);
+      margin-left: 2px;
+    }
+    .hero-meta {
+      margin-top: 6px;
+      font-size: 13px;
+      color: rgb(255 255 255 / .82);
+    }
+    .hero-badge {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgb(255 255 255 / .16);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .hero-stat {
+      background: rgb(255 255 255 / .12);
+      border-radius: 12px;
+      padding: 10px 12px;
+      min-width: 0;
+    }
+    .hero-stat-k {
+      font-size: 11px;
+      color: rgb(255 255 255 / .74);
+    }
+    .hero-stat-v {
+      margin-top: 3px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 16px;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .section-note {
+      font-size: 12px;
+      color: var(--quiet);
+    }
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      margin-bottom: 12px;
+      min-width: 0;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      appearance: none;
+      border: 0;
+      background: var(--fill);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 14px;
+      min-height: 44px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 120ms ease-out, opacity 120ms ease-out;
+    }
+    .chip:active { transform: scale(.97); }
+    .chip[aria-pressed="true"] {
+      background: var(--key);
+      color: var(--on-key);
+    }
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .row {
+      background: var(--fill);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    .row:active { transform: scale(.985); }
+    .row-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .row-left { min-width: 0; }
+    .row-title-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .airline-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .row-date {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .row-airline {
+      font-size: 12px;
+      color: var(--quiet);
+      font-weight: 600;
+    }
+    .row-sub {
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--quiet);
+      line-height: 1.45;
+    }
+    .row-layover {
+      margin-top: 5px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--card);
+      border-radius: 8px;
+      padding: 4px 8px;
+    }
+    .row-layover .lay-k {
+      color: var(--quiet);
+      font-weight: 600;
+      margin-right: 2px;
+    }
+    .row-transfer {
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ok);
+    }
+    .row-transfer.check {
+      color: var(--warn);
+    }
+    .row-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .row-price {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .row-pp {
+      margin-top: 2px;
+      font-size: 11px;
+      color: var(--quiet);
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--quiet);
+    }
+    .tag.down { background: var(--down-bg); color: var(--down); }
+    .tag.up { background: var(--up-bg); color: var(--up); }
+    .tag.warn { background: var(--warn-bg); color: var(--warn); }
+    .tag.ok { background: var(--ok-bg); color: var(--ok); }
+    .detail {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgb(128 128 128 / .18);
+      font-size: 12px;
+      color: var(--quiet);
+      line-height: 1.55;
+      display: none;
+    }
+    .row.open .detail { display: block; }
+    .leg-group {
+      margin-bottom: 8px;
+    }
+    .leg-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--quiet);
+      margin-bottom: 3px;
+    }
+    .detail-line {
+      margin: 2px 0;
+      color: var(--text);
+      font-size: 12px;
+    }
+    .detail-layover {
+      margin: 2px 0;
+      color: var(--down);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .chart-box {
+      width: 100%;
+      overflow: hidden;
+    }
+    .chart-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--quiet);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-line {
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+    }
+    .tips {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .tips li {
+      background: var(--fill);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .tips strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 13px;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 12px;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--fill);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn:disabled { opacity: .6; cursor: default; }
+    .btn.primary {
+      grid-column: 1 / -1;
+      background: var(--key);
+      color: var(--on-key);
+    }
+    .btn.wide { grid-column: 1 / -1; }
+    .status-note {
+      margin: 10px 0 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--quiet);
+      line-height: 1.5;
+    }
+    .status-note.error { color: var(--up); font-weight: 600; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 740px) {
+      .grid-2 {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: start;
+      }
+      .list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .actions {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .btn.wide { grid-column: auto; }
+    }
+    .empty {
+      padding: 20px 12px;
+      text-align: center;
+      color: var(--quiet);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .foot {
+      text-align: center;
+      font-size: 12px;
+      color: var(--quiet);
+      padding: 4px 0 8px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="title-row">
+        <span class="title-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M21 3.5c-1.3-.4-3.1.2-4.6 1.5L13.2 7.7 5.6 6.1c-.5-.1-1 .1-1.3.5l-.4.6c-.3.5-.2 1.1.2 1.4L9 11.6l-2.2 2.9H4.4L3 16l3.2 2 2 3.2 1.5-1.4v-2.4l2.9-2.2 3.1 4.9c.3.5.9.6 1.4.3l.6-.4c.4-.3.6-.8.5-1.3l-1.6-7.6 2.7-3.2C22.3 7 22.4 4.5 21 3.5z"/></svg>
+        </span>
+        <div>
+          <h1>리스본 항공권 추적</h1>
+          <p class="sub" id="updatedAt">인천(ICN) ↔ 리스본(LIS) · 성인 2인 Standard 기준</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero" aria-label="현재 최저가 요약">
+      <div class="hero-top">
+        <div>
+          <div class="hero-label" id="heroLabel">전체 최저 Standard (위탁 23kg×1/인 포함)</div>
+          <div class="hero-price"><span id="heroPrice">—</span><span class="hero-unit">원</span></div>
+          <div class="hero-meta" id="heroMeta">데이터 불러오는 중…</div>
+        </div>
+        <span class="hero-badge" id="heroBadge" style="display:none;"></span>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-k">4월 균형 추천</div>
+          <div class="hero-stat-v" id="statApr">—</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-k">5월 최저</div>
+          <div class="hero-stat-v" id="statMay">—</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-k">6월 최저</div>
+          <div class="hero-stat-v" id="statJun">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2 class="section-title">일정별 Standard 비교</h2>
+        <span class="section-note">항목을 눌러 상세 보기</span>
+      </div>
+      <div class="chips" role="toolbar" aria-label="필터">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-filter="KLM" aria-pressed="false">KLM</button>
+        <button class="chip" type="button" data-filter="SAS" aria-pressed="false">SAS</button>
+        <button class="chip" type="button" data-filter="4" aria-pressed="false">4월</button>
+        <button class="chip" type="button" data-filter="5" aria-pressed="false">5월</button>
+        <button class="chip" type="button" data-filter="6" aria-pressed="false">6월</button>
+        <button class="chip" type="button" data-filter="me" aria-pressed="false">중동 경유</button>
+        <button class="chip" type="button" data-filter="cn" aria-pressed="false">중국 경유</button>
+      </div>
+      <div class="list" id="routeList"><div class="empty">데이터 불러오는 중…</div></div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <div class="section-head">
+          <h2 class="section-title">가격 추이</h2>
+          <span class="section-note">2인 Standard 총액</span>
+        </div>
+        <div class="chart-box" id="chartBox"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="legend-line" style="background: var(--klm);"></span>KLM 4/6~4/15</span>
+          <span class="legend-item"><span class="legend-line" style="background: var(--ok);"></span>KLM 5/18~5/27</span>
+          <span class="legend-item"><span class="legend-line" style="background: var(--sas);"></span>SAS 4/6~4/14</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2 class="section-title">체크 메모</h2>
+          <span class="section-note">수하물 · 환승 · 유류</span>
+        </div>
+        <ul class="tips" id="tipsList"></ul>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="actions">
+        <button class="btn primary" type="button" id="refreshBtn">🔄 새로고침</button>
+        <a class="btn" href="https://www.klm.co.kr/" target="_blank" rel="noopener">KLM 공식 검색</a>
+        <a class="btn" href="https://www.flysas.com/kr-ko" target="_blank" rel="noopener">SAS 공식 검색</a>
+        <a class="btn wide" href="https://flight.naver.com/" target="_blank" rel="noopener">네이버 항공권</a>
+      </div>
+      <p class="status-note" id="statusNote" aria-live="polite">오전 9시 · 저녁 9시 자동 갱신 · 새로고침으로 최신 데이터 불러오기</p>
+    </section>
+
+    <p class="foot" id="footNote">매일 오전 9시 · 저녁 9시 자동 갱신 · 예약 전 공식 결제 화면 재확인 권장</p>
+  </div>
+
+  <script>
+    const DATA_URL = "./data.json";
+    const STATUS_DEFAULT = "오전 9시 · 저녁 9시 자동 갱신 · 새로고침으로 최신 데이터 불러오기";
+
+    const state = {
+      updated_at: "",
+      routes: [],
+      history: [],
+      tips: []
+    };
+
+    let activeFilter = "all";
+    const openIds = new Set();
+    let loading = false;
+
+    const won = (n) => Number(n).toLocaleString("ko-KR");
+    const man = (n) => (Number(n) / 10000).toFixed(1) + "만";
+    const byId = (id) => document.getElementById(id);
+
+    function setStatus(text, isError) {
+      const el = byId("statusNote");
+      el.textContent = text;
+      el.className = "status-note" + (isError ? " error" : "");
+    }
+
+    function renderUpdated() {
+      const base = "인천(ICN) ↔ 리스본(LIS) · 성인 2인 Standard";
+      byId("updatedAt").textContent = state.updated_at
+        ? `${base} · 기준 ${state.updated_at}`
+        : `${base} 기준`;
+    }
+
+    function renderHero() {
+      const routes = state.routes;
+      const coreRoutes = routes.filter((r) => !r.region || r.region === "eu");
+      const sorted = [...coreRoutes].sort((a, b) => a.total - b.total);
+      const badge = byId("heroBadge");
+
+      if (sorted.length) {
+        const best = sorted[0];
+        byId("heroPrice").textContent = won(best.total);
+        byId("heroMeta").textContent =
+          `${best.airline} · ${best.dates} ${best.nights} · ${best.hub} 환승 ${best.outLayover.replace("시간 ", "h").replace("분", "")} / ${best.inLayover.replace("시간 ", "h").replace("분", "")}`;
+        const badgeTag = (best.tags || []).find((t) => t.cls === "warn");
+        badge.textContent = badgeTag ? badgeTag.text : "위탁 23kg 포함";
+        badge.style.display = "inline-block";
+      } else {
+        byId("heroPrice").textContent = "—";
+        byId("heroMeta").textContent = routes.length ? "유럽 노선 데이터 없음" : "데이터를 불러오지 못했어요";
+        badge.textContent = "";
+        badge.style.display = "none";
+      }
+
+      const klmApr = coreRoutes.find((r) => r.id === "klm-0406-0415");
+      const mayMin = coreRoutes.filter((r) => r.month === "5").sort((a, b) => a.total - b.total)[0];
+      const junMin = coreRoutes.filter((r) => r.month === "6").sort((a, b) => a.total - b.total)[0];
+      byId("statApr").textContent = klmApr ? man(klmApr.total) : "—";
+      byId("statMay").textContent = mayMin ? man(mayMin.total) : "—";
+      byId("statJun").textContent = junMin ? man(junMin.total) : "—";
+    }
+
+    function renderRoutes() {
+      const list = byId("routeList");
+      const routes = state.routes;
+
+      if (!routes.length) {
+        list.innerHTML = `<div class="empty">항공권 데이터를 불러오지 못했어요.<br>아래 새로고침 버튼을 눌러 다시 시도해 주세요.</div>`;
+        return;
+      }
+
+      const filtered = routes
+        .filter((r) => {
+          const reg = r.region || "eu";
+          if (activeFilter === "all") return reg === "eu";
+          if (activeFilter === "me") return reg === "me";
+          if (activeFilter === "cn") return reg === "cn";
+          if (activeFilter === "KLM" || activeFilter === "SAS") return r.airline === activeFilter;
+          return r.month === activeFilter && reg === "eu";
+        })
+        .sort((a, b) => a.total - b.total);
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="empty">조건에 맞는 일정이 없어요.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map((r) => {
+        const dotColor = r.airline === "KLM"
+          ? "var(--klm)"
+          : r.airline === "SAS"
+            ? "var(--sas)"
+            : (r.region === "me" ? "var(--warn)" : "var(--up)");
+        const isOpen = openIds.has(r.id);
+        const tagsHtml = (r.tags || [])
+          .map((t) => `<span class="tag ${t.cls || ""}">${t.text}</span>`)
+          .join("");
+        return `
+          <article class="row ${isOpen ? "open" : ""}" data-id="${r.id}" tabindex="0" role="button" aria-expanded="${isOpen}">
+            <div class="row-main">
+              <div class="row-left">
+                <div class="row-title-line">
+                  <span class="airline-dot" style="background:${dotColor}"></span>
+                  <span class="row-date">${r.dates}</span>
+                  <span class="row-airline">${r.airline} · ${r.nights}</span>
+                </div>
+                <div class="row-layover"><span class="lay-k">${r.hub} 환승</span>출국 ${r.outLayover} · 귀국 ${r.inLayover}</div>
+                ${r.transfer ? `<div class="row-transfer ${r.transferWarn ? "check" : ""}">${r.transfer}</div>` : ""}
+              </div>
+              <div class="row-right">
+                <div class="row-price">${won(r.total)}원</div>
+                <div class="row-pp">1인 ${won(Math.round(r.total / 2))}원</div>
+              </div>
+            </div>
+            ${tagsHtml ? `<div class="tags">${tagsHtml}</div>` : ""}
+            <div class="detail">
+              <div class="leg-group">
+                <div class="leg-label">가는편</div>
+                ${(r.outLegs || [r.outTime]).map((l) => `<div class="${l.includes("환승") ? "detail-layover" : "detail-line"}">${l}</div>`).join("")}
+              </div>
+              <div class="leg-group">
+                <div class="leg-label">오는편</div>
+                ${(r.inLegs || [r.inTime]).map((l) => `<div class="${l.includes("환승") ? "detail-layover" : "detail-line"}">${l}</div>`).join("")}
+              </div>
+              <div style="margin-top:6px;">${r.note || ""}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      list.querySelectorAll(".row").forEach((el) => {
+        const toggle = () => {
+          const id = el.getAttribute("data-id");
+          if (openIds.has(id)) openIds.delete(id);
+          else openIds.add(id);
+          renderRoutes();
+        };
+        el.addEventListener("click", toggle);
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+      });
+    }
+
+    document.querySelectorAll(".chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.getAttribute("data-filter");
+        document.querySelectorAll(".chip").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        renderRoutes();
+      });
+    });
+
+    function renderChart() {
+      const box = byId("chartBox");
+      const pts = Array.isArray(state.history) ? state.history : [];
+      if (!pts.length) {
+        box.innerHTML = `<div class="empty">${state.routes.length ? "아직 누적 기록이 없어요." : "가격 추이를 불러오지 못했어요."}</div>`;
+        return;
+      }
+      const w = 440, h = 190, pl = 44, pr = 18, pt = 18, pb = 28;
+      const vals = [];
+      pts.forEach((p) => {
+        if (p.klm04) vals.push(p.klm04);
+        if (p.klm05) vals.push(p.klm05);
+        if (p.sas0414) vals.push(p.sas0414);
+      });
+      if (!vals.length) {
+        box.innerHTML = `<div class="empty">아직 누적 기록이 없어요.</div>`;
+        return;
+      }
+      const minV = Math.floor((Math.min(...vals) - 100000) / 100000) * 100000;
+      const maxV = Math.ceil((Math.max(...vals) + 100000) / 100000) * 100000;
+      const span = Math.max(100000, maxV - minV);
+      const xAt = (i) => pts.length === 1 ? (pl + (w - pr)) / 2 : pl + (i / (pts.length - 1)) * (w - pl - pr);
+      const yAt = (v) => pt + ((maxV - v) / span) * (h - pt - pb);
+
+      const gridLines = [0, 0.5, 1].map((t) => {
+        const val = minV + t * span;
+        const y = yAt(val);
+        return `
+          <line x1="${pl}" y1="${y}" x2="${w - pr}" y2="${y}" stroke="var(--fill)" stroke-width="1.2"/>
+          <text x="${pl - 6}" y="${y + 4}" text-anchor="end" fill="var(--quiet)" font-size="10">${Math.round(val / 10000)}만</text>
+        `;
+      }).join("");
+
+      const xLabels = pts.map((p, i) => `
+        <text x="${xAt(i)}" y="${h - 8}" text-anchor="middle" fill="var(--quiet)" font-size="10">${p.date}</text>
+      `).join("");
+
+      function series(key, color) {
+        const valid = pts.map((p, i) => p[key] ? { x: xAt(i), y: yAt(p[key]), v: p[key] } : null).filter(Boolean);
+        if (!valid.length) return "";
+        const line = valid.length > 1
+          ? `<polyline fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${valid.map((p) => `${p.x},${p.y}`).join(" ")}"/>`
+          : "";
+        const dots = valid.map((p, idx) => `
+          <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="${color}"/>
+          ${idx === valid.length - 1 ? `<text x="${p.x}" y="${p.y - 9}" text-anchor="${valid.length > 1 ? "end" : "middle"}" fill="${color}" font-size="10" font-weight="700">${man(p.v)}</text>` : ""}
+        `).join("");
+        return line + dots;
+      }
+
+      box.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="항공권 가격 추이 차트">
+          ${gridLines}
+          ${xLabels}
+          ${series("klm04", "var(--klm)")}
+          ${series("klm05", "var(--ok)")}
+          ${series("sas0414", "var(--sas)")}
+        </svg>
+      `;
+    }
+
+    function renderTips() {
+      const ul = byId("tipsList");
+      const tips = Array.isArray(state.tips) ? state.tips : [];
+      if (!tips.length) {
+        ul.innerHTML = `<li>체크 메모를 불러오지 못했어요.</li>`;
+        return;
+      }
+      ul.innerHTML = tips.map((t) => `
+        <li><strong>${t.title}</strong>${t.body}</li>
+      `).join("");
+    }
+
+    function renderAll() {
+      renderUpdated();
+      renderHero();
+      renderRoutes();
+      renderChart();
+      renderTips();
+    }
+
+    function setLoading(on) {
+      loading = on;
+      const btn = byId("refreshBtn");
+      btn.disabled = on;
+      btn.textContent = on ? "불러오는 중…" : "🔄 새로고침";
+    }
+
+    async function loadData() {
+      if (loading) return;
+      setLoading(true);
+      setStatus("최신 데이터 불러오는 중…", false);
+      try {
+        if (location.protocol === "file:") {
+          throw new Error("file:// 에서는 데이터를 불러올 수 없습니다");
+        }
+        const res = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!data || !Array.isArray(data.routes)) throw new Error("데이터 형식이 올바르지 않습니다");
+
+        state.updated_at = data.updated_at || "";
+        state.routes = data.routes;
+        state.history = Array.isArray(data.history) ? data.history : [];
+        state.tips = Array.isArray(data.tips) ? data.tips : [];
+        renderAll();
+        setStatus(STATUS_DEFAULT, false);
+      } catch (e) {
+        setStatus(`⚠️ 데이터를 불러오지 못했어요 (${e.message}) — 새로고침을 눌러 다시 시도해 주세요.`, true);
+        if (!state.routes.length) renderAll();
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    byId("refreshBtn").addEventListener("click", loadData);
+
+    renderAll();
+    loadData();
+  </script>
+</body>
+</html>
