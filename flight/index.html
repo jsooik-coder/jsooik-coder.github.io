@@ -389,6 +389,110 @@
       height: 3px;
       border-radius: 2px;
     }
+    .chart-sub {
+      margin: -4px 0 10px;
+      font-size: 12px;
+      color: var(--quiet);
+      line-height: 1.45;
+    }
+    .ref-card .section-head {
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .title-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--quiet);
+      letter-spacing: 0;
+    }
+    .ref-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--warn-bg);
+      color: var(--warn);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .ref-line {
+      margin: 0 0 14px;
+      font-size: 12px;
+      color: var(--quiet);
+      line-height: 1.5;
+    }
+    .trend-block {
+      padding-top: 4px;
+    }
+    .trend-block + .trend-block {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgb(128 128 128 / .18);
+    }
+    .trend-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2px 8px;
+      margin-bottom: 4px;
+    }
+    .trend-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .trend-note {
+      font-size: 11px;
+      color: var(--quiet);
+    }
+    .trend-chart svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .trend-legend {
+      gap: 6px 12px;
+      margin-top: 6px;
+      font-size: 11px;
+    }
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .legend-swatch {
+      width: 20px;
+      height: 8px;
+      flex-shrink: 0;
+    }
+    .legend-box {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .legend-box-dash {
+      background: transparent;
+      border: 1.2px dashed var(--faint);
+    }
+    .trend-foot {
+      margin: 6px 0 0;
+      font-size: 11px;
+      color: var(--quiet);
+      line-height: 1.45;
+    }
+    .trend-footnote {
+      margin: 14px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid rgb(128 128 128 / .18);
+      font-size: 11px;
+      color: var(--quiet);
+      line-height: 1.55;
+    }
     .tips {
       display: flex;
       flex-direction: column;
@@ -542,9 +646,9 @@
     <div class="grid-2">
       <section class="card">
         <div class="section-head">
-          <h2 class="section-title">가격 추이</h2>
-          <span class="section-note">2인 Standard 총액</span>
+          <h2 class="section-title">실제 일별 추적 차트 (12/26~)</h2>
         </div>
+        <p class="chart-sub">우리 조회 기준 · KLM / SAS Standard 성인 2인 총액 (실측)</p>
         <div class="chart-box" id="chartBox"></div>
         <div class="legend">
           <span class="legend-item"><span class="legend-line" style="background: var(--klm);"></span>KLM 4/6~4/15</span>
@@ -561,6 +665,15 @@
         <ul class="tips" id="tipsList"></ul>
       </section>
     </div>
+
+    <section class="card ref-card" aria-labelledby="trendTitle">
+      <div class="section-head">
+        <h2 class="section-title" id="trendTitle">2026년 연간 참고 트렌드 <span class="title-sub">(월별 시세 · 유류할증료)</span></h2>
+        <span class="ref-badge">참고용 · 외부 데이터</span>
+      </div>
+      <p class="ref-line" id="trendLabel">참고용 · 트립닷컴 1인 왕복 평균 &amp; 대한항공 월별 유류할증료 공지</p>
+      <div id="trendCharts"><div class="empty">연간 참고 트렌드 불러오는 중…</div></div>
+    </section>
 
     <section class="card">
       <div class="actions">
@@ -583,7 +696,8 @@
       updated_at: "",
       routes: [],
       history: [],
-      tips: []
+      tips: [],
+      yearly_trend: null
     };
 
     let activeFilter = "all";
@@ -797,6 +911,215 @@
       `;
     }
 
+    const escHtml = (v) => String(v)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+    const monthOf = (m) => {
+      const parts = String(m).split(".");
+      return parts.length > 1 ? Number(parts[1]) + "월" : String(m);
+    };
+
+    function buildAvgSvg(yt) {
+      const W = 360, H = 230, pl = 38, pr = 14, pt = 34, pb = 32;
+      const plotB = H - pb;
+      const all = Array.isArray(yt.avg) ? yt.avg : [];
+      const pts = all.filter((d) => d && d.v != null);
+      if (!pts.length) return "";
+      const n = pts.length;
+      const yMin = 100, yMax = 210;
+      const xAt = (i) => n === 1 ? pl + (W - pl - pr) / 2 : pl + (i / (n - 1)) * (W - pl - pr);
+      const yAt = (v) => pt + ((yMax - v) / (yMax - yMin)) * (plotB - pt);
+      const vals = pts.map((d) => d.v / 10000);
+      const maxV = Math.max.apply(null, vals);
+      const minV = Math.min.apply(null, vals);
+      const maxI = vals.indexOf(maxV);
+      const minI = vals.indexOf(minV);
+
+      let grid = "";
+      [100, 150, 200].forEach((g) => {
+        const y = yAt(g);
+        grid += `<line x1="${pl}" y1="${y.toFixed(1)}" x2="${W - pr}" y2="${y.toFixed(1)}" stroke="rgb(128 128 128 / .22)" stroke-width="1"/>`;
+        grid += `<text x="${pl - 6}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="var(--quiet)" font-size="9.5">${g}</text>`;
+      });
+
+      const ticks = [0, 3, 6, 9, n - 1].filter((v, i, arr) => arr.indexOf(v) === i && v < n);
+      let xLabels = "";
+      ticks.forEach((i) => {
+        const isFirst = i === 0;
+        const isLast = i === n - 1 && n > 1;
+        const anchor = isFirst ? "start" : (isLast ? "end" : "middle");
+        const x = isFirst ? xAt(i) - 2 : (isLast ? xAt(i) + 2 : xAt(i));
+        xLabels += `<text x="${x.toFixed(1)}" y="${H - 12}" text-anchor="${anchor}" fill="var(--quiet)" font-size="9">${escHtml(pts[i].m)}</text>`;
+      });
+
+      const linePts = pts.map((d, i) => `${xAt(i).toFixed(1)},${yAt(d.v / 10000).toFixed(1)}`).join(" ");
+      const areaPath = `M ${xAt(0).toFixed(1)} ${plotB} ` +
+        pts.map((d, i) => `L ${xAt(i).toFixed(1)} ${yAt(d.v / 10000).toFixed(1)}`).join(" ") +
+        ` L ${xAt(n - 1).toFixed(1)} ${plotB} Z`;
+
+      let refsSvg = "";
+      (yt.refs || []).forEach((r) => {
+        if (!r || r.v == null) return;
+        const mv = r.v / 10000;
+        if (mv < yMin || mv > yMax) return;
+        const y = yAt(mv);
+        const color = r.cls === "sas" ? "var(--sas)" : "var(--klm)";
+        const dash = r.cls === "sas" ? "1.5 3.5" : "5 4";
+        refsSvg += `<line x1="${pl}" y1="${y.toFixed(1)}" x2="${W - pr}" y2="${y.toFixed(1)}" stroke="${color}" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="${dash}"/>`;
+      });
+
+      let dots = "";
+      pts.forEach((d, i) => {
+        const isMax = i === maxI, isMin = i === minI;
+        const cx = xAt(i), cy = yAt(d.v / 10000);
+        const fill = isMax ? "var(--up)" : (isMin ? "var(--ok)" : "var(--klm)");
+        dots += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isMax || isMin ? 4.6 : 3}" fill="${fill}" stroke="var(--card)" stroke-width="1.4"/>`;
+      });
+
+      const halo = `paint-order="stroke" stroke="var(--card)" stroke-width="4" stroke-linejoin="round"`;
+      let hi = "";
+      hi += `<text x="${xAt(maxI).toFixed(1)}" y="${(yAt(maxV) - 9).toFixed(1)}" text-anchor="middle" fill="var(--up)" font-size="11" font-weight="700" ${halo}>${escHtml(monthOf(pts[maxI].m))} 최고 ${maxV.toFixed(1)}만</text>`;
+      hi += `<text x="${(xAt(minI) + 3).toFixed(1)}" y="${(yAt(minV) - 12).toFixed(1)}" text-anchor="end" fill="var(--ok)" font-size="11" font-weight="700" ${halo}>${escHtml(monthOf(pts[minI].m))} 최저 ${minV.toFixed(1)}만</text>`;
+
+      const aria = `2026년 월별 ICN–LIS 1인 왕복 평균 항공권 시세 (${monthOf(pts[maxI].m)} 최고 ${maxV.toFixed(1)}만, ${monthOf(pts[minI].m)} 최저 ${minV.toFixed(1)}만)`;
+      return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escHtml(aria)}">
+        <defs>
+          <linearGradient id="ytAvgFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" style="stop-color: var(--klm); stop-opacity: .28"/>
+            <stop offset="100%" style="stop-color: var(--klm); stop-opacity: .02"/>
+          </linearGradient>
+        </defs>
+        ${grid}
+        <path d="${areaPath}" fill="url(#ytAvgFill)"/>
+        ${refsSvg}
+        <polyline fill="none" stroke="var(--klm)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${linePts}"/>
+        ${dots}
+        ${xLabels}
+        ${hi}
+      </svg>`;
+    }
+
+    function buildFuelSvg(yt) {
+      const W = 360, H = 222, pl = 26, pr = 12, pt = 26, pb = 32;
+      const plotB = H - pb;
+      const rows = Array.isArray(yt.fuel) ? yt.fuel : [];
+      if (!rows.length) return "";
+      const maxLv = 33;
+      const slot = (W - pl - pr) / rows.length;
+      const barW = Math.min(15, slot - 8);
+      const cx = (i) => pl + i * slot + slot / 2;
+      const yAt = (lv) => plotB - (lv / maxLv) * (plotB - pt);
+      const lvs = rows.filter((r) => r && r.lv != null).map((r) => r.lv);
+      const peakLv = lvs.length ? Math.max.apply(null, lvs) : null;
+      const peakI = rows.findIndex((r) => r && r.lv === peakLv);
+
+      let grid = "";
+      [0, 10, 20, 30].forEach((g) => {
+        const y = yAt(g);
+        grid += `<line x1="${pl}" y1="${y.toFixed(1)}" x2="${W - pr}" y2="${y.toFixed(1)}" stroke="rgb(128 128 128 / .22)" stroke-width="1"/>`;
+        grid += `<text x="${pl - 5}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="var(--quiet)" font-size="9">${g}</text>`;
+      });
+
+      let bars = "";
+      let labels = "";
+      rows.forEach((r, i) => {
+        const x = pl + i * slot + (slot - barW) / 2;
+        if (!r || r.lv == null) {
+          const h = 10;
+          bars += `<rect x="${x.toFixed(1)}" y="${(plotB - h).toFixed(1)}" width="${barW.toFixed(1)}" height="${h}" rx="2.5" fill="none" stroke="var(--faint)" stroke-width="1.2" stroke-dasharray="3 2"/>`;
+          labels += `<text x="${cx(i).toFixed(1)}" y="${(plotB - h - 5).toFixed(1)}" text-anchor="middle" fill="var(--quiet)" font-size="9">${escHtml(r && r.note ? r.note : "미확인")}</text>`;
+          return;
+        }
+        const yTop = yAt(r.lv);
+        const isPeak = i === peakI;
+        const isLast = i === rows.length - 1;
+        const fill = isPeak ? "var(--up)" : (isLast ? "var(--ok)" : "var(--warn)");
+        const op = isPeak || isLast ? "1" : ".72";
+        bars += `<rect x="${x.toFixed(1)}" y="${yTop.toFixed(1)}" width="${barW.toFixed(1)}" height="${(plotB - yTop).toFixed(1)}" rx="2.5" fill="${fill}" fill-opacity="${op}"/>`;
+        const strong = isPeak || isLast;
+        labels += `<text x="${cx(i).toFixed(1)}" y="${(yTop - 5).toFixed(1)}" text-anchor="middle" fill="${isPeak ? "var(--up)" : (isLast ? "var(--ok)" : "var(--quiet)")}" font-size="${strong ? "10.5" : "9"}" font-weight="${strong ? "700" : "500"}">${r.lv}</text>`;
+      });
+
+      const ticks = [0, 3, 6, 9, rows.length - 1].filter((v, i, arr) => arr.indexOf(v) === i && v < rows.length);
+      let xLabels = "";
+      ticks.forEach((i) => {
+        const isFirst = i === 0;
+        const isLast = i === rows.length - 1;
+        const anchor = isFirst ? "start" : (isLast ? "end" : "middle");
+        const x = isFirst ? cx(i) - barW / 2 - 2 : (isLast ? cx(i) + barW / 2 + 2 : cx(i));
+        xLabels += `<text x="${x.toFixed(1)}" y="${H - 12}" text-anchor="${anchor}" fill="var(--quiet)" font-size="9">${escHtml(rows[i].m)}</text>`;
+      });
+
+      const last = rows[rows.length - 1];
+      const aria = `2026년 월별 대한항공 유류할증료 단계 (${peakLv != null ? peakLv + "단계 최고" : ""}, ${last && last.lv != null ? last.m + " " + last.lv + "단계" : ""})`;
+      return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escHtml(aria)}">
+        ${grid}
+        ${bars}
+        ${labels}
+        ${xLabels}
+      </svg>`;
+    }
+
+    function renderYearlyTrend(yt, failed) {
+      const box = document.getElementById("trendCharts");
+      if (!box) return;
+      if (!yt) {
+        box.innerHTML = `<div class="empty">${failed ? "연간 참고 트렌드를 불러오지 못했어요." : "연간 참고 트렌드 불러오는 중…"}</div>`;
+        return;
+      }
+      const labelEl = document.getElementById("trendLabel");
+      if (labelEl && yt.label) labelEl.textContent = yt.label;
+      const avgSvg = buildAvgSvg(yt);
+      const fuelSvg = buildFuelSvg(yt);
+      const avgPts = (Array.isArray(yt.avg) ? yt.avg : []).filter((d) => d && d.v != null);
+      const avgVals = avgPts.map((d) => d.v / 10000);
+      const maxV = avgVals.length ? Math.max.apply(null, avgVals) : 0;
+      const minV = avgVals.length ? Math.min.apply(null, avgVals) : 0;
+      const maxP = avgPts[avgVals.indexOf(maxV)] || { m: "" };
+      const minP = avgPts[avgVals.indexOf(minV)] || { m: "" };
+      const refItems = (yt.refs || []).map((r) => {
+        const color = r.cls === "sas" ? "var(--sas)" : "var(--klm)";
+        const dash = r.cls === "sas" ? "1.5 3.5" : "5 4";
+        return `<span class="legend-item"><svg class="legend-swatch" viewBox="0 0 20 8" aria-hidden="true"><line x1="1" y1="4" x2="19" y2="4" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-dasharray="${dash}"/></svg>${escHtml(r.name)} ${(r.v / 10000).toFixed(1)}만</span>`;
+      }).join("");
+      const fuelRows = Array.isArray(yt.fuel) ? yt.fuel : [];
+      const lastFuel = fuelRows.length ? fuelRows[fuelRows.length - 1] : null;
+      const peakFuel = fuelRows.reduce((a, b) => (b && b.lv != null && (!a || b.lv > a.lv)) ? b : a, null);
+      const lowFuel = fuelRows.find((r) => r && r.lv == null && r.note);
+
+      box.innerHTML = `
+        <div class="trend-block">
+          <div class="trend-head">
+            <h3 class="trend-title">월별 1인 왕복 평균 시세</h3>
+            <span class="trend-note">트립닷컴 과거 12개월 · ICN–LIS · 만원</span>
+          </div>
+          <div class="trend-chart">${avgSvg}</div>
+          <div class="legend trend-legend">
+            ${refItems}
+            <span class="legend-item"><span class="legend-dot" style="background: var(--up);"></span>${escHtml(monthOf(maxP.m))} 최고 ${maxV.toFixed(1)}만</span>
+            <span class="legend-item"><span class="legend-dot" style="background: var(--ok);"></span>${escHtml(monthOf(minP.m))} 최저 ${minV.toFixed(1)}만</span>
+          </div>
+          <p class="trend-foot">2027년 1월 시세는 집계 전이라 차트에서 제외했습니다.</p>
+        </div>
+        <div class="trend-block">
+          <div class="trend-head">
+            <h3 class="trend-title">유류할증료 단계 추이 (대한항공)</h3>
+            <span class="trend-note">국제선 33단계 체계 · 월별 공지</span>
+          </div>
+          <div class="trend-chart">${fuelSvg}</div>
+          <div class="legend trend-legend">
+            <span class="legend-item"><span class="legend-box" style="background: var(--warn); opacity: .72;"></span>월별 단계</span>
+            <span class="legend-item"><span class="legend-box" style="background: var(--up);"></span>최고 ${peakFuel ? peakFuel.lv : ""}단계 (${peakFuel ? escHtml(monthOf(peakFuel.m)) : ""})</span>
+            <span class="legend-item"><span class="legend-box" style="background: var(--ok);"></span>${lastFuel ? escHtml(lastFuel.m) : ""} ${lastFuel ? lastFuel.lv : ""}단계 (인하)</span>
+            ${lowFuel ? `<span class="legend-item"><span class="legend-box legend-box-dash"></span>${escHtml(lowFuel.m)} ${escHtml(lowFuel.note)} (단계 미확인)</span>` : ""}
+          </div>
+        </div>
+        <p class="trend-footnote">${escHtml(yt.footnote || "")}</p>
+      `;
+    }
+
     function renderTips() {
       const ul = byId("tipsList");
       const tips = Array.isArray(state.tips) ? state.tips : [];
@@ -815,6 +1138,7 @@
       renderRoutes();
       renderChart();
       renderTips();
+      renderYearlyTrend(state.yearly_trend, loadFailed);
     }
 
     function setLoading(on) {
@@ -841,6 +1165,7 @@
         state.routes = data.routes;
         state.history = Array.isArray(data.history) ? data.history : [];
         state.tips = Array.isArray(data.tips) ? data.tips : [];
+        state.yearly_trend = data.yearly_trend || null;
         loadFailed = false;
         renderAll();
         setStatus(STATUS_DEFAULT, false);
