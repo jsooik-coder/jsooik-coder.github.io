@@ -226,6 +226,35 @@
       background: var(--key);
       color: var(--on-key);
     }
+    .day-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: -4px 0 12px;
+      min-width: 0;
+    }
+    .day-label {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--quiet);
+      white-space: nowrap;
+    }
+    .day-chips {
+      flex: 1;
+      display: flex;
+      gap: 6px;
+      min-width: 0;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .day-chips::-webkit-scrollbar { display: none; }
+    .chip.day {
+      flex: 1 0 0;
+      min-width: 40px;
+      padding: 0 8px;
+    }
     .list {
       display: flex;
       flex-direction: column;
@@ -643,6 +672,16 @@
         <button class="chip" type="button" data-filter="me" aria-pressed="false">중동 경유</button>
         <button class="chip" type="button" data-filter="cn" aria-pressed="false">중국 경유</button>
       </div>
+      <div class="day-row">
+        <span class="day-label" id="dayFilterLabel">출발 요일:</span>
+        <div class="day-chips" role="toolbar" aria-labelledby="dayFilterLabel">
+          <button class="chip day" type="button" data-filter="day-수" aria-pressed="false" aria-label="수요일 출발">수</button>
+          <button class="chip day" type="button" data-filter="day-목" aria-pressed="false" aria-label="목요일 출발">목</button>
+          <button class="chip day" type="button" data-filter="day-금" aria-pressed="false" aria-label="금요일 출발">금</button>
+          <button class="chip day" type="button" data-filter="day-토" aria-pressed="false" aria-label="토요일 출발">토</button>
+          <button class="chip day" type="button" data-filter="day-일" aria-pressed="false" aria-label="일요일 출발">일</button>
+        </div>
+      </div>
       <div class="list" id="routeList"><div class="empty">데이터 불러오는 중…</div></div>
     </section>
 
@@ -756,6 +795,13 @@
       byId("statJun").textContent = junMin ? man(junMin.total) : "—";
     }
 
+    function departDayOf(r) {
+      if (r && r.departDay) return String(r.departDay);
+      const head = String((r && r.dates) || "").split("~")[0];
+      const m = head.match(/\(([월화수목금토일])\)/);
+      return m ? m[1] : "";
+    }
+
     function renderRoutes() {
       const list = byId("routeList");
       const routes = state.routes;
@@ -767,8 +813,10 @@
         return;
       }
 
+      const isDayFilter = activeFilter.indexOf("day-") === 0;
       const filtered = routes
         .filter((r) => {
+          if (isDayFilter) return departDayOf(r) === activeFilter.slice(4);
           const reg = r.region || "eu";
           if (activeFilter === "all") return reg === "eu";
           if (activeFilter === "me") return reg === "me";
@@ -779,7 +827,16 @@
         .sort((a, b) => a.total - b.total);
 
       if (!filtered.length) {
-        list.innerHTML = `<div class="empty">조건에 맞는 일정이 없어요.</div>`;
+        if (isDayFilter) {
+          const day = activeFilter.slice(4);
+          const allTue = routes.every((r) => departDayOf(r) === "화");
+          const tail = allTue
+            ? ` (현재 저장된 ${routes.length}건은 모두 화요일 출발 · 다음 09:00/21:00 점검부터 추가 수집됩니다)`
+            : "";
+          list.innerHTML = `<div class="empty">아직 ${day}요일 출발 일정이 수집되지 않았어요.${tail}</div>`;
+        } else {
+          list.innerHTML = `<div class="empty">조건에 맞는 일정이 없어요.</div>`;
+        }
         return;
       }
 
