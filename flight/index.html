@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>항공권 가격 추적 · 멀티 노선 (LIS · TIA · BUD)</title>
-  <meta name="description" content="인천(ICN)–리스본(LIS)·티라나(TIA)·부다페스트(BUD) 2027년 항공권 가격 추적">
+  <title>항공권 가격 추적 · 멀티 노선 (LIS · TIA · MAD)</title>
+  <meta name="description" content="인천(ICN)–리스본(LIS)·티라나(TIA)·마드리드(MAD) 2027년 항공권 가격 추적">
   <meta name="theme-color" content="#0b1f3b">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -580,6 +580,15 @@
       color: var(--on-key);
     }
     .btn.wide { grid-column: 1 / -1; }
+    .refresh-wrap { grid-column: 1 / -1; min-width: 0; }
+    .refresh-wrap .btn.primary { width: 100%; }
+    .refresh-hint {
+      margin: 6px 2px 0;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--quiet);
+      line-height: 1.4;
+    }
     .status-note {
       margin: 10px 0 0;
       text-align: center;
@@ -977,12 +986,15 @@
 
     <section class="card">
       <div class="actions">
-        <button class="btn primary" type="button" id="refreshBtn">🔄 새로고침</button>
+        <div class="refresh-wrap">
+          <button class="btn primary" type="button" id="refreshBtn" title="최신 저장본 다시 불러오기 · 실시간 재조회는 피클 앱에서">🔄 새로고침</button>
+          <p class="refresh-hint" id="refreshHint">최신 저장본 다시 불러오기 · 실시간 재조회는 피클 앱에서</p>
+        </div>
         <a class="btn" href="https://www.klm.co.kr/" target="_blank" rel="noopener">KLM 공식 검색</a>
         <a class="btn" href="https://www.flysas.com/kr-ko" target="_blank" rel="noopener">SAS 공식 검색</a>
         <a class="btn wide" href="https://flight.naver.com/" target="_blank" rel="noopener">네이버 항공권</a>
       </div>
-      <p class="status-note" id="statusNote" aria-live="polite">오전 9시 · 저녁 9시 자동 갱신 · 새로고침으로 최신 데이터 불러오기</p>
+      <p class="status-note" id="statusNote" aria-live="polite">오전 9시 · 저녁 9시 자동 갱신 · 새로고침은 최신 저장본을 다시 불러옵니다</p>
     </section>
 
     <p class="foot" id="footNote">매일 오전 9시 · 저녁 9시 자동 갱신 · 예약 전 공식 결제 화면 재확인 권장</p>
@@ -992,7 +1004,7 @@
 
     const IS_APP_PAGE = false;
     const DATA_URL = "./data.json";
-    const STATUS_DEFAULT = "오전 9시 · 저녁 9시 자동 갱신 · 새로고침으로 최신 데이터 불러오기";
+    const STATUS_DEFAULT = "오전 9시 · 저녁 9시 자동 갱신 · 새로고침은 최신 저장본을 다시 불러옵니다";
 
     const state = {
       updated_at: "",
@@ -1005,8 +1017,8 @@
       ignav_quota: null
     };
 
-    const TRIP_FLAGS = { LIS: "🇵🇹", TIA: "🇦🇱", BUD: "🇭🇺" };
-    const TRIP_NAMES = { LIS: "리스본", TIA: "티라나", BUD: "부다페스트" };
+    const TRIP_FLAGS = { LIS: "🇵🇹", TIA: "🇦🇱", MAD: "🇪🇸" };
+    const TRIP_NAMES = { LIS: "리스본", TIA: "티라나", MAD: "마드리드" };
     const SCHENGEN_HUBS = ["AMS", "CDG", "CPH", "FRA", "MUC", "ZRH", "VIE", "FCO", "MAD", "BRU", "HEL"];
     const HUB_TIER_135 = ["CDG", "FRA", "AMS"];
     const HUB_TIER_125 = ["MUC", "FCO", "MAD", "ZRH", "VIE", "CPH", "BRU"];
