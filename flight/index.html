@@ -899,7 +899,7 @@
 
     <section class="card">
       <div class="section-head">
-        <h2 class="section-title">일정별 Standard 비교</h2>
+        <h2 class="section-title" id="routeTitle">일정별 Standard 비교</h2>
         <span class="section-note" id="routeCountNote">항목을 눌러 상세 보기</span>
       </div>
       <div class="chips" role="toolbar" aria-label="필터">
@@ -1128,6 +1128,8 @@
       }
       const aprK = byId("statAprK");
       if (aprK) aprK.textContent = apiOnly ? "4월 최저" : "4월 균형 추천";
+      const routeTitle = byId("routeTitle");
+      if (routeTitle) routeTitle.textContent = apiOnly ? "일정별 최저가 비교 (Ignav 추정)" : "일정별 Standard 비교";
 
       if (sorted.length) {
         const best = sorted[0];
