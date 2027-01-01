@@ -2911,7 +2911,7 @@
 
     function schedTimeHtml(d) {
       if (!d.dep || !d.arr) {
-        return '<span class="sched-time var">' + escHtml(d.time_note || "요일별 편명·시각 상이") + '</span>';
+        return '<span class="sched-time var">' + escHtml(d.from + " → " + d.to) + " · " + escHtml(d.time_note || "요일별 편명·시각 상이") + '</span>';
       }
       return '<span class="sched-time">' + escHtml(d.from) + " " + escHtml(d.dep) + " → " + escHtml(d.to) + " " + escHtml(d.arr) +
         (d.arr_next ? "<sup>+1</sup>" : "") + '</span>';
