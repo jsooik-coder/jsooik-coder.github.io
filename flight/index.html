@@ -1538,9 +1538,9 @@
     function sourceBadge(r) {
       const reg = r.region || "eu";
       if (r.source === "ignav") return { text: "API 추정", cls: "src-api" };
+      if (r.source === "official") return { text: "공식 확정", cls: "src-official" };
       if (reg === "me" || reg === "cn") return { text: "참고 시세", cls: "src-ref" };
-      if (r.source === "official" || reg === "eu") return { text: "공식 확정", cls: "src-official" };
-      return { text: "참고 시세", cls: "src-ref" };
+      return { text: "공식 확정", cls: "src-official" };
     }
 
     function emptyTripCard(trip) {
