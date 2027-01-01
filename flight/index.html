@@ -41,6 +41,10 @@
       --rc-border: #E2E8F0;
       --rc-shadow: 0 8px 24px rgba(15, 23, 42, .07);
       --rc-track: #CBD5E1;
+      --cn: #6D5BD0;
+      --cn-bg: #EFEBFF;
+      --cs: #4C6F96;
+      --cs-bg: #EAF1F8;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -73,6 +77,10 @@
         --rc-border: rgb(255 255 255 / .10);
         --rc-shadow: 0 0 0 rgba(0, 0, 0, 0);
         --rc-track: rgb(255 255 255 / .22);
+        --cn: #B7ADFF;
+        --cn-bg: rgb(167 155 255 / .16);
+        --cs: #93B7E0;
+        --cs-bg: rgb(126 168 217 / .16);
       }
     }
     * { box-sizing: border-box; }
@@ -1161,7 +1169,7 @@
       line-height: 1.5;
     }
 
-    /* ══ 🗓 주간 운항표 (도시 탭 접이식 · 하루 복수편 1줄 압축 · 중국계는 허브→유럽 메인) ══ */
+    /* ══ 🗓 주간 운항표 (도시 탭 접이식 · 편명별 요일 칩 일직선 정렬 · 중국계는 허브→유럽 메인) ══ */
     [hidden] { display: none !important; }
     .city-sched {
       background: var(--card);
@@ -1191,7 +1199,7 @@
     .sched-legend { margin: 0 0 8px; font-size: 10.5px; color: var(--quiet); line-height: 1.5; }
     .sched-legend .wd { display: inline-grid; width: 15px; height: 15px; font-size: 9.5px; vertical-align: -3px; margin-right: 2px; }
     .sched-legend b { color: var(--text); font-weight: 700; }
-    .sched-list { display: flex; flex-direction: column; gap: 7px; }
+    .sched-list { display: flex; flex-direction: column; gap: 7px; --srow-badge: 52px; --srow-days: 102px; }
     .sched-item {
       background: var(--rc-soft, var(--fill));
       border: 1px solid var(--rc-border, rgb(128 128 128 / .18));
@@ -1210,36 +1218,51 @@
     .sched-ver.ver-official { background: var(--ok-bg); color: var(--ok); }
     .sched-ver.ver-partial { background: var(--warn-bg); color: var(--warn); }
     .sched-ver.ver-oag { background: rgb(128 128 128 / .16); color: var(--quiet); }
-    .eu-block { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .eu-block { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
     .eu-head { display: flex; align-items: baseline; justify-content: space-between; gap: 2px 8px; flex-wrap: wrap; }
     .eu-route-t { font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; color: var(--text); }
     .eu-span { font-size: 10.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
     .eu-note { margin: 0; font-size: 10.5px; color: var(--quiet); line-height: 1.4; }
-    .srow { display: flex; flex-direction: column; gap: 0; min-width: 0; padding-top: 2px; }
-    .srow + .srow { border-top: 1px dashed var(--rc-border, rgb(128 128 128 / .22)); margin-top: 1px; }
-    .srow-main { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; row-gap: 2px; min-width: 0; }
+    .srow { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding-top: 2px; }
+    .srow + .srow { border-top: 1px dashed var(--rc-border, rgb(128 128 128 / .22)); margin-top: 1px; padding-top: 3px; }
+    .srow-main {
+      display: grid;
+      grid-template-columns: var(--srow-badge, 52px) var(--srow-days, 102px) minmax(0, 1fr);
+      align-items: center;
+      column-gap: 4px;
+      min-width: 0;
+    }
     .srow-tag {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 18px;
+      box-sizing: border-box;
+      padding: 0 2px;
       font-size: 10px;
       font-weight: 800;
+      line-height: 1;
       color: var(--quiet);
       background: rgb(128 128 128 / .15);
       border-radius: 6px;
-      padding: 1px 5px;
-      line-height: 1.35;
       white-space: nowrap;
+      overflow: hidden;
     }
-    .srow-tag.route { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: -.03em; }
-    .srow-tag.cont-mark { background: transparent; padding: 1px 2px; color: var(--faint); }
-    .srow-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; flex: 0 0 auto; width: 102px; }
+    .srow-tag.route { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px; letter-spacing: -.04em; padding: 0 1px; }
+    .srow-tag.cont-mark { background: transparent; color: var(--faint); font-size: 11px; padding: 0; }
+    .srow-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; width: var(--srow-days, 102px); }
     .wd { display: grid; place-items: center; height: 18px; border-radius: 999px; font-size: 10px; font-weight: 700; line-height: 1; }
     .wd.on { background: var(--key); color: var(--on-key); }
     .wd.off { background: rgb(128 128 128 / .16); color: var(--faint); font-weight: 600; }
-    .srow-freq { font-size: 11px; font-weight: 800; color: var(--text); white-space: nowrap; }
-    .srow-per { font-size: 10.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
+    .srow-tail { display: flex; align-items: center; flex-wrap: wrap; column-gap: 5px; row-gap: 1px; min-width: 0; }
+    .srow-freq { font-size: 11px; font-weight: 800; color: var(--text); white-space: nowrap; line-height: 1.3; }
+    .srow-per { font-size: 10.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; line-height: 1.3; }
     .srow-sub { font-size: 10.5px; color: var(--quiet); line-height: 1.3; min-width: 0; overflow-wrap: anywhere; }
     .srow-flt { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; color: var(--text); margin-right: 4px; white-space: nowrap; }
     .sched-fold { margin-top: 0; }
-    .sched-fold > summary {
+    .sched-fold > summary,
+    .sched-detail summary {
       list-style: none;
       cursor: pointer;
       font-size: 11.5px;
@@ -1251,8 +1274,10 @@
       gap: 4px;
       -webkit-tap-highlight-color: transparent;
     }
-    .sched-fold > summary::-webkit-details-marker { display: none; }
-    .sched-fold[open] > summary { color: var(--text); }
+    .sched-fold > summary::-webkit-details-marker,
+    .sched-detail summary::-webkit-details-marker { display: none; }
+    .sched-fold[open] > summary,
+    .sched-detail[open] > summary { color: var(--text); }
     .fold-body { display: flex; flex-direction: column; gap: 3px; padding: 4px 0 2px; border-top: 1px dashed var(--rc-border, rgb(128 128 128 / .22)); }
     .sched-fold-meta { margin: 2px 0 0; font-size: 10.5px; color: var(--faint); line-height: 1.4; overflow-wrap: anywhere; }
     .fold-body > p:not(.sched-fold-meta) { margin: 2px 0 0; font-size: 11px; color: var(--quiet); line-height: 1.5; overflow-wrap: anywhere; }
@@ -1263,24 +1288,66 @@
     .euline-route { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 800; color: var(--text); white-space: nowrap; }
     .euline-freq { font-size: 11.5px; font-weight: 800; color: var(--text); white-space: nowrap; }
     .euline-det { font-size: 10.5px; color: var(--quiet); line-height: 1.35; }
-    .sched-detail { font-size: 11px; color: var(--quiet); }
-    .sched-detail summary {
-      list-style: none;
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--quiet);
-      padding: 2px 0;
-      min-height: 26px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 10.5px;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .sched-detail summary::-webkit-details-marker { display: none; }
+    .sched-detail { font-size: 11.5px; color: var(--quiet); }
     .sched-detail p { margin: 2px 0 0; line-height: 1.5; overflow-wrap: anywhere; }
     .sched-detail .sd-src { color: var(--faint); }
     .sched-detail a { color: var(--down); word-break: break-all; }
+    /* ══ 🧭 도시별 연결 가능 항공사 리스트 (탭 전환 시 동적 · 기본 펼침) ══ */
+    .carriers-box {
+      background: var(--card);
+      border: 1px solid var(--rc-border, rgb(128 128 128 / .2));
+      border-radius: 16px;
+      padding: 12px 12px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+    .car-hdr { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 8px; flex-wrap: wrap; }
+    .car-title { font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; color: var(--text); }
+    .car-sync { font-size: 10.5px; font-weight: 700; color: var(--down); white-space: nowrap; }
+    .car-grp { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .car-grp-lbl { font-size: 10.5px; font-weight: 800; color: var(--quiet); line-height: 1.3; }
+    .car-list { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .car-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--fill);
+      border: 1px solid var(--rc-border, rgb(128 128 128 / .18));
+      border-left: 3.5px solid var(--down);
+      border-radius: 9px;
+      padding: 6px 9px;
+      min-width: 0;
+    }
+    .car-row.k-direct { border-left-color: var(--ok); }
+    .car-row.k-tk { border-left-color: var(--warn); }
+    .car-row.k-cn { border-left-color: var(--cn, #6D5BD0); }
+    .car-row.k-cs { border-left-color: var(--cs, #4C6F96); }
+    .car-row.k-me { border-left-color: var(--faint); }
+    .car-row.k-warn { border-left-color: var(--up); }
+    .car-left { min-width: 0; flex: 1; }
+    .car-name { font-size: 12px; font-weight: 800; color: var(--text); line-height: 1.3; overflow-wrap: anywhere; }
+    .car-desc { margin-top: 1.5px; font-size: 10.5px; font-weight: 500; color: var(--quiet); line-height: 1.35; overflow-wrap: anywhere; }
+    .car-tag {
+      flex-shrink: 0;
+      font-size: 9.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--down);
+      border: 1px solid rgb(128 128 128 / .28);
+      white-space: nowrap;
+    }
+    .car-tag.t-d { color: var(--ok); background: var(--ok-bg); border-color: transparent; }
+    .car-tag.t-w { color: var(--warn); background: var(--warn-bg); border-color: transparent; }
+    .car-tag.t-c { color: var(--cn, #6D5BD0); background: var(--cn-bg, #EFEBFF); border-color: transparent; }
+    .car-tag.t-m { color: var(--quiet); background: rgb(128 128 128 / .14); border-color: transparent; }
+    .car-tag.t-warn { color: var(--up); background: var(--up-bg); border-color: transparent; }
+    .car-foot { margin: 0; font-size: 10px; font-weight: 500; color: var(--quiet); line-height: 1.4; }
   </style>
 </head>
 <body>
@@ -1299,6 +1366,8 @@
     </header>
 
     <nav class="trip-tabs" id="tripTabs" role="tablist" aria-label="노선 선택"></nav>
+
+    <section class="carriers-box city-view" id="cityCarriers" aria-label="도시별 연결 가능 항공사"></section>
 
     <details class="city-sched city-view" id="citySched">
       <summary class="city-sched-sum">
@@ -2913,6 +2982,13 @@
       return out.map((m) => ({ days_bool: m.days_bool, freq: m.freq, period: m.labels.join(" · ") }));
     }
 
+    const SCHED_CONT_TAG = '<span class="srow-tag cont-mark" aria-hidden="true">↳</span>';
+
+    function schedTailHtml(freq, period) {
+      return '<span class="srow-tail"><span class="srow-freq">' + escHtml(freq || "") + '</span>' +
+        (period ? '<span class="srow-per">' + escHtml(period) + '</span>' : '') + '</span>';
+    }
+
     function schedRowSingle(d, tagHtml, ariaBase) {
       const periods = schedMergePeriods(schedPeriodsOf(d));
       const flight = d.flight || "";
@@ -2923,22 +2999,50 @@
         const sub = subFlight + escHtml(timeText) + (m.period ? ' · ' + escHtml(m.period) : "");
         return '<div class="srow">' +
           '<div class="srow-main">' + tagHtml + schedDaysHtml(m.days_bool, ariaBase) +
-          '<span class="srow-freq">' + escHtml(m.freq) + '</span></div>' +
+          schedTailHtml(m.freq, "") + '</div>' +
           '<div class="srow-sub">' + sub + '</div></div>';
       }
       const lines = periods.map((m, i) =>
         '<div class="srow-main">' +
-        (i === 0 ? tagHtml : '<span class="srow-tag cont-mark" aria-hidden="true">↳</span>') +
+        (i === 0 ? tagHtml : SCHED_CONT_TAG) +
         schedDaysHtml(m.days_bool, ariaBase + " " + m.period) +
-        '<span class="srow-freq">' + escHtml(m.freq) + '</span>' +
-        '<span class="srow-per">' + escHtml(m.period) + '</span></div>'
+        schedTailHtml(m.freq, m.period) + '</div>'
       ).join("");
       return '<div class="srow">' + lines +
         '<div class="srow-sub">' + subFlight + escHtml(timeText) + '</div></div>';
     }
 
-    function schedRowGroup(group, tagHtml, ariaBase) {
+    // 편명별로 요일·시각이 다른 편은 ↳ 줄로 나눠 각 편의 요일 칩을 그대로 보여 줌 (중국국제·하이난·터키 본문)
+    function schedRowFlights(group, tagHtml, ariaBase) {
+      let lines = "";
+      let first = true;
+      group.forEach((d) => {
+        const periods = schedMergePeriods(schedPeriodsOf(d));
+        const ms = periods.length ? periods : [{ days_bool: d.days_bool, freq: schedFreqText(d), period: "" }];
+        const flight = d.flight || "";
+        const timeText = schedTimeText(d);
+        const subFlight = flight ? '<span class="srow-flt">' + escHtml(flight) + '</span>' : "";
+        if (ms.length === 1) {
+          const m = ms[0];
+          lines += '<div class="srow-main">' + (first ? tagHtml : SCHED_CONT_TAG) +
+            schedDaysHtml(m.days_bool, ariaBase + " " + flight) + schedTailHtml(m.freq, "") + '</div>' +
+            '<div class="srow-sub">' + subFlight + escHtml(timeText) + (m.period ? ' · ' + escHtml(m.period) : "") + '</div>';
+        } else {
+          ms.forEach((m, i) => {
+            lines += '<div class="srow-main">' + (first && i === 0 ? tagHtml : SCHED_CONT_TAG) +
+              schedDaysHtml(m.days_bool, ariaBase + " " + flight + " " + m.period) + schedTailHtml(m.freq, m.period) + '</div>';
+          });
+          lines += '<div class="srow-sub">' + subFlight + escHtml(timeText) + '</div>';
+        }
+        first = false;
+      });
+      return '<div class="srow">' + lines + '</div>';
+    }
+
+    function schedRowGroup(group, tagHtml, ariaBase, opts) {
+      const o = opts || {};
       if (group.length === 1) return schedRowSingle(group[0], tagHtml, ariaBase);
+      if (o.perFlight) return schedRowFlights(group, tagHtml, ariaBase);
       const simple = group.every((d) => schedPeriodsOf(d).length <= 1);
       if (!simple) return group.map((d) => schedRowSingle(d, tagHtml, ariaBase)).join("");
       const cnt = [0, 0, 0, 0, 0, 0, 0];
@@ -2965,7 +3069,7 @@
         }).join(" · ");
         return '<div class="srow">' +
           '<div class="srow-main">' + tagHtml + schedDaysHtml(union, ariaBase) +
-          '<span class="srow-freq">' + escHtml(freqText) + '</span></div>' +
+          schedTailHtml(freqText, "") + '</div>' +
           '<div class="srow-sub">' + escHtml(subText) + '</div></div>';
       }
       const deps = group.map((d) => d.dep).filter(Boolean).sort();
@@ -2973,7 +3077,7 @@
       const subText = range + (group[0].flight || "") + " 등 " + group.length + "편";
       return '<div class="srow">' +
         '<div class="srow-main">' + tagHtml + schedDaysHtml(union, ariaBase) +
-        '<span class="srow-freq">' + escHtml(freqText) + '</span></div>' +
+        schedTailHtml(freqText, "") + '</div>' +
         '<div class="srow-sub">' + escHtml(subText) + '</div></div>';
     }
 
@@ -3001,16 +3105,14 @@
         else if (o0.from && o0.to && i0.from && i0.to) lab = schedShortRange(o0.from <= i0.from ? o0.from : i0.from, o0.to >= i0.to ? o0.to : i0.to);
         return '<div class="srow">' +
           '<div class="srow-main">' + tagHtml + schedDaysHtml(po[0].days_bool, ariaBase) +
-          '<span class="srow-freq">' + escHtml(po[0].freq) + '</span>' +
-          (lab ? '<span class="srow-per">' + escHtml(lab) + '</span>' : '') + '</div>' +
+          schedTailHtml(po[0].freq, lab) + '</div>' +
           '<div class="srow-sub">' + sub + '</div></div>';
       }
       const lines = po.map((m, i) =>
         '<div class="srow-main">' +
-        (i === 0 ? tagHtml : '<span class="srow-tag cont-mark" aria-hidden="true">↳</span>') +
+        (i === 0 ? tagHtml : SCHED_CONT_TAG) +
         schedDaysHtml(m.days_bool, ariaBase + " " + m.period) +
-        '<span class="srow-freq">' + escHtml(m.freq) + '</span>' +
-        '<span class="srow-per">' + escHtml(m.period) + '</span></div>'
+        schedTailHtml(m.freq, m.period) + '</div>'
       ).join("");
       return '<div class="srow">' + lines + '<div class="srow-sub">' + sub + '</div></div>';
     }
@@ -3054,7 +3156,7 @@
         const routeMode = !!o.showRoute;
         const tagText = routeMode ? ((d0.from || "") + "→" + (d0.to || "")) : (d0.dir === "in" ? (o.tagIn || "귀국") : (o.tagOut || "출국"));
         const tagHtml = '<span class="srow-tag' + (routeMode ? " route" : "") + '">' + escHtml(tagText) + '</span>';
-        return schedRowGroup(g, tagHtml, (o.aria || "") + " " + (d0.from || "") + " " + (d0.to || ""));
+        return schedRowGroup(g, tagHtml, (o.aria || "") + " " + (d0.from || "") + " " + (d0.to || ""), { perFlight: !!o.perFlight });
       }).join("");
     }
 
@@ -3101,7 +3203,7 @@
         html += '<div class="eu-block">' +
           '<div class="eu-head"><span class="eu-route-t">' + escHtml(eu.route || "") + '</span>' +
           '<span class="eu-span">' + escHtml(schedShortRange(eu.effective_from, eu.effective_to)) + ' · 확인 ' + escHtml(verifiedAt) + '</span></div>' +
-          schedGroupsHtml(eu.directions, { showRoute: euMultiRoute, pairMode: euMultiRoute, tagOut: "유럽행", tagIn: "귀국", aria: (it.airline || "") + " 유럽 구간" }) +
+          schedGroupsHtml(eu.directions, { showRoute: euMultiRoute, pairMode: euMultiRoute, perFlight: true, tagOut: "유럽행", tagIn: "귀국", aria: (it.airline || "") + " 유럽 구간" }) +
           (eu.note ? '<p class="eu-note">' + escHtml(eu.note) + '</p>' : "") +
           '</div>' +
           '<details class="sched-fold"><summary>▸ 인천 ↔ 허브 연결편 보기</summary>' +
@@ -3112,7 +3214,7 @@
           '</div></details>';
       } else if (hasEuLines) {
         // 터키항공: 인천 ↔ 허브 요약 + 접이식으로 허브 → 유럽 도시별 주간 편수·출처
-        html += schedGroupsHtml(it.directions, { tagOut: "출국", tagIn: "귀국", aria: (it.airline || "") + " 인천 연결" }) +
+        html += schedGroupsHtml(it.directions, { perFlight: true, tagOut: "출국", tagIn: "귀국", aria: (it.airline || "") + " 인천 연결" }) +
           '<details class="sched-fold"><summary>▸ ' + escHtml(eu.title || "허브 → 유럽 주간 편수 보기") + '</summary>' +
           '<div class="fold-body">' +
           eu.lines.map((ln) =>
@@ -3135,6 +3237,171 @@
           '</details>';
       }
       return html + '</article>';
+    }
+
+
+    // ══ 🧭 도시별 연결 가능 항공사 리스트 (탭 전환 시 동적 · 기본 펼침 · 가격은 데이터에서 동적 참조) ══
+    function carrierSrcText(r) {
+      if (!r) return "";
+      if (r.source === "ignav") return "API 추정";
+      if (r.source === "official" || String(r.source || "").indexOf("공식") >= 0) return "공식 확정";
+      return "";
+    }
+
+    function carrierCheapest(routes, pred) {
+      const list = (Array.isArray(routes) ? routes : []).filter((r) => (pred ? pred(r) : true))
+        .sort((a, b) => Number(a.total) - Number(b.total));
+      return list.length ? list[0] : null;
+    }
+
+    function carrierShortDates(dates) {
+      return String(dates || "").replace(/\([^)]*\)/g, "").trim();
+    }
+
+    function carrierStartDate(dates) {
+      return String(dates || "").split("~")[0].replace(/\([^)]*\)/g, "").trim();
+    }
+
+    function carrierSeatTag(r) {
+      if (!r) return "";
+      const tags = Array.isArray(r.tags) ? r.tags : [];
+      const seat = tags.find((t) => String(t.text || "").indexOf("잔여") >= 0);
+      if (seat) return seat.text;
+      const open = tags.find((t) => String(t.text || "").indexOf("오픈조") >= 0);
+      return open ? open.text : "";
+    }
+
+    function schedInfoById(id) {
+      const all = weeklyList();
+      for (let i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
+      return null;
+    }
+
+    function schedDirSummary(id, dir) {
+      const it = schedInfoById(id);
+      if (!it || !Array.isArray(it.directions)) return null;
+      const d = it.directions.find((x) => x.dir === dir) || it.directions[0];
+      if (!d) return null;
+      const dbv = Array.isArray(d.days_bool) && d.days_bool.length === 7 ? d.days_bool : null;
+      const freq = d.freq || schedFreqText(d);
+      const days = dbv ? schedDaySetName(dbv) : "";
+      if (freq === "매일" || days === "매일") return "매일";
+      return days ? freq + "(" + days + ")" : freq;
+    }
+
+    function schedLineFreq(id, routeText) {
+      const it = schedInfoById(id);
+      const lines = it && it.eu && Array.isArray(it.eu.lines) ? it.eu.lines : [];
+      const hit = lines.find((l) => String(l.route || "").replace(/\s+/g, " ") === routeText);
+      return hit ? hit.freq || "" : "";
+    }
+
+    function renderCityCarriers() {
+      const box = byId("cityCarriers");
+      if (!box) return;
+      const trip = tripNow();
+      const dest = trip && trip.destination ? trip.destination : "LIS";
+      const routes = Array.isArray(trip && trip.routes) ? trip.routes : [];
+      const core = routes.filter((r) => !r.region || r.region === "eu");
+      const name = TRIP_NAMES[dest] || dest;
+      const schedCount = weeklyList().filter((it) => Array.isArray(it.cities) && it.cities.indexOf(dest) >= 0).length;
+      let groups = [];
+      let foot = "";
+      if (dest === "TIA") {
+        const best = carrierCheapest(routes);
+        const bestLh = best && String(best.airline || "").indexOf("루프트한자") >= 0;
+        const lhDesc = "매일 연결 · 현재 최저 후보" + (bestLh ? " " + won(best.total) + "원 (" + carrierSrcText(best) + ")" : "");
+        const ek = carrierCheapest(routes, (r) => String(r.airline || "").indexOf("에미레이트") >= 0 && r.source === "official");
+        const tkFreq = schedLineFreq("tk-icn-ist", "IST → TIA");
+        groups = [
+          { label: "단일 항공사 1회 환승 (핵심 3강)", rows: [
+            { k: "tk", name: "터키항공 (TK · IST)", desc: (tkFreq ? "IST→TIA " + tkFreq + " · " : "") + "티라나 최강 루트", tag: "최적", tagCls: "t-w" },
+            { k: "", name: "루프트한자 (LH · FRA/MUC)", desc: lhDesc, tag: "1회", tagCls: "" },
+            { k: "", name: "LOT 폴란드 (LO · WAW)", desc: "동유럽 허브 통합 발권 · 주 6회", tag: "1회", tagCls: "" }
+          ] },
+          { label: "코드쉐어 (대한항공 연계)", rows: [
+            { k: "cs", name: "KE+ITA (AZ · FCO) 판매 확인", desc: "4/6~4/14 2인 4,096,200원 · 귀국 FCO 14h25(가성비 낮음)", tag: "연계", tagCls: "" },
+            { k: "me", name: "KE+LX (ZRH) · KE+OS (VIE)", desc: "KE+LX 미판매(공식 사이트 확인) · KE+OS 확인 필요", tag: "미판매", tagCls: "t-m" }
+          ] },
+          { label: "중동 1회 (참고)", rows: [
+            { k: "me", name: "에미레이트 + flydubai (DXB)", desc: "통합 발권" + (ek ? " · 공식 확정 " + won(ek.total) + "원" : ""), tag: "참고", tagCls: "t-m" }
+          ] },
+          { label: "주의 · 자가환승/직항 없음", rows: [
+            { k: "warn", name: "부다페스트(BUD) + 저가항공", desc: "Wizz/Ryanair 별도 발권 → 짐·지연 비보호", tag: "주의", tagCls: "t-warn" },
+            { k: "me", name: "중국 항공사 직항", desc: "PEK·PVG→TIA 직항 0편(2회 환승 필요)", tag: "없음", tagCls: "t-m" }
+          ] }
+        ];
+      } else if (dest === "MAD") {
+        const ke = carrierCheapest(routes, (r) => String(r.airline || "") === "대한항공");
+        const keFd = schedDirSummary("ke-icn-mad", "out");
+        const keDesc = (keFd ? keFd + " " : "") + "유일 직항" + (ke ? " · " + man(ke.total) : "");
+        const sasOff = carrierCheapest(routes, (r) => r.airline === "SAS" && r.source === "official");
+        const sasGroupDesc = "CPH·AMS·CDG·FRA/MUC" + (sasOff ? " (SAS " + man(sasOff.total) + " 확정)" : "");
+        const tkFreq = schedLineFreq("tk-icn-ist", "IST → MAD");
+        const eyOff = carrierCheapest(routes, (r) => String(r.airline || "").indexOf("에티하드") >= 0 && r.source === "official");
+        const ekOff = carrierCheapest(routes, (r) => String(r.airline || "").indexOf("에미레이트") >= 0 && r.source === "official");
+        const meDesc = (eyOff ? "AUH " + man(eyOff.total) + " · " : "") + (ekOff ? "DXB " + man(ekOff.total) + " " : "") + "공식 확정";
+        groups = [
+          { label: "직항 (유일)", rows: [
+            { k: "direct", name: "대한항공 (KE)", desc: keDesc, tag: "직항", tagCls: "t-d" }
+          ] },
+          { label: "유럽 · 터키 1회 환승", rows: [
+            { k: "", name: "SAS · KLM · 에어프랑스 · 루프트한자", desc: sasGroupDesc, tag: "1회", tagCls: "" },
+            { k: "tk", name: "터키항공 (TK · IST) · 핀에어 · LOT", desc: (tkFreq ? "IST→MAD " + tkFreq + " " : "") + "등 1회 연결", tag: "1회", tagCls: "t-w" }
+          ] },
+          { label: "중국 직항 허브 1회 (가격 강세)", rows: [
+            { k: "cn", name: "동방(PVG) · 국제(PEK) · 남방(CAN)", desc: "모두 MAD 직항 보유 · MU 매일 / CA·CZ 주4~매일", tag: "중국", tagCls: "t-c" },
+            { k: "cn", name: "쓰촨(TFU) · 하이난(CKG) · 샤먼(AMS 경유)", desc: "직항 주3~4회 · 특가 잦음 · 예약 전 공식 요일 확인", tag: "중국", tagCls: "t-c" }
+          ] },
+          { label: "아시아 · 중동 1회 (참고)", rows: [
+            { k: "me", name: "캐세이(HKG) · 싱가포르(SIN→BCN)", desc: "홍콩 직항 1회 · 특가 시 가성비 우수", tag: "아시아", tagCls: "t-m" },
+            { k: "me", name: "에티하드(AUH) · 에미레이트(DXB) · 카타르", desc: meDesc, tag: "중동", tagCls: "t-m" }
+          ] }
+        ];
+      } else {
+        const best = carrierCheapest(core);
+        const sasBest = carrierCheapest(core, (r) => r.airline === "SAS");
+        const sasDesc = best && sasBest && best.id === sasBest.id
+          ? "현재 최저 " + won(best.total) + "원 · " + carrierShortDates(best.dates) + (carrierSeatTag(best) ? " " + carrierSeatTag(best) : "")
+          : "CPH 경유 1회 환승 · 현재 최저 후보";
+        const klmBest = carrierCheapest(core, (r) => r.airline === "KLM");
+        const klmDesc = "매일 운항 · 환승 동선 깔끔" + (klmBest ? "(" + carrierStartDate(klmBest.dates) + " " + man(klmBest.total) + ")" : "");
+        const tkFreq = schedLineFreq("tk-icn-ist", "IST → LIS");
+        const keFd = schedDirSummary("ke-icn-lis", "out");
+        groups = [
+          { label: "직항 (유일)", rows: [
+            { k: "direct", name: "대한항공 (KE)", desc: (keFd ? keFd + " " : "") + "유일 직항 · 가장 편함", tag: "직항", tagCls: "t-d" }
+          ] },
+          { label: "유럽 · 터키 1회 환승 (추천)", rows: [
+            { k: "", name: "SAS (SK · CPH)", desc: sasDesc, tag: "1회", tagCls: "" },
+            { k: "", name: "KLM (KL · AMS)", desc: klmDesc, tag: "1회", tagCls: "" },
+            { k: "tk", name: "터키항공 (TK · IST)", desc: (tkFreq ? "IST→LIS " + tkFreq + " · " : "") + "선택지 최다", tag: "1회", tagCls: "t-w" },
+            { k: "", name: "에어프랑스 · 루프트한자 · LOT · 핀에어", desc: "CDG · FRA/MUC · WAW · HEL 1회 연결", tag: "1회", tagCls: "" }
+          ] },
+          { label: "코드쉐어 (대한항공 연계)", rows: [
+            { k: "cs", name: "대한항공 제휴 (AF · KLM · TAP)", desc: "CDG·AMS·FRA/PRG/BCN 경유 1회 연결 · KE+LX·AZ 미판매", tag: "연계", tagCls: "" }
+          ] },
+          { label: "중동 1회 (참고 · 안전 후순위)", rows: [
+            { k: "me", name: "에미레이트(DXB) · 에티하드(AUH) · 카타르(DOH)", desc: "운항 안정적·저렴할 때 참고 (중국 직항 없음*)", tag: "참고", tagCls: "t-m" }
+          ] }
+        ];
+        foot = "※ 중국 항공사 직항(수도항공 JD · HGH↔LIS 주2회)은 ICN 연계 제한으로 별도 안내";
+      }
+      let html = '<div class="car-hdr"><span class="car-title">🧭 ' + escHtml(name) + '(' + escHtml(dest) + ') 연결 가능 항공사</span>' +
+        '<span class="car-sync">주간 운항표 ' + schedCount + '개 연동</span></div>';
+      groups.forEach((g) => {
+        html += '<div class="car-grp"><div class="car-grp-lbl">' + escHtml(g.label) + '</div><div class="car-list">';
+        g.rows.forEach((r) => {
+          html += '<div class="car-row' + (r.k ? ' k-' + r.k : '') + '">' +
+            '<div class="car-left"><div class="car-name">' + escHtml(r.name) + '</div>' +
+            '<div class="car-desc">' + escHtml(r.desc) + '</div></div>' +
+            '<span class="car-tag' + (r.tagCls ? ' ' + r.tagCls : '') + '">' + escHtml(r.tag) + '</span></div>';
+        });
+        html += '</div></div>';
+      });
+      if (foot) html += '<p class="car-foot">' + escHtml(foot) + '</p>';
+      box.innerHTML = html;
+      box.setAttribute("aria-label", name + " 연결 가능 항공사");
     }
 
     function renderWeeklySchedule() {
@@ -3165,6 +3432,7 @@
       renderTips();
       const trip = tripNow();
       renderYearlyTrend(loaded ? (trip.yearly_trend || null) : null, loadFailed);
+      renderCityCarriers();
       renderWeeklySchedule();
     }
 
