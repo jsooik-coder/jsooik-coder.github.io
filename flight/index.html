@@ -1348,6 +1348,73 @@
     .car-tag.t-m { color: var(--quiet); background: rgb(128 128 128 / .14); border-color: transparent; }
     .car-tag.t-warn { color: var(--up); background: var(--up-bg); border-color: transparent; }
     .car-foot { margin: 0; font-size: 10px; font-weight: 500; color: var(--quiet); line-height: 1.4; }
+
+    /* ══ 🔽 연결 항공사 리스트 접기 (활성 탭 재탭 · 플로팅 ▲ 버튼) ══ */
+    .carriers-box[hidden],
+    .car-collapsed-bar[hidden],
+    .car-fold-fab[hidden] { display: none !important; }
+    .car-collapsed-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--rc-border, rgb(128 128 128 / .2));
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      text-align: left;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 120ms ease-out;
+    }
+    .car-collapsed-bar:active { transform: scale(.985); }
+    .ccb-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ccb-hint { flex-shrink: 0; font-size: 11px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+    .car-fold-fab {
+      position: fixed;
+      left: 50%;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 36px);
+      transform: translateX(-50%) translateY(10px);
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 44px;
+      max-width: calc(100vw - 152px);
+      padding: 0 15px;
+      border: 1px solid var(--rc-border, rgb(128 128 128 / .24));
+      border-radius: 999px;
+      background: var(--key);
+      color: var(--on-key);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      white-space: nowrap;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, .28);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 160ms ease-out, transform 160ms ease-out, visibility 160ms;
+    }
+    .car-fold-fab.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .car-fold-fab:active { transform: translateX(-50%) translateY(0) scale(.96); }
+    .car-fold-fab:focus-visible { outline: 3px solid var(--down); outline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -1368,6 +1435,7 @@
     <nav class="trip-tabs" id="tripTabs" role="tablist" aria-label="노선 선택"></nav>
 
     <section class="carriers-box city-view" id="cityCarriers" aria-label="도시별 연결 가능 항공사"></section>
+    <button class="car-collapsed-bar" id="carCollapsedBar" type="button" aria-controls="cityCarriers" aria-expanded="false" hidden></button>
 
     <details class="city-sched city-view" id="citySched">
       <summary class="city-sched-sum">
@@ -1507,6 +1575,8 @@
     <p class="foot" id="footNote">매일 오전 9시 · 저녁 9시 자동 갱신 · 예약 전 공식 결제 화면 재확인 권장</p>
   </div>
 
+  <button class="car-fold-fab" id="carFoldFab" type="button" aria-controls="cityCarriers" aria-expanded="true">▲ 항공사 접기</button>
+
   <script>
 
     const IS_APP_PAGE = false;
@@ -1606,16 +1676,21 @@
         return '<button class="trip-tab" type="button" role="tab" data-trip-id="' + escHtml(t.id) + '" aria-selected="' + sel + '" aria-controls="routeList" aria-label="' + escHtml(aria) + '"><span class="tt-name">' + escHtml(name) + '</span><span class="tt-sub">' + escHtml(sub) + '</span></button>';
       }).join("");
       nav.innerHTML = tripBtns;
+      updateTabFoldHints();
       nav.querySelectorAll(".trip-tab").forEach((btn) => {
         btn.addEventListener("click", () => {
           const id = btn.getAttribute("data-trip-id");
-          if (id === state.active_trip_id) return;
+          if (id === state.active_trip_id) {
+            setCarriersCollapsed(!carriersCollapsed, false);
+            return;
+          }
           state.active_trip_id = id;
           rememberActiveTrip(state.active_trip_id);
           resetFilterChips();
           calMonth = "";
           const cs = byId("citySched");
           if (cs) cs.open = false;
+          carriersCollapsed = false;
           renderAll();
           window.scrollTo(0, 0);
         });
@@ -3296,6 +3371,87 @@
       return hit ? hit.freq || "" : "";
     }
 
+    // ══ 🔽 연결 항공사 리스트 접기 (활성 탭 재탭 · 플로팅 ▲ 버튼 · 저장값 무변경) ══
+    let carriersCollapsed = false;
+
+    function carriersHintText() {
+      return carriersCollapsed ? "▾ 펼치기" : "▲ 접기";
+    }
+
+    function updateTabFoldHints() {
+      const nav = byId("tripTabs");
+      if (!nav) return;
+      const active = tripNow();
+      const name = active ? shortTripName(active) : "";
+      nav.querySelectorAll(".trip-tab").forEach((btn) => {
+        const isSel = btn.getAttribute("data-trip-id") === state.active_trip_id;
+        const subEl = btn.querySelector(".tt-sub");
+        if (!subEl) return;
+        if (!isSel) {
+          btn.removeAttribute("aria-expanded");
+          return;
+        }
+        const n = active && Array.isArray(active.routes) ? active.routes.length : 0;
+        const base = n > 0 ? n + "건" : ((active && active.destination) || "");
+        subEl.textContent = base + " · " + carriersHintText();
+        btn.setAttribute("aria-expanded", String(!carriersCollapsed));
+        btn.setAttribute("aria-label", name + (n > 0 ? " " + n + "건" : "") + " · 다시 누르면 연결 항공사 " + (carriersCollapsed ? "펼치기" : "접기"));
+      });
+    }
+
+    function updateCarFoldFab() {
+      const fab = byId("carFoldFab");
+      if (!fab) return;
+      const box = byId("cityCarriers");
+      let show = false;
+      if (box && !carriersCollapsed && !box.hidden) {
+        const r = box.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+        show = r.height > 0 && r.bottom > 64 && r.top < vh - 8;
+      }
+      fab.classList.toggle("show", show);
+    }
+
+    function applyCarriersState() {
+      const box = byId("cityCarriers");
+      const bar = byId("carCollapsedBar");
+      if (box) box.hidden = carriersCollapsed;
+      if (bar) bar.hidden = !carriersCollapsed;
+      updateTabFoldHints();
+      updateCarFoldFab();
+    }
+
+    function setCarriersCollapsed(next, scrollToTabs) {
+      carriersCollapsed = !!next;
+      applyCarriersState();
+      if (scrollToTabs) {
+        const nav = byId("tripTabs");
+        if (nav) {
+          const y = nav.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 8;
+          const top = Math.max(0, y);
+          try { window.scrollTo({ top: top, behavior: "smooth" }); }
+          catch (e) { window.scrollTo(0, top); }
+        }
+      }
+    }
+
+    function bindCarrierFoldControls() {
+      const bar = byId("carCollapsedBar");
+      if (bar) bar.addEventListener("click", () => setCarriersCollapsed(false, false));
+      const fab = byId("carFoldFab");
+      if (fab) fab.addEventListener("click", () => {
+        if (!carriersCollapsed) setCarriersCollapsed(true, true);
+      });
+      let ticking = false;
+      window.addEventListener("scroll", () => {
+        if (ticking) return;
+        ticking = true;
+        const run = () => { ticking = false; updateCarFoldFab(); };
+        if (window.requestAnimationFrame) window.requestAnimationFrame(run); else run();
+      }, { passive: true });
+      window.addEventListener("resize", updateCarFoldFab);
+    }
+
     function renderCityCarriers() {
       const box = byId("cityCarriers");
       if (!box) return;
@@ -3402,6 +3558,12 @@
       if (foot) html += '<p class="car-foot">' + escHtml(foot) + '</p>';
       box.innerHTML = html;
       box.setAttribute("aria-label", name + " 연결 가능 항공사");
+      const bar = byId("carCollapsedBar");
+      if (bar) {
+        bar.innerHTML = '<span class="ccb-text">🧭 ' + escHtml(name) + '(' + escHtml(dest) + ') 연결 가능 항공사</span><span class="ccb-hint">▾ 펼치기</span>';
+        bar.setAttribute("aria-label", name + " 연결 가능 항공사 펼치기");
+      }
+      applyCarriersState();
     }
 
     function renderWeeklySchedule() {
@@ -3526,6 +3688,7 @@
 
     byId("refreshBtn").addEventListener("click", loadData);
 
+    bindCarrierFoldControls();
     renderAll();
     loadData();
   </script>
