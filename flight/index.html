@@ -1195,6 +1195,154 @@
     .city-sched-sum .cs-arrow { transition: transform 160ms ease-out; color: var(--quiet); font-size: 13px; }
     .city-sched[open] .cs-arrow { transform: rotate(180deg); }
     .cs-body { padding: 10px 12px 12px; border-top: 1px solid var(--rc-border, rgb(128 128 128 / .16)); }
+    /* ══ 🪗 접이식 아코디언 공통 ▲ 닫기 버튼 ══ */
+    .acc-close {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+      min-height: 42px;
+      margin: 8px 0 0;
+      padding: 8px 12px;
+      border: 1px solid rgb(128 128 128 / .36);
+      border-radius: 10px;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: .01em;
+      line-height: 1.2;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .acc-close:active { transform: scale(.985); }
+    .acc-close:focus-visible { outline: 2px solid var(--down); outline-offset: 1px; }
+    .sched-detail > .acc-close, .hist-list > .acc-close { margin-top: 6px; background: var(--card); }
+    .hist-raw > .acc-close { margin-top: 6px; }
+    /* ══ 🧭 1단 × 2버튼 도시 바 + 전체 폭 패널 ══ */
+    .city-bars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      min-width: 0;
+    }
+    .city-bar-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 0;
+      min-height: 44px;
+      padding: 8px 6px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--rc-border, rgb(128 128 128 / .2));
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: clamp(11.5px, 3.35vw, 13px);
+      font-weight: 800;
+      letter-spacing: -.01em;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .city-bar-btn .cb-arrow { font-size: 11px; color: var(--quiet); transition: transform 160ms ease-out; }
+    .city-bar-btn[aria-expanded="true"] { border-color: var(--down); color: var(--down); background: var(--down-bg); }
+    .city-bar-btn[aria-expanded="true"] .cb-arrow { transform: rotate(180deg); color: var(--down); }
+    .city-bar-btn:focus-visible { outline: 2px solid var(--down); outline-offset: 1px; }
+    .city-bar-panel {
+      grid-column: 1 / -1;
+      min-width: 0;
+      background: var(--card);
+      border: 1px solid var(--rc-border, rgb(128 128 128 / .2));
+      border-radius: 16px;
+      padding: 10px 12px 12px;
+    }
+    .cb-panel-title { margin: 0 0 8px; font-size: 13.5px; font-weight: 800; color: var(--text); }
+    /* ══ 📺 09/21시 업데이트 뉴스 브리핑 카드 + 바텀시트 ══ */
+    .news-card {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--rc-border);
+      border-left: 4px solid #0284c7;
+      border-radius: 14px;
+      padding: 9px 12px 10px 11px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      min-width: 0;
+    }
+    .news-card:active { transform: scale(.995); }
+    .news-card:focus-visible { outline: 2px solid var(--down); outline-offset: 1px; }
+    .nc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .nc-kicker { display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 12px; font-weight: 800; color: var(--text); letter-spacing: -.01em; }
+    .nc-dot { color: #e11d48; font-size: 10px; line-height: 1; }
+    .nc-more { font-size: 11px; font-weight: 800; color: var(--down); white-space: nowrap; flex-shrink: 0; }
+    .nc-lines { display: flex; flex-direction: column; gap: 2px; }
+    .nc-line { font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.45; overflow-wrap: anywhere; }
+    .nc-num { color: var(--text); font-weight: 800; }
+    .nc-num.down { color: var(--ok); }
+    .nc-num.up { color: var(--up); }
+    .brief-overlay { position: fixed; inset: 0; z-index: 1200; display: flex; align-items: flex-end; justify-content: center; }
+    .brief-backdrop { position: absolute; inset: 0; background: rgb(8 12 20 / .58); }
+    .brief-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--card);
+      color: var(--text);
+      border-radius: 20px 20px 0 0;
+      padding: 8px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -14px 40px rgb(0 0 0 / .32);
+      display: block;
+      -webkit-overflow-scrolling: touch;
+    }
+    .brief-grip { width: 38px; height: 4px; border-radius: 999px; background: var(--rc-border); margin: 2px auto 8px; }
+    .brief-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .brief-title { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -.01em; color: var(--text); }
+    .brief-date { font-size: 11px; font-weight: 800; color: var(--down); background: var(--down-bg); border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
+    .brief-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; margin-bottom: 10px; -webkit-overflow-scrolling: touch; }
+    .brief-tabs::-webkit-scrollbar { display: none; }
+    .brief-tab {
+      flex-shrink: 0;
+      min-height: 34px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--rc-border);
+      background: var(--rc-soft);
+      color: var(--quiet);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .brief-tab[aria-selected="true"] { background: var(--key); color: var(--on-key); border-color: transparent; }
+    .brief-body { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
+    .brief-group { background: var(--rc-soft); border: 1px solid var(--rc-border); border-radius: 12px; padding: 9px 10px 8px; }
+    .bg-title { font-size: 12px; font-weight: 800; color: var(--text); margin-bottom: 5px; }
+    .bg-list { display: flex; flex-direction: column; }
+    .bg-row { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 10px; padding: 5px 0; border-top: 1px dashed var(--rc-border); min-width: 0; }
+    .bg-row:first-child { border-top: 0; padding-top: 2px; }
+    .bg-row.scan { display: block; }
+    .bg-t { font-size: 11px; font-weight: 600; color: var(--quiet); line-height: 1.45; min-width: 0; overflow-wrap: anywhere; }
+    .bg-row.scan .bg-t { color: var(--text); }
+    .bg-v { display: flex; flex-direction: column; align-items: flex-end; text-align: right; flex: 0 1 auto; max-width: 68%; gap: 1px; }
+    .bg-val { font-size: 11.5px; font-weight: 800; color: var(--text); overflow-wrap: anywhere; }
+    .bg-delta { font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+    .bg-v.down .bg-val, .bg-v.down .bg-delta { color: var(--ok); }
+    .bg-v.up .bg-val, .bg-v.up .bg-delta { color: var(--up); }
+    .bg-v.flat .bg-val { color: var(--quiet); }
+    body.brief-open { overflow: hidden; }
+    @media (prefers-color-scheme: dark) {
+      .news-card { border-left-color: #38bdf8; }
+      .nc-dot { color: #fb7185; }
+    }
     .sched-sub { margin: 0 0 5px; font-size: 11px; color: var(--quiet); line-height: 1.45; }
     .sched-legend { margin: 0 0 8px; font-size: 10.5px; color: var(--quiet); line-height: 1.5; }
     .sched-legend .wd { display: inline-grid; width: 15px; height: 15px; font-size: 9.5px; vertical-align: -3px; margin-right: 2px; }
@@ -1363,26 +1511,29 @@
 
     <nav class="trip-tabs" id="tripTabs" role="tablist" aria-label="노선 선택"></nav>
 
-    <details class="city-sched city-view" id="cityCarriers">
-      <summary class="city-sched-sum">
-        <span class="cs-title" id="cityCarriersTitle">🧭 연결 가능 항공사</span>
-        <span class="cs-arrow" aria-hidden="true">▾</span>
-      </summary>
-      <div class="cs-body carriers-box" id="cityCarriersBody"></div>
-    </details>
-
-    <details class="city-sched city-view" id="citySched">
-      <summary class="city-sched-sum">
-        <span class="cs-title">🗓 이 도시 항공사 주간 운항표</span>
-        <span class="cs-arrow" aria-hidden="true">▾</span>
-      </summary>
-      <div class="cs-body">
+    <div class="city-bars city-view" id="cityBars">
+      <button type="button" class="city-bar-btn" id="cityCarriersBtn" aria-expanded="false" aria-controls="cityCarriers">🧭 연결 항공사 <span class="cb-arrow" aria-hidden="true">▾</span></button>
+      <button type="button" class="city-bar-btn" id="citySchedBtn" aria-expanded="false" aria-controls="citySched">🗓 주간 운항표 <span class="cb-arrow" aria-hidden="true">▾</span></button>
+      <div class="city-bar-panel" id="cityCarriers" hidden aria-label="연결 가능 항공사">
+        <p class="cb-panel-title" id="cityCarriersTitle">🧭 연결 가능 항공사</p>
+        <div class="carriers-box" id="cityCarriersBody"></div>
+        <button type="button" class="acc-close" data-acc-close>▲ 닫기</button>
+      </div>
+      <div class="city-bar-panel" id="citySched" hidden aria-label="주간 운항표">
         <p class="sched-sub" id="citySchedSub"></p>
         <p class="sched-legend"><span class="wd on">월</span>진한 칸 = 운항 · 흐린 칸 = 비운항 · <b>별도 확인 필요</b> = OAG 편성표(예약 전 재확인) · 중국계는 <b>허브 → 유럽</b> 구간이 본문이고 인천 ↔ 허브 연결편은 접이식이에요</p>
         <div class="sched-list" id="citySchedList"></div>
+        <button type="button" class="acc-close" data-acc-close>▲ 닫기</button>
       </div>
-    </details>
+    </div>
 
+    <div class="news-card city-view" id="briefCard" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="briefOverlay" aria-label="업데이트 뉴스 브리핑 자세히 보기">
+      <div class="nc-head">
+        <span class="nc-kicker"><span class="nc-dot" aria-hidden="true">●</span> <span id="briefCardRound">오늘 09:00</span> 업데이트 브리핑</span>
+        <span class="nc-more">자세히 ›</span>
+      </div>
+      <div class="nc-lines" id="briefCardLines"></div>
+    </div>
 
     <section class="hero city-view" aria-label="현재 최저가 요약">
       <div class="hero-top">
@@ -1509,6 +1660,20 @@
     <p class="foot" id="footNote">매일 오전 9시 · 저녁 9시 자동 갱신 · 예약 전 공식 결제 화면 재확인 권장</p>
   </div>
 
+  <div class="brief-overlay" id="briefOverlay" hidden>
+    <div class="brief-backdrop" id="briefBackdrop"></div>
+    <section class="brief-sheet" id="briefSheet" role="dialog" aria-modal="true" aria-labelledby="briefTitle">
+      <div class="brief-grip" aria-hidden="true"></div>
+      <div class="brief-head">
+        <h2 class="brief-title" id="briefTitle">📺 09:00 업데이트 상세</h2>
+        <span class="brief-date" id="briefDate">2027-01-02</span>
+      </div>
+      <div class="brief-tabs" id="briefTabs" role="tablist" aria-label="브리핑 회차"></div>
+      <div class="brief-body" id="briefBody"></div>
+      <button type="button" class="acc-close" id="briefClose">▲ 닫기</button>
+    </section>
+  </div>
+
   <script>
 
     const IS_APP_PAGE = false;
@@ -1523,12 +1688,14 @@
       yearly_trend: null,
       trips: [],
       active_trip_id: "",
-      ignav_quota: null
+      ignav_quota: null,
+      briefings: []
     };
 
     const TRIP_FLAGS = { LIS: "🇵🇹", TIA: "🇦🇱", MAD: "🇪🇸" };
     const TRIP_NAMES = { LIS: "리스본", TIA: "티라나", MAD: "마드리드" };
     const WEEKLY_SCHEDULES_FALLBACK = [{"id":"klm-icn-ams","airline":"KLM","route":"ICN ↔ AMS","cities":["LIS","TIA","MAD"],"season":"2027 하계","effective_from":"2027-03-28","effective_to":"2027-10-30","verified_at":"2027-01-02","verify":"partial","source_short":"KLM 공식 예약 조회 · OAG 편성표","source_note":"KLM 공식 예약(klm.co.kr) 조회에서 KL0856은 4/6~6/13 사이 화~일요일 모든 요일에, KL0855는 4/15~6/22 사이 월~일요일 모든 요일에 확인됐어요. 월요일 출국편 KL0856만 공식 예약 확인이 없어 OAG 편성표(2027-03-28~10-29 매일)를 근거로 표기했어요. 하계 시각은 KL0856 ICN 22:25 → AMS 05:10+1, KL0855 AMS 21:50 → ICN 16:25+1이고 5/27~6월 일부 기간은 기재가 나뉘지만 매일 편성으로 집계돼요.","note":"4~6월 조회 모두 동일 시각. KLM 연결편으로 리스본(AMS 3h40/2h15)·티라나·마드리드 경유에 쓰여요.","source_urls":["https://www.klm.co.kr/"],"directions":[{"dir":"out","flight":"KL0856","from":"ICN","to":"AMS","dep":"22:25","arr":"05:10","arr_next":true,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-29","label":"3/28~10/29","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"in","flight":"KL0855","from":"AMS","to":"ICN","dep":"21:50","arr":"16:25","arr_next":true,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-30","label":"3/28~10/30","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]}]},{"id":"sas-icn-cph","airline":"SAS","route":"ICN ↔ CPH","cities":["LIS","MAD"],"season":"2027 하계","effective_from":"2027-03-30","effective_to":"2027-10-30","verified_at":"2027-01-02","verify":"partial","source_short":"SAS 공식 보도자료 · OAG 편성표","source_note":"SAS 공식 보도자료(2026-11-10 'SAS strengthens key routes for summer 2027')와 한국 안내: 2027-05-09~10-30(코펜하겐 출발 기준) 인천~코펜하겐 주 7회 매일 운항, SK988 ICN T2 23:30 → CPH 05:55+1, SK987 CPH 23:55 → ICN 18:35+1, A350-900. OAG 편성표는 SK987이 2027-05-11부터, SK988이 2027-05-12부터 매일로 잡고 그 전(4월)은 주 5회(수·일 / 화·토 제외)로 표시해요. 공식 발표문은 '주 6회에서 매일로'라 설명해 5/9 이전 편수·요일은 차이가 있으니 예약 화면 재확인이 필요해요.","note":"4~6월 중 5/11~12부터 매일. 그 전 4월은 OAG 기준 주 5회(공식 발표 6회와 차이).","source_urls":["https://www.sasgroup.net/newsroom/press-releases/2026/sas-strengthens-key-routes-for-summer-2027/"],"directions":[{"dir":"out","flight":"SK0988","from":"ICN","to":"CPH","dep":"23:30","arr":"05:55","arr_next":true,"days":["월","화","목","금","토"],"days_bool":[1,1,0,1,1,1,0],"freq":"주5회","freq_n":5,"periods":[{"from":"2027-03-30","to":"2027-05-11","label":"3/30~5/11","days":["월","화","목","금","토"],"days_bool":[1,1,0,1,1,1,0],"freq":"주5회","freq_n":5,"freq_note":"수·일 제외"},{"from":"2027-05-12","to":"2027-10-29","label":"5/12~10/29","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"in","flight":"SK0987","from":"CPH","to":"ICN","dep":"23:55","arr":"18:35","arr_next":true,"days":["월","수","목","금","일"],"days_bool":[1,0,1,1,1,0,1],"freq":"주5회","freq_n":5,"periods":[{"from":"2027-03-29","to":"2027-05-10","label":"3/29~5/10","days":["월","수","목","금","일"],"days_bool":[1,0,1,1,1,0,1],"freq":"주5회","freq_n":5,"freq_note":"화·토 제외"},{"from":"2027-05-11","to":"2027-10-30","label":"5/11~10/30","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]}]},{"id":"ke-icn-lis","airline":"대한항공","route":"ICN ↔ LIS 직항","cities":["LIS"],"season":"2027 하계","effective_from":"2027-03-28","effective_to":"2027-07-02","verified_at":"2027-01-02","verify":"official","source_short":"대한항공 공식 예약 · OAG 편성표","source_note":"대한항공 공식 예약(koreanair.com)에서 4/5(월)·4/7(수)·4/9(금) KE921 12:45→20:15, 4/14(수)·4/16(금) KE922 22:15→19:15+1, 4/18(일) KE922 22:30→19:25+1 확인(일요일 KE921은 12:45→20:20). OAG 편성표 기준 2027-07-07~09-03은 수·금(+일요편) 주 3회, 2027-09-06~10-29은 월·수·금(+일요편) 주 4회로 바뀌어요.","note":"4~6월 여행 기준 월·수·금·일 주 4회. 일요일편은 LIS 20:20 도착 / 22:30 출발로 15분 달라요.","source_urls":["https://www.koreanair.com/"],"directions":[{"dir":"out","flight":"KE921","from":"ICN","to":"LIS","dep":"12:45","arr":"20:15","arr_next":false,"days":["월","수","금","일"],"days_bool":[1,0,1,0,1,0,1],"freq":"주4회","freq_n":4,"periods":[{"from":"2027-03-28","to":"2027-07-02","label":"3/28~7/2","days":["월","수","금","일"],"days_bool":[1,0,1,0,1,0,1],"freq":"주4회","freq_n":4}]},{"dir":"in","flight":"KE922","from":"LIS","to":"ICN","dep":"22:15","arr":"19:15","arr_next":true,"days":["월","수","금","일"],"days_bool":[1,0,1,0,1,0,1],"freq":"주4회","freq_n":4,"periods":[{"from":"2027-03-28","to":"2027-07-02","label":"3/28~7/2","days":["월","수","금","일"],"days_bool":[1,0,1,0,1,0,1],"freq":"주4회","freq_n":4}]}]},{"id":"ke-icn-mad","airline":"대한항공","route":"ICN ↔ MAD 직항","cities":["MAD"],"season":"2027 하계","effective_from":"2027-03-28","effective_to":"2027-10-29","verified_at":"2027-01-02","verify":"partial","source_short":"대한항공 공식 예약 · OAG 편성표","source_note":"대한항공 공식 예약에서 4/6(화) KE913 09:55→18:00, 4/15(목) KE914 20:00→16:00+1 확인. OAG 편성표는 2027-03-28~10-29 화·목·금·일 주 4회, KE914는 6/1~8/31 20:20 출발·9/2~10/29 20:00 출발로 표시해요. 금·일요일은 공식 예약 재확인 전까지 OAG 기준이에요.","note":"화·목·금·일 주 4회. KE914는 6/1~8/31에 20:20 출발로 20분 늦어져요.","source_urls":["https://www.koreanair.com/"],"directions":[{"dir":"out","flight":"KE913","from":"ICN","to":"MAD","dep":"09:55","arr":"18:00","arr_next":false,"days":["화","목","금","일"],"days_bool":[0,1,0,1,1,0,1],"freq":"주4회","freq_n":4,"periods":[{"from":"2027-03-28","to":"2027-10-29","label":"3/28~10/29","days":["화","목","금","일"],"days_bool":[0,1,0,1,1,0,1],"freq":"주4회","freq_n":4}]},{"dir":"in","flight":"KE914","from":"MAD","to":"ICN","dep":"20:00","arr":"16:00","arr_next":true,"days":["화","목","금","일"],"days_bool":[0,1,0,1,1,0,1],"freq":"주4회","freq_n":4,"periods":[{"from":"2027-03-28","to":"2027-10-29","label":"3/28~10/29","days":["화","목","금","일"],"days_bool":[0,1,0,1,1,0,1],"freq":"주4회","freq_n":4}]}]},{"id":"ey-icn-auh-daily","airline":"에티하드항공","route":"ICN ↔ AUH 매일편","cities":["LIS","MAD"],"season":"2027 하계","effective_from":"2027-03-28","effective_to":"2027-10-29","verified_at":"2027-01-02","verify":"partial","source_short":"에티하드 공식 예약(스윕) · OAG 편성표","source_note":"에티하드 공식 예약(2027-01-02 03:00 스윕)에서 EY823을 4/6·5/13·5/18·6/8 등 여러 날짜에 확인. OAG 편성표는 EY823 매일(2027-03-28~10-29), EY822 매일(2027-03-28~10-24). EY822는 공식 예약 재확인 전이라 OAG 기준이에요.","note":"리스본은 EY823+EY99 / EY100+EY826, 마드리드는 EY823+EY101 / EY104+EY826 조합으로 조회돼요. (중동 경유 후순위)","source_urls":["https://www.etihad.com/"],"directions":[{"dir":"out","flight":"EY823","from":"ICN","to":"AUH","dep":"17:50","arr":"22:35","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-29","label":"3/28~10/29","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"in","flight":"EY822","from":"AUH","to":"ICN","dep":"21:10","arr":"10:50","arr_next":true,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-24","label":"3/28~10/24","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]}]},{"id":"ey-icn-auh-x4","airline":"에티하드항공","route":"ICN ↔ AUH 주4회편","cities":["LIS","MAD"],"season":"2027 하계","effective_from":"2027-03-28","effective_to":"2027-10-26","verified_at":"2027-01-02","verify":"partial","source_short":"에티하드 공식 예약(일부) · OAG 편성표","source_note":"에티하드 공식 예약에서 EY827 5/13(목), EY826 4/16(금)·5/23(일)·6/18(금) 확인. 나머지 요일(EY827 월·화·토 / EY826 월·수)은 OAG 편성표(EY827 2027-03-29~10-26, EY826 2027-03-28~10-24) 기준이에요.","note":"EY826은 리스본·마드리드 귀국 연결편(EY100/EY104 → AUH 06:45 → EY826 08:25)으로 자주 쓰여요.","source_urls":["https://www.etihad.com/"],"directions":[{"dir":"out","flight":"EY827","from":"ICN","to":"AUH","dep":"01:35","arr":"06:20","arr_next":false,"days":["월","화","목","토"],"days_bool":[1,1,0,1,0,1,0],"freq":"주4회","freq_n":4,"periods":[{"from":"2027-03-29","to":"2027-10-26","label":"3/29~10/26","days":["월","화","목","토"],"days_bool":[1,1,0,1,0,1,0],"freq":"주4회","freq_n":4}]},{"dir":"in","flight":"EY826","from":"AUH","to":"ICN","dep":"08:25","arr":"22:00","arr_next":false,"days":["월","수","금","일"],"days_bool":[1,0,1,0,1,0,1],"freq":"주4회","freq_n":4,"periods":[{"from":"2027-03-28","to":"2027-10-24","label":"3/28~10/24","days":["월","수","금","일"],"days_bool":[1,0,1,0,1,0,1],"freq":"주4회","freq_n":4}]}]},{"id":"ek-icn-dxb-daily","airline":"에미레이트항공","route":"ICN ↔ DXB 매일편","cities":["LIS","TIA","MAD"],"season":"2027 하계","effective_from":"2027-03-28","effective_to":"2027-10-26","verified_at":"2027-01-02","verify":"partial","source_short":"에미레이트 공식 예약 · OAG 편성표","source_note":"에미레이트 공식 예약에서 EK323 4/6(화)·5/13(목)·5/25(화)·6/8(화), EK322 4/16(금)·6/18(금) 확인. OAG 편성표는 EK323(2027-03-28~10-25)·EK322(2027-03-28~10-26) 모두 매일이에요. 에미레이트 공식 '항공편 일정'(emirates.com flight-schedules)에서도 기간별 편성을 볼 수 있어요.","note":"A380 운항. 리스본 EK191/EK192, 마드리드 EK143/EK142, 티라나 flydubai(EK2478/EK2479) 연결.","source_urls":["https://www.emirates.com/kr/korean/book/flight-schedules/"],"directions":[{"dir":"out","flight":"EK323","from":"ICN","to":"DXB","dep":"23:55","arr":"04:25","arr_next":true,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-25","label":"3/28~10/25","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"in","flight":"EK322","from":"DXB","to":"ICN","dep":"03:40","arr":"17:00","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-26","label":"3/28~10/26","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]}]},{"id":"ek-icn-dxb-mwf","airline":"에미레이트항공","route":"ICN ↔ DXB 월·수·금편","cities":["LIS","TIA","MAD"],"season":"2027 하계","effective_from":"2027-03-29","effective_to":"2027-10-25","verified_at":"2027-01-02","verify":"oag","source_short":"OAG 편성표 (공식 미확인)","source_note":"OAG 편성표 기준 하계(2027-03-29~10-25) 월·수·금 주 3회 추가 편성(EK325/EK324, B777-300ER). 에미레이트 공식 사이트에서 운항 요일을 따로 확인하지 못해 '별도 확인 필요'로 표기해요.","note":"하계 성수기 증편. 매일편(EK323/EK322)과 함께 주 10회 편성.","source_urls":["https://www.emirates.com/kr/korean/book/flight-schedules/"],"directions":[{"dir":"out","flight":"EK325","from":"ICN","to":"DXB","dep":"22:45","arr":"03:15","arr_next":true,"days":["월","수","금"],"days_bool":[1,0,1,0,1,0,0],"freq":"주3회","freq_n":3,"periods":[{"from":"2027-03-29","to":"2027-10-25","label":"3/29~10/25","days":["월","수","금"],"days_bool":[1,0,1,0,1,0,0],"freq":"주3회","freq_n":3}]},{"dir":"in","flight":"EK324","from":"DXB","to":"ICN","dep":"05:20","arr":"18:40","arr_next":false,"days":["월","수","금"],"days_bool":[1,0,1,0,1,0,0],"freq":"주3회","freq_n":3,"periods":[{"from":"2027-03-29","to":"2027-10-25","label":"3/29~10/25","days":["월","수","금"],"days_bool":[1,0,1,0,1,0,0],"freq":"주3회","freq_n":3}]}]},{"id":"lh-icn-fra","airline":"루프트한자","route":"ICN ↔ FRA 직항","cities":["TIA","MAD"],"season":"2027 하계","effective_from":"2027-03-29","effective_to":"2027-10-26","verified_at":"2027-01-02","verify":"oag","source_short":"OAG 집계 (공식 동계표만 게재)","source_note":"OAG 스케줄 집계(ZborDirect·Flight.info) 기준 하계 매일 편성(LH713 12:20→18:40, LH712 15:40→09:55+1, A350-900; 3/28 일요일 LH713은 12:30→18:50). 루프트한자 한국 공식 고객 안내 페이지는 아직 동계 편성(2026-10-25~2027-03-27)만 게재되어 하계 운항 요일을 공식 확인하지 못했어요. 기재한 시각은 4월 실제 조회된 편명 시각과 일치해요. FRA 환승은 솅겐 심사 대기 1h00~1h20으로 촉박한 조합이 많아요.","note":"티라나·마드리드 경유에 쓰여요. FRA 환승 대기 짧은 조합은 솅겐 심사 촉박.","source_urls":["https://www.lufthansa.com/kr/ko/local-page/korea-customer-info"],"directions":[{"dir":"out","flight":"LH713","from":"ICN","to":"FRA","dep":"12:20","arr":"18:40","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-29","to":"2027-10-26","label":"3/29~10/26","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"in","flight":"LH712","from":"FRA","to":"ICN","dep":"15:40","arr":"09:55","arr_next":true,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-26","label":"3/28~10/26","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]}]},{"id":"lh-icn-muc","airline":"루프트한자","route":"ICN ↔ MUC 직항","cities":["TIA","MAD"],"season":"2027 하계","effective_from":"2027-03-28","effective_to":"2027-10-27","verified_at":"2027-01-02","verify":"oag","source_short":"OAG 집계 (공식 동계표만 게재)","source_note":"OAG 스케줄 집계 기준 하계 매일 편성(LH719 11:40→17:30, LH718 15:55→09:55+1). 루프트한자 공식 페이지에 게재된 동계 편성은 LH719 월·수·금·토·일 주 5회(13:30→18:45), LH718 화·목·금·토·일 주 5회(16:05→11:15+1)로 하계 요일·시각은 공식 확인 전이에요.","note":"뮌헨 경유(티라나·마드리드). 공식 하계 편성 재확인 필요.","source_urls":["https://www.lufthansa.com/kr/ko/local-page/korea-customer-info"],"directions":[{"dir":"out","flight":"LH719","from":"ICN","to":"MUC","dep":"11:40","arr":"17:30","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-26","label":"3/28~10/26","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"in","flight":"LH718","from":"MUC","to":"ICN","dep":"15:55","arr":"09:55","arr_next":true,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-27","label":"3/28~10/27","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]}]},{"id":"ay-icn-hel","airline":"핀에어","route":"ICN ↔ HEL 직항","cities":["LIS","TIA"],"season":"2027 하계","effective_from":"2027-03-28","effective_to":"2027-10-24","verified_at":"2027-01-02","verify":"oag","source_short":"OAG 집계 (공식 타임테이블 미확인)","source_note":"OAG 스케줄 집계(ZborDirect) 기준 하계 매일 편성(AY42 21:50→05:30+1, A41 17:30→11:20+1, A350-900). 핀에어 공식 타임테이블(finnair.com/en/timetables)은 날짜별 캘린더 형식이라 이번에 공식 요일 표를 확인하지 못했어요.","note":"헬싱키 경유(티라나 AY42+AY1141+LO597, 리스본 AY42 경유).","source_urls":["https://www.finnair.com/en/timetables"],"directions":[{"dir":"out","flight":"AY42","from":"ICN","to":"HEL","dep":"21:50","arr":"05:30","arr_next":true,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-24","label":"3/28~10/24","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"in","flight":"AY41","from":"HEL","to":"ICN","dep":"17:30","arr":"11:20","arr_next":true,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-23","label":"3/28~10/23","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]}]},{"id":"lo-icn-waw","airline":"LOT 폴란드항공","route":"ICN ↔ WAW 직항","cities":["TIA","MAD"],"season":"2027 하계","effective_from":"2027-03-28","effective_to":"2027-10-28","verified_at":"2027-01-02","verify":"oag","source_short":"OAG 편성표 (공식 미확인)","source_note":"OAG 편성표 기준 하계 주 6회(금요일 없음). ICN→WAW는 LO100(월·화·일 11:15→17:10, 토 12:35→18:30)과 LO98(수·목 08:10→14:05), WAW→ICN은 LO99(월·토·일 15:20→09:25+1)과 LO97(화·수·목 12:15→06:20+1)로 요일마다 편명·시각이 달라요. 공식 사이트 재확인 필요.","note":"바르샤바 경유(티라나 LO597/LO598, 마드리드 LO431/LO432). 금요일 운항 없음.","source_urls":["https://www.lot.com/kr/ko"],"directions":[{"dir":"out","flight":"LO100 / LO98","from":"ICN","to":"WAW","dep":"","arr":"","arr_next":false,"days":["월","화","수","목","토","일"],"days_bool":[1,1,1,1,0,1,1],"freq":"주6회","freq_n":6,"periods":[{"from":"2027-03-29","to":"2027-10-24","label":"3/29~10/24","days":["월","화","수","목","토","일"],"days_bool":[1,1,1,1,0,1,1],"freq":"주6회","freq_n":6}],"time_note":"요일별 편명·시각 상이 (LO100 월·화·일 11:15, 토 12:35 / LO98 수·목 08:10)"},{"dir":"in","flight":"LO99 / LO97","from":"WAW","to":"ICN","dep":"","arr":"","arr_next":true,"days":["월","화","수","목","토","일"],"days_bool":[1,1,1,1,0,1,1],"freq":"주6회","freq_n":6,"periods":[{"from":"2027-03-28","to":"2027-10-28","label":"3/28~10/28","days":["월","화","수","목","토","일"],"days_bool":[1,1,1,1,0,1,1],"freq":"주6회","freq_n":6}],"time_note":"요일별 편명·시각 상이 (LO99 월·토·일 15:20→09:25+1 / LO97 화·수·목 12:15→06:20+1)"}]},{"id":"mu-icn-pvg","airline":"중국동방항공","route":"ICN ↔ PVG (상하이)","cities":["LIS","MAD"],"season":"2027 하계","effective_from":"2027-03-28","effective_to":"2027-10-31","verified_at":"2027-01-02","verify":"oag","source_short":"OAG 편성표 집계 (Flight.info·ZborDirect) · 공식 하계표 미게재","source_note":"OAG 스케줄 집계(Flight.info·ZborDirect) 기준 2027 하계 편성. 중국동방 공식 사이트(ceair.com)의 2027 하계 시간표는 2027-01-02 현재 게재 전이어서 전 편을 '별도 확인 필요'로 표기해요. 출국: MU5052 08:55→10:00 매일(3/28~10/31), MU5042 12:55→14:15 매일(3/28~10/30), MU5062 14:30→15:45 수·금·일(3/28~10/29), MU5012 16:15→17:20 매일, MU5034 16:20→17:30 매일(3/28~10/30). 귀국: MU5041 09:10→11:55·MU5011 11:55→15:10·MU5033 12:20→15:20·MU5051 17:40→20:45 매일, MU5061 10:20→13:30 수·금·일. 같은 편명이라도 동계 시각과 달라진 편이 있어(MU5012 16:10→16:15 등) 예약 화면 재확인 필요. 상하이항공(FM) 공동운항 MU86xx·대한항공 공동운항 MU89xx는 제외했어요.","note":"중국동방 허브 PVG → 마드리드(MAD) 직항 MU709(PVG 00:45→MAD 08:40)·MU710(MAD 11:05→PVG 05:50+1, A350-900)이 2027 하계 OAG 편성에서 매일 확인돼요(공식 하계표 미게재로 별도 확인 필요). PVG → 리스본(LIS) 직항은 없고 KLM·에어프랑스 연계(AMS·CDG·FCO 경유)로만 가능해요. PVG → 티라나(TIA) 직항도 없어요. 이 앱 '중국 경유' 리스본 노선(중국동방+KLM/AF, 6/8~17)에 등록된 항공사예요.","source_urls":["https://www.ceair.com/","https://www.flight.info/MU5052","https://zbordirect.com/en/tools/schedule/ICN/PVG"],"directions":[{"dir":"out","flight":"MU5052","from":"ICN","to":"PVG","dep":"08:55","arr":"10:00","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-31","label":"3/28~10/31","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"out","flight":"MU5042","from":"ICN","to":"PVG","dep":"12:55","arr":"14:15","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-30","label":"3/28~10/30","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"out","flight":"MU5062","from":"ICN","to":"PVG","dep":"14:30","arr":"15:45","arr_next":false,"days":["수","금","일"],"days_bool":[0,0,1,0,1,0,1],"freq":"주3회","freq_n":3,"periods":[{"from":"2027-03-28","to":"2027-10-29","label":"3/28~10/29","days":["수","금","일"],"days_bool":[0,0,1,0,1,0,1],"freq":"주3회","freq_n":3,"freq_note":"수·금·일"}]},{"dir":"out","flight":"MU5012","from":"ICN","to":"PVG","dep":"16:15","arr":"17:20","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-30","label":"3/28~10/30","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"out","flight":"MU5034","from":"ICN","to":"PVG","dep":"16:20","arr":"17:30","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-30","label":"3/28~10/30","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"in","flight":"MU5041","from":"PVG","to":"ICN","dep":"09:10","arr":"11:55","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-30","label":"3/28~10/30","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"in","flight":"MU5061","from":"PVG","to":"ICN","dep":"10:20","arr":"13:30","arr_next":false,"days":["수","금","일"],"days_bool":[0,0,1,0,1,0,1],"freq":"주3회","freq_n":3,"periods":[{"from":"2027-03-28","to":"2027-10-30","label":"3/28~10/30","days":["수","금","일"],"days_bool":[0,0,1,0,1,0,1],"freq":"주3회","freq_n":3,"freq_note":"수·금·일"}]},{"dir":"in","flight":"MU5011","from":"PVG","to":"ICN","dep":"11:55","arr":"15:10","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-30","label":"3/28~10/30","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"in","flight":"MU5033","from":"PVG","to":"ICN","dep":"12:20","arr":"15:20","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-30","label":"3/28~10/30","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"in","flight":"MU5051","from":"PVG","to":"ICN","dep":"17:40","arr":"20:45","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-30","label":"3/28~10/30","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]}],"eu":{"route":"PVG → MAD 직항","effective_from":"2027-03-28","effective_to":"2027-10-30","verify":"oag","note":"PVG→LIS·TIA 직항 없음 · 리스본은 KLM·에어프랑스 연계(AMS·CDG·FCO 경유)로만 가능","directions":[{"dir":"out","flight":"MU709","from":"PVG","to":"MAD","dep":"00:45","arr":"08:40","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-30","label":"3/28~10/30","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"in","flight":"MU710","from":"MAD","to":"PVG","dep":"11:05","arr":"05:50","arr_next":true,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-30","label":"3/28~10/30","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]}],"source_short":"OAG 편성표 집계 (Flight.info·ZborDirect) · 공식 하계표 미게재","source_note":"OAG 스케줄 집계(Flight.info·ZborDirect) 기준 2027 하계. 중국동방 공식 사이트(ceair.com)의 2027 하계 시간표는 2027-01-02 현재 게재 전이어서 '별도 확인 필요'로 표기해요. PVG→MAD MU709 00:45→08:40 매일(2027-03-28~10-30, A350-900), MAD→PVG MU710 11:05→05:50+1 매일(2027-03-28~10-30, A350-900). 동계 시각(MU709 01:00→08:00, MU710 10:30→06:20+1)과 달라 예약 화면 재확인이 필요해요. PVG→LIS·PVG→TIA 직항은 없어요.","source_urls":["https://www.flight.info/MU709","https://www.flight.info/MU710","https://zbordirect.com/en/tools/schedule/PVG/MAD"]}},{"id":"ca-icn-pek","airline":"중국국제항공","route":"ICN ↔ PEK (베이징)","cities":["LIS","MAD"],"season":"2027 하계","effective_from":"2027-03-28","effective_to":"2027-10-30","verified_at":"2027-01-02","verify":"oag","source_short":"OAG 편성표 집계 (Flight.info·ZborDirect·exa) · 공식 하계표 미게재","source_note":"OAG 편성표 집계(Flight.info·ZborDirect·exa.ai) 기준 2027 하계. 중국국제항공 한국 공식 페이지(airchina.kr)는 아직 동계 편성(2026-10-25~2027-03-27)만 게재돼 전 편 '별도 확인 필요'예요. 하계 출국: CA710 10:50→11:55 매일(3/28~10/30, Flight.info)·CA124 13:05→14:10 매일·CA126 17:50→19:00 매일. 귀국: CA123 08:35→11:35 매일(6/1~7 exa 조회 7일 모두 운항)·CA125 13:25→16:35 매일·CA709 18:50→22:00 매일. 동계에 운항하던 CA136(월·금·일)·CA135(월·금·일)는 OAG 하계 편성 목록에 없어 제외(하계 운항 여부 별도 확인 필요). 인천→베이징 다싱 CA132는 허브 PEK와 공항이 달라 제외했어요. ZborDirect 집계 종료일은 10/23~10/25로 표시돼요.","note":"중국국제항공 허브 PEK → 마드리드(MAD) 직항이 2027 하계 OAG 편성에 있어요: CA907(PEK 02:00→MAD 08:00 매일)·CA897(PEK 15:00→MAD 21:00 월·수·목·일)·CA865(PEK 07:00→MAD 12:55 수·토), 귀국 CA908(매일)·CA898(화·수·금·토)·CA866(목·일). PEK → 리스본(LIS) 직항은 없어 루프트한자 연계(FRA 등 유럽 허브 경유)로 가능해요. PEK → 티라나(TIA) 직항도 없어요. 이 앱 '중국 경유' 리스본 노선(중국국제+루프트한자, 6/8~17)과 마드리드 '중국 경유' 노선(CA710+CA897/CA908/CA123, 5/13~22)에 등록된 항공사예요.","source_urls":["https://www.airchina.kr/","https://www.flight.info/CA710","https://zbordirect.com/en/tools/schedule/ICN/PEK"],"directions":[{"dir":"out","flight":"CA710","from":"ICN","to":"PEK","dep":"10:50","arr":"11:55","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-30","label":"3/28~10/30","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"out","flight":"CA124","from":"ICN","to":"PEK","dep":"13:05","arr":"14:10","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-30","label":"3/28~10/30","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"out","flight":"CA126","from":"ICN","to":"PEK","dep":"17:50","arr":"19:00","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-30","label":"3/28~10/30","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"in","flight":"CA123","from":"PEK","to":"ICN","dep":"08:35","arr":"11:35","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-30","label":"3/28~10/30","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"in","flight":"CA125","from":"PEK","to":"ICN","dep":"13:25","arr":"16:35","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-30","label":"3/28~10/30","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"in","flight":"CA709","from":"PEK","to":"ICN","dep":"18:50","arr":"22:00","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-30","label":"3/28~10/30","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]}],"eu":{"route":"PEK → MAD 직항","effective_from":"2027-03-28","effective_to":"2027-10-24","verify":"oag","note":"PEK→LIS·TIA 직항 없음 · 리스본은 루프트한자 연계(FRA 등 유럽 허브 경유)","directions":[{"dir":"out","flight":"CA907","from":"PEK","to":"MAD","dep":"02:00","arr":"08:00","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-30","label":"3/28~10/30","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"out","flight":"CA897","from":"PEK","to":"MAD","dep":"15:00","arr":"21:00","arr_next":false,"days":["월","수","목","일"],"days_bool":[1,0,1,1,0,0,1],"freq":"주4회","freq_n":4,"periods":[{"from":"2027-03-28","to":"2027-10-21","label":"3/28~10/21","days":["월","수","목","일"],"days_bool":[1,0,1,1,0,0,1],"freq":"주4회","freq_n":4}]},{"dir":"out","flight":"CA865","from":"PEK","to":"MAD","dep":"07:00","arr":"12:55","arr_next":false,"days":["수","토"],"days_bool":[0,0,1,0,0,1,0],"freq":"주2회","freq_n":2,"periods":[{"from":"2027-03-31","to":"2027-10-23","label":"3/31~10/23","days":["수","토"],"days_bool":[0,0,1,0,0,1,0],"freq":"주2회","freq_n":2}]},{"dir":"in","flight":"CA908","from":"MAD","to":"PEK","dep":"12:55","arr":"06:00","arr_next":true,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-24","label":"3/28~10/24","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"in","flight":"CA898","from":"MAD","to":"PEK","dep":"01:50","arr":"18:50","arr_next":false,"days":["화","수","금","토"],"days_bool":[0,1,1,0,1,1,0],"freq":"주4회","freq_n":4,"periods":[{"from":"2027-03-30","to":"2027-10-23","label":"3/30~10/23","days":["화","수","금","토"],"days_bool":[0,1,1,0,1,1,0],"freq":"주4회","freq_n":4}]},{"dir":"in","flight":"CA866","from":"MAD","to":"PEK","dep":"17:30","arr":"10:25","arr_next":true,"days":["목","일"],"days_bool":[0,0,0,1,0,0,1],"freq":"주2회","freq_n":2,"periods":[{"from":"2027-04-01","to":"2027-10-24","label":"4/1~10/24","days":["목","일"],"days_bool":[0,0,0,1,0,0,1],"freq":"주2회","freq_n":2}]}],"source_short":"OAG 편성표 집계 (ZborDirect·Flight.info) · 공식 하계표 미게재","source_note":"OAG 스케줄 집계(ZborDirect·Flight.info) 기준 2027 하계. 중국국제항공 한국 공식 페이지(airchina.kr)는 동계 편성만 게재돼 전 편 '별도 확인 필요'예요. PEK→MAD: CA907 02:00→08:00 매일(2027-03-28~10-30), CA897 15:00→21:00 월·수·목·일(2027-03-28~10-21), CA865 07:00→12:55 수·토(2027-03-31~10-23). MAD→PEK: CA908 12:55→06:00+1 매일(2027-03-28~10-24), CA898 01:50→18:50 화·수·금·토(2027-03-30~10-23), CA866 17:30→10:25+1 목·일(2027-04-01~10-24). 동계와 요일이 달라진 편(CA897 월요일 추가 등)이 있으니 예약 화면 재확인 필요. PEK→LIS·TIA 직항 없음.","source_urls":["https://www.flight.info/CA907","https://zbordirect.com/en/tools/schedule/PEK/MAD","https://zbordirect.com/en/tools/schedule/MAD/PEK"]}},{"id":"cz-icn-can","airline":"중국남방항공","route":"ICN ↔ CAN (광저우)","cities":["LIS","MAD"],"season":"2027 하계","effective_from":"2027-03-28","effective_to":"2027-10-28","verified_at":"2027-01-02","verify":"oag","source_short":"OAG 편성표 집계 (ZborDirect) · 공식 하계표 미게재","source_note":"OAG 편성표(ZborDirect) 기준 2027 하계 편성. 중국남방항공 공식 시간표 PDF(csair.com)는 2026 하계분(2026-03-29~10-24)만 게재돼 있어 전 편 '별도 확인 필요'예요. 출국: CZ340 09:40→12:30·CZ338 15:15→18:10(B787-9)·CZ3062 16:45→19:25 모두 매일(3/28~10/25 집계). 귀국: CZ337 09:15→13:35(B787-9)·CZ3061 10:50→15:25·CZ339 17:20→21:50 모두 매일(3/28~10/28 집계). 인천→상하이(PVG)에도 CZ370 21:30→22:45 매일·CZ314 12:35→13:45(월·화·목·금·토·일) 하계 편성이 있어요.","note":"중국남방항공 허브 CAN(광저우) → 마드리드(MAD) 직항 CZ377/CZ378이 2027 하계 OAG 편성에 있어요: 3/28~5/20 화·목·토·일 주4회 → 5/21~6/22 화·목·금·토·일 주5회 → 6/23~10/30 매일. CAN → 리스본(LIS) 직항은 없고 에어프랑스·KLM 연계(CDG·AMS 경유) 또는 MAD 경유로 가능해요. CAN → 티라나(TIA) 직항은 없어요.","source_urls":["https://www.csair.com/","https://zbordirect.com/en/tools/schedule/ICN/CAN","https://www.aeroroutes.com/eng/261209-czns27eu"],"directions":[{"dir":"out","flight":"CZ340","from":"ICN","to":"CAN","dep":"09:40","arr":"12:30","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-25","label":"3/28~10/25","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"out","flight":"CZ338","from":"ICN","to":"CAN","dep":"15:15","arr":"18:10","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-25","label":"3/28~10/25","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"out","flight":"CZ3062","from":"ICN","to":"CAN","dep":"16:45","arr":"19:25","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-25","label":"3/28~10/25","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"in","flight":"CZ337","from":"CAN","to":"ICN","dep":"09:15","arr":"13:35","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-28","label":"3/28~10/28","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"in","flight":"CZ3061","from":"CAN","to":"ICN","dep":"10:50","arr":"15:25","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-28","label":"3/28~10/28","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"in","flight":"CZ339","from":"CAN","to":"ICN","dep":"17:20","arr":"21:50","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-28","label":"3/28~10/28","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]}],"eu":{"route":"CAN → MAD 직항","effective_from":"2027-03-28","effective_to":"2027-10-30","verify":"oag","note":"CAN→LIS 직항 없음(AF·KLM CDG·AMS 경유 또는 MAD 경유) · CAN→TIA 직항 없음","directions":[{"dir":"out","flight":"CZ377","from":"CAN","to":"MAD","dep":"00:05","arr":"08:00","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"주4회","freq_n":4,"periods":[{"from":"2027-03-28","to":"2027-05-20","label":"3/28~5/20","days":["화","목","토","일"],"days_bool":[0,1,0,1,0,1,1],"freq":"주4회","freq_n":4},{"from":"2027-05-21","to":"2027-06-22","label":"5/21~6/22","days":["화","목","금","토","일"],"days_bool":[0,1,0,1,1,1,1],"freq":"주5회","freq_n":5},{"from":"2027-06-23","to":"2027-10-30","label":"6/23~10/30","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"in","flight":"CZ378","from":"MAD","to":"CAN","dep":"10:30","arr":"05:30","arr_next":true,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"주4회","freq_n":4,"periods":[{"from":"2027-03-28","to":"2027-05-20","label":"3/28~5/20","days":["화","목","토","일"],"days_bool":[0,1,0,1,0,1,1],"freq":"주4회","freq_n":4},{"from":"2027-05-21","to":"2027-06-20","label":"5/21~6/20","days":["화","목","금","토","일"],"days_bool":[0,1,0,1,1,1,1],"freq":"주5회","freq_n":5},{"from":"2027-06-21","to":"2027-10-30","label":"6/21~10/30","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]}],"source_short":"OAG 편성표 집계 (Flight.info·ZborDirect) · 공식 하계표 미게재","source_note":"OAG 스케줄 집계(Flight.info·ZborDirect) 기준 2027 하계. 중국남방항공 공식 시간표(csair.com)는 2026 하계분만 게재돼 전 편 '별도 확인 필요'예요. CZ377 CAN 00:05→MAD 08:00: 3/28~5/20 화·목·토·일 주4회 → 5/21~6/22 화·목·금·토·일 주5회 → 6/23~10/30 매일. CZ378 MAD 10:30→CAN 05:30+1: 3/28~5/20 화·목·토·일 → 5/21~6/20 화·목·금·토·일 → 6/21~10/30 매일. AeroRoutes(2026-12-09)의 '6/23부터 주 7회 증편'과 일치해요. CAN→LIS·TIA 직항 없음.","source_urls":["https://www.flight.info/CZ377","https://www.flight.info/CZ378","https://zbordirect.com/en/tools/schedule/CAN/MAD","https://zbordirect.com/en/tools/schedule/MAD/CAN"]}},{"id":"hu-icn-hak","airline":"하이난항공","route":"ICN ↔ HAK (하이커우)","cities":["MAD"],"season":"2027 하계","effective_from":"2027-03-29","effective_to":"2027-10-27","verified_at":"2027-01-02","verify":"oag","source_short":"OAG 편성표 집계 (ZborDirect) · 공식 하계표 미게재","source_note":"OAG 편성표(ZborDirect) 기준 2027 하계 편성. 하이난항공 공식 국제선 운항표(hainanairlines.com)는 동계(2026-10-25~2027-03-27)만 게재돼 있어 전 편 '별도 확인 필요'예요. 하계: HU450 ICN 21:30→HAK 00:45+1(월·수·금·토, 3/29~10/23 집계), HU449 HAK 15:20→ICN 20:25(월·수·금·토, 3/29~10/27 집계). 인천에서는 하이커우(HAK) 한 곳으로만 직항이 있어요.","note":"하이난항공의 인천 직항은 하이커우(HAK)뿐이에요. 마드리드(MAD)는 HAK(토 21:10)→충칭 CKG(23:25) HU7971 연결 후 CKG→MAD(일 02:25→09:00)로 이어지고, 충칭–마드리드 HU727(수·목)·HU7971(일), 귀국 HU728(수·목)·HU7972(일)이 2027 하계 OAG 편성에 있어요(일부 주 미운항, 별도 확인 필요). HAK → 리스본(LIS)·티라나(TIA) 직항·자사 연결은 없어요. 하이난항공 유럽 직항은 대부분 베이징·선전·충칭·청두 출발이에요.","source_urls":["https://www.hainanairlines.com/","https://zbordirect.com/en/tools/schedule/ICN/HAK"],"directions":[{"dir":"out","flight":"HU450","from":"ICN","to":"HAK","dep":"21:30","arr":"00:45","arr_next":true,"days":["월","수","금","토"],"days_bool":[1,0,1,0,1,1,0],"freq":"주4회","freq_n":4,"periods":[{"from":"2027-03-29","to":"2027-10-23","label":"3/29~10/23","days":["월","수","금","토"],"days_bool":[1,0,1,0,1,1,0],"freq":"주4회","freq_n":4}]},{"dir":"in","flight":"HU449","from":"HAK","to":"ICN","dep":"15:20","arr":"20:25","arr_next":false,"days":["월","수","금","토"],"days_bool":[1,0,1,0,1,1,0],"freq":"주4회","freq_n":4,"periods":[{"from":"2027-03-29","to":"2027-10-27","label":"3/29~10/27","days":["월","수","금","토"],"days_bool":[1,0,1,0,1,1,0],"freq":"주4회","freq_n":4}]}],"eu":{"route":"CKG → MAD 직항","effective_from":"2027-03-28","effective_to":"2027-10-28","verify":"oag","note":"HAK(토 21:10)→CKG(23:25) 연결 후 CKG→MAD · 일부 주 미운항(주별 편성 변동) · HAK→LIS·TIA 직항 없음","directions":[{"dir":"out","flight":"HU727","from":"CKG","to":"MAD","dep":"02:25","arr":"09:00","arr_next":false,"days":["수","목"],"days_bool":[0,0,1,1,0,0,0],"freq":"주2회","freq_n":2,"periods":[{"from":"2027-03-31","to":"2027-10-28","label":"3/31~10/28","days":["수","목"],"days_bool":[0,0,1,1,0,0,0],"freq":"주2회","freq_n":2}]},{"dir":"out","flight":"HU7971","from":"CKG","to":"MAD","dep":"02:25","arr":"09:00","arr_next":false,"days":["일"],"days_bool":[0,0,0,0,0,0,1],"freq":"주1회","freq_n":1,"periods":[{"from":"2027-04-04","to":"2027-10-24","label":"4/4~10/24","days":["일"],"days_bool":[0,0,0,0,0,0,1],"freq":"주1회","freq_n":1}]},{"dir":"in","flight":"HU728","from":"MAD","to":"CKG","dep":"11:05","arr":"05:00","arr_next":true,"days":["수","목"],"days_bool":[0,0,1,1,0,0,0],"freq":"주2회","freq_n":2,"periods":[{"from":"2027-03-31","to":"2027-10-28","label":"3/31~10/28","days":["수","목"],"days_bool":[0,0,1,1,0,0,0],"freq":"주2회","freq_n":2}]},{"dir":"in","flight":"HU7972","from":"MAD","to":"CKG","dep":"11:05","arr":"05:00","arr_next":true,"days":["일"],"days_bool":[0,0,0,0,0,0,1],"freq":"주1회","freq_n":1,"periods":[{"from":"2027-03-28","to":"2027-10-24","label":"3/28~10/24","days":["일"],"days_bool":[0,0,0,0,0,0,1],"freq":"주1회","freq_n":1}]}],"source_short":"OAG 편성표 집계 (Flight.info·ZborDirect) · 공식 하계표 미게재","source_note":"OAG 스케줄 집계(Flight.info·ZborDirect) 기준 2027 하계. 하이난항공 공식 국제선 운항표는 동계분만 게재돼 전 편 '별도 확인 필요'예요. CKG→MAD: HU727 02:25→09:00 수·목(3/31~10/28, 6/2~7/29는 02:40 출발), HU7971 02:25→09:00 일(4/4~5/30·8/8~10/24, 6/6~8/1은 02:40 출발). MAD→CKG: HU728 11:05→05:00+1 수·목(3/31~10/28), HU7972 11:05→05:00+1 일(3/28~10/24). OAG 표에 'not every week'가 있어 일부 주는 운항하지 않아요. HAK→CKG 연결(토 21:10→23:25)은 HU7971, CKG→HAK 귀국(월 07:50→10:00)은 HU7972 편명이에요. HAK→LIS·TIA 직항·자사 연결 없음.","source_urls":["https://www.flight.info/HU727","https://www.flight.info/HU7971","https://www.flight.info/HU728","https://www.flight.info/HU7972","https://zbordirect.com/en/tools/schedule/CKG/MAD"]}},{"id":"mf-icn-xmn-foc","airline":"샤먼항공","route":"ICN ↔ XMN · FOC","cities":["LIS","MAD"],"season":"2027 하계","effective_from":"2027-03-28","effective_to":"2027-10-28","verified_at":"2027-01-02","verify":"oag","source_short":"OAG 편성표 집계 (ZborDirect·exa) · 공식 하계표 미게재","source_note":"OAG 편성표(ZborDirect·exa.ai) 기준 2027 하계. 샤먼항공 공식 2027 하계 시간표는 확인하지 못해 전 편 '별도 확인 필요'예요. 샤먼(XMN) 허브: MF872 ICN 13:30→XMN 15:30 매일(3/28~10/26 집계), MF871 XMN 08:30→ICN 12:30 매일(3/28~10/28 집계). 푸저우(FOC) 경유: MF878 ICN 20:35→FOC 22:25 매일(2027-06-01~07 exa 조회 7일 모두 운항), MF877 FOC 15:20→ICN 18:55 매일(3/28~10/28 집계).","note":"샤먼항공 유럽 직항은 XMN–암스테르담(MF811/812)·XMN–파리CDG(MF825/826)·푸저우–암스테르담(MF813/814)·XMN–런던 히스로(2026-09 취항)이고, LIS·TIA·MAD 직항은 없어요. 스카이팀(KLM·에어프랑스) 연계로 AMS·CDG에서 LIS·MAD 환승이 가능한 구조예요. 티라나(TIA) 직항은 없어요.","source_urls":["https://www.xiamenair.com/","https://zbordirect.com/en/tools/schedule/ICN/XMN"],"directions":[{"dir":"out","flight":"MF872","from":"ICN","to":"XMN","dep":"13:30","arr":"15:30","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-26","label":"3/28~10/26","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"in","flight":"MF871","from":"XMN","to":"ICN","dep":"08:30","arr":"12:30","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-28","label":"3/28~10/28","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"out","flight":"MF878","from":"ICN","to":"FOC","dep":"20:35","arr":"22:25","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-24","label":"3/28~10/24","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"in","flight":"MF877","from":"FOC","to":"ICN","dep":"15:20","arr":"18:55","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-28","to":"2027-10-28","label":"3/28~10/28","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]}],"eu":{"route":"XMN·FOC → AMS·CDG","effective_from":"2027-03-28","effective_to":"2027-10-28","verify":"oag","note":"LIS·MAD·TIA 직항 없음 · 스카이팀(KLM·에어프랑스) 연계로 AMS·CDG에서 리스본·마드리드 환승","directions":[{"dir":"out","flight":"MF811","from":"XMN","to":"AMS","dep":"12:10","arr":"18:30","arr_next":false,"days":["월","화","목","일"],"days_bool":[1,1,0,1,0,0,1],"freq":"주3회","freq_n":3,"periods":[{"from":"2027-03-28","to":"2027-07-04","label":"3/28~7/4","days":["화","목","일"],"days_bool":[0,1,0,1,0,0,1],"freq":"주3회","freq_n":3},{"from":"2027-07-05","to":"2027-10-28","label":"7/5~10/28","days":["월","화","목","일"],"days_bool":[1,1,0,1,0,0,1],"freq":"주4회","freq_n":4}]},{"dir":"in","flight":"MF812","from":"AMS","to":"XMN","dep":"21:30","arr":"14:30","arr_next":true,"days":["월","화","목","일"],"days_bool":[1,1,0,1,0,0,1],"freq":"주3회","freq_n":3,"periods":[{"from":"2027-03-28","to":"2027-07-04","label":"3/28~7/4","days":["화","목","일"],"days_bool":[0,1,0,1,0,0,1],"freq":"주3회","freq_n":3},{"from":"2027-07-05","to":"2027-10-28","label":"7/5~10/28","days":["월","화","목","일"],"days_bool":[1,1,0,1,0,0,1],"freq":"주4회","freq_n":4}]},{"dir":"out","flight":"MF825","from":"XMN","to":"CDG","dep":"00:10","arr":"06:55","arr_next":false,"days":["월","목","토"],"days_bool":[1,0,0,1,0,1,0],"freq":"주3회","freq_n":3,"periods":[{"from":"2027-03-29","to":"2027-10-23","label":"3/29~10/23","days":["월","목","토"],"days_bool":[1,0,0,1,0,1,0],"freq":"주3회","freq_n":3}]},{"dir":"in","flight":"MF826","from":"CDG","to":"XMN","dep":"12:20","arr":"06:00","arr_next":true,"days":["월","목","토"],"days_bool":[1,0,0,1,0,1,0],"freq":"주3회","freq_n":3,"periods":[{"from":"2027-03-29","to":"2027-10-25","label":"3/29~10/25","days":["월","목","토"],"days_bool":[1,0,0,1,0,1,0],"freq":"주3회","freq_n":3}]},{"dir":"out","flight":"MF813","from":"FOC","to":"AMS","dep":"12:15","arr":"18:30","arr_next":false,"days":["수","토"],"days_bool":[0,0,1,0,0,1,0],"freq":"주2회","freq_n":2,"periods":[{"from":"2027-03-31","to":"2027-10-27","label":"3/31~10/27","days":["수","토"],"days_bool":[0,0,1,0,0,1,0],"freq":"주2회","freq_n":2}]},{"dir":"in","flight":"MF814","from":"AMS","to":"FOC","dep":"21:30","arr":"14:45","arr_next":true,"days":["수","토"],"days_bool":[0,0,1,0,0,1,0],"freq":"주2회","freq_n":2,"periods":[{"from":"2027-03-31","to":"2027-10-23","label":"3/31~10/23","days":["수","토"],"days_bool":[0,0,1,0,0,1,0],"freq":"주2회","freq_n":2}]}],"source_short":"OAG 편성표 집계 (Flight.info·ZborDirect) · 공식 하계표 미게재","source_note":"OAG 스케줄 집계(Flight.info·ZborDirect) 기준 2027 하계. 샤먼항공 공식 2027 하계 시간표는 확인하지 못해 전 편 '별도 확인 필요'예요. XMN↔AMS: MF811 12:10→18:30·MF812 21:30→14:30+1, 3/28~7/4 화·목·일 주3회 → 7/5~10/28 월·화·목·일 주4회. XMN↔CDG: MF825 00:10→06:55·MF826 12:20→06:00+1 월·목·토(3/29~10/25). FOC↔AMS: MF813 12:15→18:30·MF814 21:30→14:45+1 수·토(3/31~10/27). LIS·TIA·MAD 직항은 없어요.","source_urls":["https://www.flight.info/MF811","https://www.flight.info/MF812","https://zbordirect.com/en/tools/schedule/XMN/CDG","https://zbordirect.com/en/tools/schedule/FOC/AMS"]}},{"id":"3u-icn-tfu","airline":"쓰촨항공","route":"ICN ↔ TFU (청두)","cities":["MAD"],"season":"2027 하계","effective_from":"2027-03-30","effective_to":"2027-10-23","verified_at":"2027-01-02","verify":"oag","source_short":"OAG 편성표 집계 (ZborDirect) · 공식 동계 시간표만 게재","source_note":"OAG 편성표(ZborDirect) 기준 2027 하계 편성. 쓰촨항공 공식 시간표(sichuanair.com)는 동계(2026-10-25~2027-03-27)만 게재돼 전 편 '별도 확인 필요'예요. 하계: 3U3974 ICN 14:50→TFU 17:40(화·목·토, 3/30~10/23 집계), 3U3973 TFU 09:05→ICN 13:30(화·목·토, 3/30~10/23 집계). 동계 시각(3U3974 14:30→17:30, 3U3973 09:00→13:30)과 달라 예약 화면 재확인 필요.","note":"쓰촨항공 허브 TFU → 마드리드(MAD) 직항이 2027 하계 OAG 편성에 있어요: 3U3803(TFU 01:30→MAD 07:40, 월·수·금·일, 3/29~10/25)·3U3804(MAD 11:05→TFU 05:00+1, 월·수·금·일, 3/28~10/22). 쓰촨항공 공식 시간표는 동계분만 게재돼 별도 확인이 필요해요. 인천발 3U3974가 화·목·토 17:40 TFU 도착 → 다음 날 01:30 3U3803(수·금·일)로 이어지는 조합이 가능해요. TFU → 리스본(LIS)·티라나(TIA) 직항은 없어요.","source_urls":["https://www.sichuanair.com/flight-schedule/1.html","https://zbordirect.com/en/tools/schedule/ICN/TFU"],"directions":[{"dir":"out","flight":"3U3974","from":"ICN","to":"TFU","dep":"14:50","arr":"17:40","arr_next":false,"days":["화","목","토"],"days_bool":[0,1,0,1,0,1,0],"freq":"주3회","freq_n":3,"periods":[{"from":"2027-03-30","to":"2027-10-23","label":"3/30~10/23","days":["화","목","토"],"days_bool":[0,1,0,1,0,1,0],"freq":"주3회","freq_n":3}]},{"dir":"in","flight":"3U3973","from":"TFU","to":"ICN","dep":"09:05","arr":"13:30","arr_next":false,"days":["화","목","토"],"days_bool":[0,1,0,1,0,1,0],"freq":"주3회","freq_n":3,"periods":[{"from":"2027-03-30","to":"2027-10-23","label":"3/30~10/23","days":["화","목","토"],"days_bool":[0,1,0,1,0,1,0],"freq":"주3회","freq_n":3}]}],"eu":{"route":"TFU → MAD 직항","effective_from":"2027-03-29","effective_to":"2027-10-25","verify":"oag","note":"TFU→LIS·TIA 직항 없음 · 인천발 3U3974(화·목·토 14:50→17:40) 다음 날 3U3803으로 연결","directions":[{"dir":"out","flight":"3U3803","from":"TFU","to":"MAD","dep":"01:30","arr":"07:40","arr_next":false,"days":["월","수","금","일"],"days_bool":[1,0,1,0,1,0,1],"freq":"주4회","freq_n":4,"periods":[{"from":"2027-03-29","to":"2027-10-25","label":"3/29~10/25","days":["월","수","금","일"],"days_bool":[1,0,1,0,1,0,1],"freq":"주4회","freq_n":4}]},{"dir":"in","flight":"3U3804","from":"MAD","to":"TFU","dep":"11:05","arr":"05:00","arr_next":true,"days":["월","수","금","일"],"days_bool":[1,0,1,0,1,0,1],"freq":"주4회","freq_n":4,"periods":[{"from":"2027-03-28","to":"2027-10-22","label":"3/28~10/22","days":["월","수","금","일"],"days_bool":[1,0,1,0,1,0,1],"freq":"주4회","freq_n":4}]}],"source_short":"OAG 편성표 집계 (ZborDirect·Flight.info) · 공식 동계 시간표만 게재","source_note":"OAG 스케줄 집계(ZborDirect·Flight.info) 기준 2027 하계. 쓰촨항공 공식 시간표(sichuanair.com)는 동계분만 게재돼 전 편 '별도 확인 필요'예요. 3U3803 TFU 01:30→MAD 07:40 월·수·금·일(2027-03-29~10-25, 3/28은 01:30→06:40 1회), 3U3804 MAD 11:05→TFU 05:00+1 월·수·금·일(2027-03-28~10-22), A350-900. 동계(3U3803 01:50→07:45)와 시각이 달라 예약 화면 재확인 필요. TFU→LIS·TIA 직항 없음.","source_urls":["https://zbordirect.com/en/tools/schedule/TFU/MAD","https://zbordirect.com/en/tools/schedule/MAD/TFU","https://www.flight.info/3U3803"]}},{"id":"tk-icn-ist","airline":"터키항공","route":"ICN ↔ IST (이스탄불)","cities":["LIS","TIA","MAD"],"season":"2027 하계","effective_from":"2027-03-28","effective_to":"2027-10-31","verified_at":"2027-01-02","verify":"oag","source_short":"OAG 편성표 집계 (Flight.info·ZborDirect) · 공식 시간표 미확인","source_note":"OAG 편성표(Flight.info·ZborDirect) 기준 2027 하계. 터키항공 공식 예약 화면에 2027년 6월 운임은 조회되지만 하계 운항표를 공식 표로 확인하지 못해 '별도 확인 필요'로 표기해요. 출국: TK91 ICN 23:20→IST 04:55+1 매일(3/29~10/30, B777-300ER)·TK21 ICN 10:10→IST 15:40 월·수·금·토(3/29~10/30, B777-300ER). 귀국: TK90 IST 01:45→ICN 17:40 매일(3/29~10/31)·TK20 IST 16:50→ICN 08:30+1 화·목·금·일(3/28~10/29). 하계 첫날 3/28에는 TK101(ICN 23:20→IST 05:00) 한 편이 추가 편성돼 있어요. 동계 시각(TK91 00:05, TK21 10:40, TK90 02:20, TK20 17:05)과 달라요.","note":"터키항공 IST 허브에서 리스본(LIS)·티라나(TIA)·마드리드(MAD) 3개 도시 모두 직항 연결돼요. 2027 하계 OAG 편성 기준 IST→LIS TK1755 06:55 매일·TK1759 12:45·TK1779 20:35, IST→TIA TK1073 07:45·TK1277 13:10·TK1077 18:25, IST→MAD TK1857 07:05·TK1357 10:05·TK1859 13:15 수준이에요(일부 주 편성 변동, 공식 하계표 미확인으로 별도 확인 필요). 티라나(TIA)는 중국계 항공사 직항이 없어 IST 경유가 핵심 대안이에요.","source_urls":["https://www.turkishairlines.com/en-kr/flights-from-seoul-to-istanbul","https://www.flight.info/TK91","https://zbordirect.com/en/tools/schedule/ICN/IST"],"directions":[{"dir":"out","flight":"TK91","from":"ICN","to":"IST","dep":"23:20","arr":"04:55","arr_next":true,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-29","to":"2027-10-30","label":"3/29~10/30","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"out","flight":"TK21","from":"ICN","to":"IST","dep":"10:10","arr":"15:40","arr_next":false,"days":["월","수","금","토"],"days_bool":[1,0,1,0,1,1,0],"freq":"주4회","freq_n":4,"periods":[{"from":"2027-03-29","to":"2027-10-30","label":"3/29~10/30","days":["월","수","금","토"],"days_bool":[1,0,1,0,1,1,0],"freq":"주4회","freq_n":4}]},{"dir":"in","flight":"TK90","from":"IST","to":"ICN","dep":"01:45","arr":"17:40","arr_next":false,"days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7,"periods":[{"from":"2027-03-29","to":"2027-10-31","label":"3/29~10/31","days":["월","화","수","목","금","토","일"],"days_bool":[1,1,1,1,1,1,1],"freq":"매일","freq_n":7}]},{"dir":"in","flight":"TK20","from":"IST","to":"ICN","dep":"16:50","arr":"08:30","arr_next":true,"days":["화","목","금","일"],"days_bool":[0,1,0,1,1,0,1],"freq":"주4회","freq_n":4,"periods":[{"from":"2027-03-28","to":"2027-10-29","label":"3/28~10/29","days":["화","목","금","일"],"days_bool":[0,1,0,1,1,0,1],"freq":"주4회","freq_n":4}]}],"eu":{"title":"IST 이스탄불 허브 → 유럽 3도시 주간 편수","verify":"oag","lines":[{"route":"IST → LIS","freq":"매일 2~3편","detail":"TK1755 06:55 매일 · TK1759 12:45 · TK1779 20:35"},{"route":"IST → TIA","freq":"매일 2~3편","detail":"TK1073 07:45 · TK1277 13:10 · TK1077 18:25"},{"route":"IST → MAD","freq":"매일 2~3편","detail":"TK1857 07:05 매일 · TK1357 10:05 · TK1859 13:15"}],"note":"2027 하계 OAG 편성 기준 요약 · 일부 주 편성 변동(not every week) 있음 · 예약 전 재확인","source_short":"OAG 편성표 집계 (Flight.info·ZborDirect) · 공식 하계표 미확인","source_note":"OAG 스케줄 집계(Flight.info·ZborDirect) 기준 2027 하계 터키항공 IST→유럽 편수 요약(요일별 변동이 있어 주간 범위로 표기). IST→LIS: TK1755 06:55→09:55 매일, TK1759 12:45→15:45 주 5~6회, TK1779 20:35→23:35 주 4~5회. IST→TIA: TK1073 07:45→08:35, TK1277 13:10→13:50, TK1077 18:25→19:10 각 주 4~6회. IST→MAD: TK1857 07:05→10:30 매일, TK1357 10:05→13:40 수·금·일, TK1859 13:15→16:50 주 4~5회. 터키항공 공식 하계 운항표는 확인하지 못했어요.","source_urls":["https://zbordirect.com/en/tools/schedule/IST/LIS","https://zbordirect.com/en/tools/schedule/IST/TIA","https://www.flight.info/TK1857","https://www.flight.info/TK1357","https://www.flight.info/TK1859"]}}];
+    const BRIEFINGS_FALLBACK = [{"id":"2027-01-02-0900","at":"2027-01-02 09:00","date":"2027-01-02","time":"09:00","alert":false,"summary":["SAS 오픈조 A 2,133,400원 역대 최저 · 5→7석 회복","SAS 4/6~14·15 각 −44,000원 · KLM 4월 +16,200원","대한항공 4/5 매진 지속 · 네이버 신규 특가 없음"],"good":[{"t":"SAS 오픈조 A (4/6~4/15)","v":"2,133,400원","d":"−1,200원","k":"down"},{"t":"SAS 4/6 SK988 잔여석","v":"5석 → 7석 회복","k":"down"},{"t":"SAS 4/6~4/14","v":"2,141,600원","d":"−44,000원","k":"down"},{"t":"SAS 4/6~4/15","v":"2,370,000원","d":"−44,000원","k":"down"},{"t":"SAS 6/8~6/16","v":"2,495,800원","d":"−16,400원","k":"down"},{"t":"SAS 6/8~6/17","v":"2,763,200원","d":"−19,200원","k":"down"},{"t":"SAS 5/18~5/27","v":"3,146,000원","d":"−1,400원","k":"down"}],"change":[{"t":"KLM 4/6~4/15 · 4/17","v":"2,463,200원","d":"+16,200원","k":"up"},{"t":"KLM 5·6월 4건","v":"−8,200 ~ −8,400원","k":"down"},{"t":"대한항공 4/7~4/16 · 4/9~4/18","v":"3,991,600원 · 4,415,600원","d":"각 −800원","k":"down"},{"t":"대한항공 4/5~4/14","v":"스탠다드 매진 지속","k":"flat"}],"scan":[{"t":"네이버 7개 구간 스캔: 유럽 경유 신규 특가 없음"},{"t":"알림 기준(−5만 / +10만 / 매진) 미해당 → ALERT 없음"},{"t":"Ignav API 0회 사용 (잔여 980회 유지)"}]},{"id":"2027-01-01-2100","at":"2027-01-01 21:00","date":"2027-01-01","time":"21:00","alert":true,"summary":["KLM 4/6~15 2,447,000원 −136,800 · 역대 최저","KLM 6/8~17 −166,200원 · 4/6~17 −243,800원","SAS·대한항공 변동 없음 · 신규 특가 없음"],"good":[{"t":"KLM 4/6~4/15","v":"2,447,000원","d":"−136,800원","k":"down"},{"t":"KLM 4/6~4/17 (전 구간 KLM)","v":"2,447,000원","d":"−243,800원","k":"down"},{"t":"KLM 6/8~6/17","v":"2,979,000원","d":"−166,200원","k":"down"},{"t":"KLM 6/8~6/16","v":"2,872,000원","d":"−89,200원","k":"down"},{"t":"KLM 5/18~5/27 · 5/30","v":"2,597,400원 · 2,597,600원","d":"−40,600원","k":"down"}],"change":[{"t":"SAS 오픈조 A (4/6~4/15)","v":"2,134,600원 · 변동 없음 (잔여 5석)","k":"flat"},{"t":"SAS 4/6~4/14","v":"2,185,600원 · 변동 없음 (귀국 5→6석)","k":"flat"},{"t":"대한항공 4/7~4/16 · 4/9~4/18","v":"3,992,400원 · 4,416,400원","d":"변동 없음","k":"flat"}],"scan":[{"t":"네이버 7개 구간 스캔: 신규 특가 없음 (중국동방+TAP 2회 환승 2,134,200원은 최저와 같은 수준)"},{"t":"알림: KLM 4건 5만 원 이상 하락 → ALERT 있음"},{"t":"Ignav API 0회 사용 (잔여 980회 유지)"}]},{"id":"2027-01-01-0900","at":"2027-01-01 09:00","date":"2027-01-01","time":"09:00","alert":true,"summary":["1/1 유류할증료 인하 반영: 대한항공 4/7~16 3,992,400원 −414,200","KLM 6/8~16·17 +66,600원 · 4/6~15 2,583,800원 −17,000","SAS 4/6 SK988 잔여 3→5석 회복 · 예약엔진 오류로 일부 미확인"],"good":[{"t":"대한항공 4/7~4/16","v":"3,992,400원","d":"−414,200원","k":"down"},{"t":"대한항공 4/9~4/18","v":"4,416,400원","d":"−208,200원","k":"down"},{"t":"SAS 4/6 SK988 잔여석","v":"3석 → 5석 회복","k":"down"},{"t":"KLM 4/6~4/15","v":"2,583,800원","d":"−17,000원","k":"down"},{"t":"SAS 4/6~4/14","v":"2,185,600원","d":"−400원","k":"down"}],"change":[{"t":"KLM 6/8~6/16","v":"2,961,200원","d":"+66,600원","k":"up"},{"t":"KLM 6/8~6/17","v":"3,145,200원","d":"+66,600원","k":"up"},{"t":"KLM 5/18~5/27 · 5/30","v":"2,638,000원 · 2,638,200원","d":"+10,000원","k":"up"},{"t":"대한항공 4/5~4/14","v":"스탠다드 매진 지속 (플렉스 2,963,800원)","k":"flat"}],"scan":[{"t":"네이버: 6/8~16 외 대부분 일시 오류로 부분 스캔 · 신규 특가 없음"},{"t":"SAS 예약엔진 오류로 귀국편 재확인 불가 → 10:05 수동 재조회에서 5개 일정 재확인"},{"t":"알림: 대한항공 유류할증료 인하 반영 2건 → ALERT 있음"},{"t":"Ignav API 0회 사용 (잔여 980회 유지)"}]},{"id":"2026-12-31-2100","at":"2026-12-31 21:00","date":"2026-12-31","time":"21:00","alert":true,"summary":["대한항공 4/7~16 4,406,600원 +532,000 · 4/5 직항 매진","KLM 4/6~15 2,600,800원 +103,000 · 4/6~17 +103,200","SAS·나머지 소폭 · 신규 특가 없음"],"good":[{"t":"SAS 6/8~6/16","v":"2,512,200원","d":"−1,400원","k":"down"},{"t":"SAS 5/18~5/27","v":"3,147,600원","d":"−1,000원","k":"down"}],"change":[{"t":"대한항공 4/7~4/16","v":"4,406,600원","d":"+532,000원","k":"up"},{"t":"KLM 4/6~4/15","v":"2,600,800원","d":"+103,000원","k":"up"},{"t":"KLM 4/6~4/17 (전 구간 KLM)","v":"2,708,000원","d":"+103,200원","k":"up"},{"t":"KLM 6/8~6/16 · 6/17","v":"2,894,600원 · 3,078,600원","d":"+1,600원","k":"up"},{"t":"SAS 4/6~4/15","v":"2,414,200원 · 변동 없음 (SK988 잔여 3석)","k":"flat"}],"scan":[{"t":"대한항공 4/5~4/14 KE921 직항 스탠다드 매진 (플렉스 3,170,800원만 잔여)"},{"t":"네이버 항공권 스캔: 신규 특가 없음"},{"t":"알림: 대한항공·KLM 급등·매진 → ALERT 있음"},{"t":"Ignav API 0회 사용 (잔여 980회 유지)"}]},{"id":"2026-12-31-1201","at":"2026-12-31 12:01","date":"2026-12-31","time":"12:01","alert":false,"summary":["대한항공 리스본 직항 3개 일정 신규 등록 (LIS 38→41건)","4/5~4/14 3,806,600원 · 4/7~4/16 3,874,600원 · 4/9~4/18 4,624,600원","최저가 히어로는 SAS 오픈조 A 2,134,600원 유지"],"good":[{"t":"대한항공 4/5~4/14 (직항 신규)","v":"3,806,600원","k":"flat"},{"t":"대한항공 4/7~4/16 (직항 신규)","v":"3,874,600원","k":"flat"},{"t":"대한항공 4/9~4/18 (직항 신규)","v":"4,624,600원","k":"flat"}],"change":[{"t":"리스본 노선 수","v":"38건 → 41건","k":"flat"}],"scan":[{"t":"대한항공 직항 KE921/KE922 B787-9 · 유일 무환승"},{"t":"1/1부터 유류할증료 편도 336,400→232,900원 인하 예정"},{"t":"Ignav API 0회 사용 (잔여 980회 유지)"}]},{"id":"2026-12-31-0900","at":"2026-12-31 09:00","date":"2026-12-31","time":"09:00","alert":true,"summary":["SAS 6/8~16 2,513,600원 −70,400 · 6월 최저 갱신","SAS 4/6 SK988 잔여 2→3석 회복 · 4/6~15 +15,400원","KLM 5월 −7,800원 · 신규 특가 없음"],"good":[{"t":"SAS 6/8~6/16","v":"2,513,600원","d":"−70,400원","k":"down"},{"t":"SAS 4/6 SK988 잔여석","v":"2석 → 3석 회복","k":"down"},{"t":"KLM 5/18~5/27 · 5/30","v":"2,628,000원 · 2,628,200원","d":"−7,800원","k":"down"}],"change":[{"t":"SAS 4/6~4/15","v":"2,414,200원","d":"+15,400원","k":"up"},{"t":"KLM 4/6~4/15","v":"2,497,800원","d":"+3,600원","k":"up"},{"t":"KLM 4/6~4/17","v":"2,497,800 ~ 2,604,800원","d":"+3,400 ~ +3,600원","k":"up"}],"scan":[{"t":"네이버 항공권 스캔: 신규 특가 없음"},{"t":"알림: SAS 6월 −70,400원 → ALERT 있음"},{"t":"Ignav API 0회 사용 (잔여 980회 유지)"}]}];
     const SCHENGEN_HUBS = ["AMS", "CDG", "CPH", "FRA", "MUC", "ZRH", "VIE", "FCO", "MAD", "BRU", "HEL", "BCN", "ARN"];
     const HUB_TIER_135 = ["CDG", "FRA", "AMS"];
     const HUB_TIER_125 = ["MUC", "FCO", "MAD", "ZRH", "VIE", "CPH", "BRU", "BCN"];
@@ -1552,6 +1719,91 @@
       return parts.length > 1 ? Number(parts[1]) + "월" : String(m);
     };
     const fmtMin = (m) => Math.floor(m / 60) + "시간 " + String(m % 60).padStart(2, "0") + "분";
+
+    // ══ 🪗 접이식 아코디언 공통 규칙 (같은 묶음 1개만 열림 · 재터치 닫힘 · 하단 ▲ 닫기 · 스크롤 보정) ══
+    function accScope(el) {
+      let p = el.parentElement;
+      let groupRoot = null;
+      while (p) {
+        if (p.tagName === "DETAILS") return p;
+        if (!groupRoot && p.classList && (p.classList.contains("sched-list") || p.classList.contains("list"))) groupRoot = p;
+        p = p.parentElement;
+      }
+      return groupRoot || document.body;
+    }
+    function accSiblings(d) {
+      const scope = accScope(d);
+      const out = [];
+      scope.querySelectorAll("details").forEach((x) => {
+        if (x !== d && accScope(x) === scope) out.push(x);
+      });
+      return out;
+    }
+    function accScrollTarget(d) {
+      if (d.classList.contains("hist-raw")) return d.closest(".hist") || d;
+      if (d.classList.contains("hist")) return d.closest(".route-card") || d;
+      return d.closest(".sched-item, .city-sched, .route-card") || d;
+    }
+    function accAfterLayout(fn) {
+      requestAnimationFrame(() => requestAnimationFrame(fn));
+    }
+    function accScrollByTo(el, margin) {
+      if (!el) return;
+      const dy = el.getBoundingClientRect().top - margin;
+      if (Math.abs(dy) < 2) return;
+      try { window.scrollBy({ top: dy, behavior: "smooth" }); }
+      catch (e) { window.scrollBy(0, dy); }
+    }
+    function accKeepTop(el) {
+      if (!el) return;
+      if (el.getBoundingClientRect().top < 12) accScrollByTo(el, 12);
+    }
+    function findRouteCard(id) {
+      const list = byId("routeList");
+      if (!list) return null;
+      const cards = list.querySelectorAll(".route-card");
+      for (let i = 0; i < cards.length; i++) {
+        if (cards[i].getAttribute("data-id") === id) return cards[i];
+      }
+      return null;
+    }
+    document.addEventListener("click", (e) => {
+      const t = e.target;
+      if (!t || !t.closest) return;
+      const closeBtn = t.closest(".acc-close");
+      if (closeBtn) {
+        const d = closeBtn.closest("details");
+        if (d) {
+          const target = accScrollTarget(d);
+          d.open = false;
+          accAfterLayout(() => accScrollByTo(target, 10));
+          return;
+        }
+        const panel = closeBtn.closest(".city-bar-panel");
+        if (panel) {
+          setCityPanel("", false);
+          accAfterLayout(() => accScrollByTo(byId(panel.id + "Btn"), 10));
+          return;
+        }
+        const rc = closeBtn.closest(".route-card");
+        if (rc) {
+          const id = rc.getAttribute("data-id");
+          if (openIds.has(id)) openIds.delete(id);
+          renderRoutes();
+          accAfterLayout(() => accScrollByTo(findRouteCard(id), 10));
+          return;
+        }
+        return;
+      }
+      const sum = t.closest("summary");
+      if (!sum) return;
+      const d = sum.closest("details");
+      if (!d || d.open) return;
+      accSiblings(d).forEach((x) => { if (x.open) x.open = false; });
+      accAfterLayout(() => {
+        if (d.open) accKeepTop(d);
+      });
+    }, true);
 
     function rememberActiveTrip(id) {
       if (!IS_APP_PAGE) return;
@@ -1616,10 +1868,7 @@
           rememberActiveTrip(state.active_trip_id);
           resetFilterChips();
           calMonth = "";
-          const cs = byId("citySched");
-          if (cs) cs.open = false;
-          const cc = byId("cityCarriers");
-          if (cc) cc.open = false;
+          setCityPanel("", false);
           renderAll();
           window.scrollTo(0, 0);
         });
@@ -2469,6 +2718,157 @@
       return out;
     }
 
+    // ══ 🧭 도시 바 2버튼 + 전체 폭 패널 (1개만 열림 · 재터치 닫힘) ══
+    function setCityPanel(openId, open) {
+      ["cityCarriers", "citySched"].forEach((pid) => {
+        const on = !!open && pid === openId;
+        const p = byId(pid);
+        const b = byId(pid + "Btn");
+        if (p) p.hidden = !on;
+        if (b) b.setAttribute("aria-expanded", String(on));
+      });
+    }
+    document.querySelectorAll(".city-bar-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pid = btn.id === "citySchedBtn" ? "citySched" : "cityCarriers";
+        const p = byId(pid);
+        const willOpen = !!p && p.hidden;
+        setCityPanel(willOpen ? pid : "", willOpen);
+      });
+    });
+
+    // ══ 📺 09/21시 업데이트 뉴스 브리핑 카드 + 바텀시트 ══
+    const BRIEF_GROUPS = [
+      { k: "good", title: "✅ 좋은 소식 · 하락 / 좌석 회복" },
+      { k: "change", title: "📊 변동 / 소폭 반등" },
+      { k: "scan", title: "🔎 스캔 · 특이사항" }
+    ];
+    let briefIdx = 0;
+    function briefList() {
+      let arr = Array.isArray(state.briefings) && state.briefings.length ? state.briefings : null;
+      if (!arr && typeof BRIEFINGS_FALLBACK !== "undefined" && Array.isArray(BRIEFINGS_FALLBACK)) arr = BRIEFINGS_FALLBACK;
+      if (!arr && typeof DEFAULTS !== "undefined" && DEFAULTS && Array.isArray(DEFAULTS.briefings)) arr = DEFAULTS.briefings;
+      if (!arr) return [];
+      return arr.slice().sort((a, b) => String(b.at || "").localeCompare(String(a.at || "")));
+    }
+    function briefDayNum(s) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ""));
+      if (!m) return null;
+      return Math.floor(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) / 86400000);
+    }
+    function briefLabel(b, latest) {
+      const d = briefDayNum(b.date || b.at);
+      const l = latest ? briefDayNum(latest.date || latest.at) : null;
+      const tm = b.time || String(b.at || "").split(" ")[1] || "";
+      if (d !== null && l !== null) {
+        const diff = l - d;
+        if (diff === 0) return "오늘 " + tm;
+        if (diff === 1) return "어제 " + tm;
+      }
+      const mm = /^\d{4}-(\d{2})-(\d{2})/.exec(String(b.date || b.at || ""));
+      return mm ? Number(mm[1]) + "/" + Number(mm[2]) + " " + tm : String(b.at || "");
+    }
+    function briefHl(text) {
+      return escHtml(text).replace(/([−+\-]?\d[\d,]*(?:\.\d+)?\s?(?:만|원))/g, (m0) => {
+        let cls = "nc-num";
+        if (/^[−\-]/.test(m0)) cls += " down";
+        else if (/^\+/.test(m0)) cls += " up";
+        return '<b class="' + cls + '">' + m0 + "</b>";
+      });
+    }
+    function briefItemHtml(it) {
+      const t = escHtml(it.t || "");
+      if (!it.v) return '<div class="bg-row scan"><span class="bg-t">' + t + "</span></div>";
+      const kcls = it.k === "down" ? " down" : it.k === "up" ? " up" : " flat";
+      return '<div class="bg-row"><span class="bg-t">' + t + '</span><span class="bg-v' + kcls + '">' +
+        '<b class="bg-val">' + escHtml(it.v) + "</b>" +
+        (it.d ? '<span class="bg-delta">' + escHtml(it.d) + "</span>" : "") + "</span></div>";
+    }
+    function renderBriefSheet() {
+      const list = briefList();
+      const tabsEl = byId("briefTabs");
+      const bodyEl = byId("briefBody");
+      if (!tabsEl || !bodyEl) return;
+      if (!list.length) { tabsEl.innerHTML = ""; bodyEl.innerHTML = '<div class="empty">브리핑이 없어요.</div>'; return; }
+      if (briefIdx < 0 || briefIdx >= list.length) briefIdx = 0;
+      const latest = list[0];
+      const cur = list[briefIdx];
+      const titleEl = byId("briefTitle");
+      if (titleEl) titleEl.textContent = "📺 " + (cur.time || "09:00") + " 업데이트 상세";
+      const dateEl = byId("briefDate");
+      if (dateEl) dateEl.textContent = cur.date || String(cur.at || "").split(" ")[0] || "";
+      tabsEl.innerHTML = list.slice(0, 6).map((b, i) =>
+        '<button type="button" class="brief-tab" role="tab" aria-selected="' + (i === briefIdx) + '" data-brief-i="' + i + '">' + escHtml(briefLabel(b, latest)) + "</button>"
+      ).join("");
+      bodyEl.innerHTML = BRIEF_GROUPS.map((g) => {
+        const items = Array.isArray(cur[g.k]) ? cur[g.k] : [];
+        if (!items.length) return "";
+        return '<section class="brief-group"><div class="bg-title">' + g.title + '</div><div class="bg-list">' +
+          items.map(briefItemHtml).join("") + "</div></section>";
+      }).join("");
+    }
+    function renderBriefing() {
+      const card = byId("briefCard");
+      const list = briefList();
+      if (!card) return;
+      if (!list.length) { card.hidden = true; return; }
+      card.hidden = false;
+      const latest = list[0];
+      const roundEl = byId("briefCardRound");
+      if (roundEl) roundEl.textContent = briefLabel(latest, latest);
+      const linesEl = byId("briefCardLines");
+      if (linesEl) {
+        const lines = (Array.isArray(latest.summary) ? latest.summary : []).slice(0, 3);
+        linesEl.innerHTML = lines.map((t) => '<div class="nc-line">· ' + briefHl(t) + "</div>").join("");
+      }
+      const ov = byId("briefOverlay");
+      if (ov && !ov.hidden) renderBriefSheet();
+    }
+    function openBriefSheet() {
+      const ov = byId("briefOverlay");
+      if (!ov || !briefList().length) return;
+      briefIdx = 0;
+      renderBriefSheet();
+      ov.hidden = false;
+      document.body.classList.add("brief-open");
+      const c = byId("briefClose");
+      if (c) c.focus({ preventScroll: true });
+    }
+    function closeBriefSheet() {
+      const ov = byId("briefOverlay");
+      if (!ov || ov.hidden) return;
+      ov.hidden = true;
+      document.body.classList.remove("brief-open");
+      const card = byId("briefCard");
+      if (card) card.focus({ preventScroll: true });
+    }
+    const briefCardEl = byId("briefCard");
+    if (briefCardEl) {
+      briefCardEl.addEventListener("click", openBriefSheet);
+      briefCardEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openBriefSheet(); }
+      });
+    }
+    const briefBackdropEl = byId("briefBackdrop");
+    if (briefBackdropEl) briefBackdropEl.addEventListener("click", closeBriefSheet);
+    const briefCloseEl = byId("briefClose");
+    if (briefCloseEl) briefCloseEl.addEventListener("click", closeBriefSheet);
+    const briefTabsEl = byId("briefTabs");
+    if (briefTabsEl) {
+      briefTabsEl.addEventListener("click", (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest(".brief-tab") : null;
+        if (!btn) return;
+        briefIdx = Number(btn.getAttribute("data-brief-i")) || 0;
+        renderBriefSheet();
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const ov = byId("briefOverlay");
+        if (ov && !ov.hidden) closeBriefSheet();
+      }
+    });
+
     function renderRoutes() {
       const list = byId("routeList");
       const trip = tripNow();
@@ -2545,12 +2945,13 @@
             histHtml = '<details class="hist" data-hist-id="' + escHtml(r.id) + '"' + (histOpen ? " open" : "") + '>' +
               '<summary><span>확인 이력 (' + hist.length + '건)</span><span class="hist-hint"><span class="closed-lbl">▼ 펼치기</span><span class="open-lbl">▲ 접기</span></span></summary>' +
               '<div class="hist-list">' + items +
-              (note ? '<details class="hist-raw"><summary>원문 메모 보기</summary><p>' + escHtml(note) + '</p></details>' : "") +
+              (note ? '<details class="hist-raw"><summary>원문 메모 보기</summary><p>' + escHtml(note) + '</p><button type="button" class="acc-close" data-acc-close>▲ 닫기</button></details>' : "") +
+              '<button type="button" class="acc-close" data-acc-close>▲ 닫기</button>' +
               '</div></details>';
           } else if (note) {
             histHtml = '<details class="hist" data-hist-id="' + escHtml(r.id) + '"' + (histOpen ? " open" : "") + '>' +
               '<summary><span>메모 원문</span><span class="hist-hint"><span class="closed-lbl">▼ 펼치기</span><span class="open-lbl">▲ 접기</span></span></summary>' +
-              '<div class="hist-list"><p class="raw-note">' + escHtml(note) + '</p></div></details>';
+              '<div class="hist-list"><p class="raw-note">' + escHtml(note) + '</p><button type="button" class="acc-close" data-acc-close>▲ 닫기</button></div></details>';
           }
           detailHtml = '<div class="rc-detail">' +
             (r.title ? '<div class="rc-route-note">' + escHtml(r.title) + '</div>' : "") +
@@ -2562,6 +2963,7 @@
             legCardHtml(r, "out", trip) +
             legCardHtml(r, "in", trip) +
             tipHtml + histHtml +
+            '<button type="button" class="acc-close acc-close-card" data-acc-close>▲ 닫기</button>' +
             '</div>';
         }
         return '<article class="route-card st-' + status + (isOpen ? ' open' : '') + '" data-id="' + escHtml(r.id) + '" tabindex="0" role="button" aria-expanded="' + isOpen + '">' +
@@ -2580,9 +2982,15 @@
       list.querySelectorAll(".route-card").forEach((el) => {
         const toggle = () => {
           const id = el.getAttribute("data-id");
+          let willOpen = false;
           if (openIds.has(id)) openIds.delete(id);
-          else openIds.add(id);
+          else {
+            openIds.clear();
+            openIds.add(id);
+            willOpen = true;
+          }
           renderRoutes();
+          if (willOpen) accAfterLayout(() => accKeepTop(findRouteCard(id)));
         };
         el.addEventListener("click", (e) => {
           if (e.target && e.target.closest && e.target.closest(".rc-detail")) return;
@@ -3215,6 +3623,7 @@
           schedGroupsHtml(it.directions, { tagOut: "출국", tagIn: "귀국", aria: (it.airline || "") + " 인천 연결" }) +
           '<p class="sched-fold-meta">인천 연결 2027 하계 ' + escHtml(schedShortRange(it.effective_from, it.effective_to)) + ' · 확인 ' + escHtml(it.verified_at || "") + ' · ' + escHtml(it.source_short || "") + '</p>' +
           schedNotesHtml(it, eu) + schedLinksHtml(it, eu) +
+          '<button type="button" class="acc-close" data-acc-close>▲ 닫기</button>' +
           '</div></details>';
       } else if (hasEuLines) {
         // 터키항공: 인천 ↔ 허브 요약 + 접이식으로 허브 → 유럽 도시별 주간 편수·출처
@@ -3229,6 +3638,7 @@
           (eu.note ? '<p class="sched-fold-meta">' + escHtml(eu.note) + '</p>' : "") +
           '<p class="sched-fold-meta">인천 연결 2027 하계 ' + escHtml(schedShortRange(it.effective_from, it.effective_to)) + ' · 확인 ' + escHtml(it.verified_at || "") + ' · ' + escHtml(eu.source_short || it.source_short || "") + '</p>' +
           schedNotesHtml(it, eu) + schedLinksHtml(it, eu) +
+          '<button type="button" class="acc-close" data-acc-close>▲ 닫기</button>' +
           '</div></details>';
       } else {
         const summaryText = "▸ " +
@@ -3238,6 +3648,7 @@
           '<details class="sched-detail"><summary>' + escHtml(summaryText) + '</summary>' +
           (it.source_short ? '<p class="sd-src">' + escHtml(it.source_short) + '</p>' : "") +
           schedNotesHtml(it, null) + schedLinksHtml(it, null) +
+          '<button type="button" class="acc-close" data-acc-close>▲ 닫기</button>' +
           '</details>';
       }
       return html + '</article>';
@@ -3429,6 +3840,7 @@
     function renderAll() {
       renderTripTabs();
       renderUpdated();
+      renderBriefing();
       renderQuota();
       renderHero();
       renderFilterCounts();
@@ -3479,6 +3891,7 @@
         state.yearly_trend = data.yearly_trend || null;
         state.ignav_quota = data.ignav_quota || null;
         state.weekly_schedules = Array.isArray(data.weekly_schedules) && data.weekly_schedules.length ? data.weekly_schedules : null;
+        state.briefings = Array.isArray(data.briefings) && data.briefings.length ? data.briefings : BRIEFINGS_FALLBACK;
 
         if (Array.isArray(data.trips) && data.trips.length) {
           state.trips = data.trips.map((t) => Object.assign({}, t, {
