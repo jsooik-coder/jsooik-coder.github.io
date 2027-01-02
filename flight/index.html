@@ -1364,6 +1364,53 @@
       .news-card { border-left-color: #38bdf8; }
       .nc-dot { color: #fb7185; }
     }
+    /* ══ 🌙 새벽 03:00 순차 공식확정 스윕 진행률 슬림 바 + 상세 시트 ══ */
+    .sweep-bar {
+      display: block;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--rc-border);
+      border-left: 4px solid var(--down);
+      border-radius: 14px;
+      padding: 7px 11px 6px 11px;
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      min-width: 0;
+      margin-top: -4px;
+    }
+    .sweep-bar:active { transform: scale(.995); }
+    .sweep-bar:focus-visible { outline: 2px solid var(--down); outline-offset: 1px; }
+    .sb-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .sb-label { font-size: 12.5px; font-weight: 800; color: var(--text); letter-spacing: -.01em; white-space: nowrap; flex-shrink: 0; }
+    .sb-track { flex: 1 1 36px; min-width: 24px; height: 6px; border-radius: 999px; background: var(--rc-track); overflow: hidden; }
+    .sb-fill { display: block; height: 100%; width: 0%; border-radius: 999px; background: var(--bar-ok); transition: width 240ms ease-out; }
+    .sb-count { font-size: 12px; font-weight: 800; color: var(--text); white-space: nowrap; flex-shrink: 0; letter-spacing: -.01em; }
+    .sb-pct { color: var(--down); }
+    .sb-more { font-size: 13px; font-weight: 800; color: var(--quiet); line-height: 1; flex-shrink: 0; }
+    .sb-sub { display: block; margin-top: 3px; font-size: 10px; font-weight: 600; color: var(--quiet); line-height: 1.35; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sweep-summary { background: var(--rc-soft); border: 1px solid var(--rc-border); border-radius: 12px; padding: 9px 10px 8px; margin-bottom: 10px; min-width: 0; }
+    .ss-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .ss-title { font-size: 12px; font-weight: 800; color: var(--text); white-space: nowrap; }
+    .ss-count { font-size: 13px; font-weight: 800; color: var(--text); white-space: nowrap; letter-spacing: -.01em; }
+    .ss-count b { color: var(--down); }
+    .ss-track { height: 6px; border-radius: 999px; background: var(--rc-track); overflow: hidden; margin: 6px 0 5px; }
+    .ss-fill { display: block; height: 100%; border-radius: 999px; background: var(--bar-ok); }
+    .ss-sub { font-size: 10.5px; font-weight: 600; color: var(--quiet); line-height: 1.4; overflow-wrap: anywhere; }
+    .sw-list { display: flex; flex-direction: column; }
+    .sw-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 7px 0; border-top: 1px dashed var(--rc-border); min-width: 0; }
+    .sw-row:first-child { border-top: 0; padding-top: 2px; }
+    .sw-main { min-width: 0; flex: 1 1 auto; }
+    .sw-l1 { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .sw-air { font-size: 12.5px; font-weight: 800; color: var(--text); letter-spacing: -.01em; }
+    .sw-l1 .tag { font-size: 9.5px; padding: 2px 6px; border-radius: 6px; line-height: 1.45; }
+    .sw-l2 { font-size: 11px; font-weight: 600; color: var(--quiet); line-height: 1.4; margin-top: 1px; overflow-wrap: anywhere; }
+    .sw-meta { font-size: 10px; font-weight: 600; color: var(--quiet); line-height: 1.35; margin-top: 1px; overflow-wrap: anywhere; }
+    .sw-price { flex: 0 0 auto; text-align: right; white-space: nowrap; padding-top: 1px; }
+    .sw-price b { display: block; font-size: 12.5px; font-weight: 800; color: var(--text); letter-spacing: -.01em; }
+    .sw-price span { display: block; font-size: 9.5px; font-weight: 700; color: var(--quiet); }
     .sched-sub { margin: 0 0 5px; font-size: 11px; color: var(--quiet); line-height: 1.45; }
     .sched-legend { margin: 0 0 8px; font-size: 10.5px; color: var(--quiet); line-height: 1.5; }
     .sched-legend .wd { display: inline-grid; width: 15px; height: 15px; font-size: 9.5px; vertical-align: -3px; margin-right: 2px; }
@@ -1556,6 +1603,16 @@
       <div class="nc-lines" id="briefCardLines"></div>
     </div>
 
+    <button type="button" class="sweep-bar city-view" id="sweepBar" aria-haspopup="dialog" aria-controls="sweepOverlay" aria-label="새벽 스윕 공식 확정 진행률 자세히 보기" hidden>
+      <span class="sb-top">
+        <span class="sb-label">🌙 새벽 스윕</span>
+        <span class="sb-track" aria-hidden="true"><span class="sb-fill" id="sweepFill"></span></span>
+        <span class="sb-count" id="sweepCount">— / —건 (0%)</span>
+        <span class="sb-more" aria-hidden="true">›</span>
+      </span>
+      <span class="sb-sub" id="sweepSub">도시별 공식 확정 현황</span>
+    </button>
+
     <section class="hero city-view" aria-label="현재 최저가 요약">
       <div class="hero-top">
         <div>
@@ -1692,6 +1749,21 @@
       <div class="brief-tabs" id="briefTabs" role="tablist" aria-label="브리핑 회차"></div>
       <div class="brief-body" id="briefBody"></div>
       <button type="button" class="acc-close" id="briefClose">▲ 닫기</button>
+    </section>
+  </div>
+
+  <div class="brief-overlay" id="sweepOverlay" hidden>
+    <div class="brief-backdrop" id="sweepBackdrop"></div>
+    <section class="brief-sheet" id="sweepSheet" role="dialog" aria-modal="true" aria-labelledby="sweepTitle">
+      <div class="brief-grip" aria-hidden="true"></div>
+      <div class="brief-head">
+        <h2 class="brief-title" id="sweepTitle">🌙 새벽 스윕 상세</h2>
+        <span class="brief-date" id="sweepBadge">— / —건 · 0%</span>
+      </div>
+      <div class="sweep-summary" id="sweepSummary"></div>
+      <div class="brief-tabs" id="sweepTabs" role="tablist" aria-label="도시별 스윕 내역"></div>
+      <div class="brief-body" id="sweepBody"></div>
+      <button type="button" class="acc-close" id="sweepClose">✕ 닫기</button>
     </section>
   </div>
 
@@ -2912,6 +2984,150 @@
       }
     });
 
+    // ══ 🌙 새벽 03:00 순차 공식확정 스윕 진행률 바 + 상세 시트 ══
+    let sweepCity = "ALL";
+    function isOfficialRoute(r) {
+      if (!r) return false;
+      return r.source === "official" || String(r.source || "").indexOf("공식") >= 0;
+    }
+    function sweepProgress() {
+      const trips = Array.isArray(state.trips) ? state.trips : [];
+      const cities = [];
+      let total = 0;
+      let confirmed = 0;
+      trips.forEach((t) => {
+        const routes = Array.isArray(t && t.routes) ? t.routes : [];
+        let c = 0;
+        routes.forEach((r) => { if (isOfficialRoute(r)) c += 1; });
+        total += routes.length;
+        confirmed += c;
+        cities.push({ code: String((t && t.destination) || ""), confirmed: c, total: routes.length });
+      });
+      const pct = total > 0 ? Math.round(confirmed * 100 / total) : 0;
+      return { cities: cities, total: total, confirmed: confirmed, pct: pct };
+    }
+    function sweepCityText(sp) {
+      return sp.cities.map((c) => c.code + " " + c.confirmed + "/" + c.total).join(" · ");
+    }
+    function sweepMeta(r) {
+      const note = String((r && r.note) || "");
+      const parts = [];
+      const dm = note.match(/\(([a-z0-9.-]+\.[a-z]{2,}(?:\/[a-z0-9-]+)?)\s*,/i);
+      if (dm) parts.push(dm[1].replace(/^www\./i, ""));
+      const tm = note.match(/(20\d{2})-(\d{2})-(\d{2})\s+(\d{2}:\d{2})(?:~(\d{2}:\d{2}))?/);
+      if (tm) {
+        const end = tm[5] || tm[4];
+        parts.push(Number(tm[2]) + "/" + Number(tm[3]) + " " + end + " 확인");
+      }
+      if (!parts.length && note) parts.push(note.slice(0, 48));
+      return parts.join(" · ");
+    }
+    function sweepGroups(cityCode) {
+      const trips = Array.isArray(state.trips) ? state.trips : [];
+      const out = [];
+      trips.forEach((t) => {
+        const code = String((t && t.destination) || "");
+        if (cityCode && cityCode !== "ALL" && code !== cityCode) return;
+        const all = Array.isArray(t && t.routes) ? t.routes : [];
+        const routes = all.filter(isOfficialRoute).sort((a, b) => Number(a.total) - Number(b.total));
+        out.push({ code: code, name: TRIP_NAMES[code] || "", confirmed: routes.length, total: all.length, routes: routes });
+      });
+      return out;
+    }
+    function sweepRowHtml(r) {
+      const meta = sweepMeta(r);
+      const dates = String(r.dates || "").replace(/\s*~\s*/g, " ~ ");
+      const nights = r.nights ? " · " + r.nights : "";
+      return '<div class="sw-row">' +
+        '<div class="sw-main">' +
+          '<div class="sw-l1"><span class="sw-air">' + escHtml(r.airline || "") + '</span><span class="tag src-official">공식 확정</span></div>' +
+          '<div class="sw-l2">' + escHtml(dates + nights) + '</div>' +
+          (meta ? '<div class="sw-meta">' + escHtml(meta) + '</div>' : "") +
+        '</div>' +
+        '<div class="sw-price"><b>' + won(r.total) + '원</b><span>2인 총액</span></div>' +
+      '</div>';
+    }
+    function renderSweepSheet() {
+      const sp = sweepProgress();
+      const bodyEl = byId("sweepBody");
+      const tabsEl = byId("sweepTabs");
+      const sumEl = byId("sweepSummary");
+      const badgeEl = byId("sweepBadge");
+      if (!bodyEl || !tabsEl || !sumEl) return;
+      if (badgeEl) badgeEl.textContent = sp.confirmed + " / " + sp.total + "건 · " + sp.pct + "%";
+      const barWidth = sp.total > 0 ? (sp.confirmed * 100 / sp.total) : 0;
+      sumEl.innerHTML = '<div class="ss-top"><span class="ss-title">🌙 공식 확정 진행률</span><span class="ss-count"><b>' + sp.confirmed + '</b> / ' + sp.total + '건 (' + sp.pct + '%)</span></div>' +
+        '<div class="ss-track" aria-hidden="true"><span class="ss-fill" style="width:' + barWidth.toFixed(1) + '%"></span></div>' +
+        '<div class="ss-sub">' + escHtml(sweepCityText(sp)) + ' · 매일 03:00 순차 조회 · 최근 데이터 ' + escHtml(state.updated_at || "-") + '</div>';
+      const tabs = [{ k: "ALL", label: "전체" }].concat(sp.cities.map((c) => ({ k: c.code, label: c.code })));
+      tabsEl.innerHTML = tabs.map((t) => '<button type="button" class="brief-tab" role="tab" aria-selected="' + (t.k === sweepCity) + '" data-sweep-city="' + escHtml(t.k) + '">' + escHtml(t.label) + '</button>').join("");
+      const groups = sweepGroups(sweepCity);
+      const html = groups.map((g) => {
+        const title = g.code + (g.name ? " " + g.name : "") + " · 공식 확정 " + g.confirmed + " / " + g.total + "건";
+        const rows = g.routes.length ? g.routes.map(sweepRowHtml).join("") : '<div class="empty">아직 공식 확정된 노선이 없어요.</div>';
+        return '<section class="brief-group"><div class="bg-title">' + escHtml(title) + '</div><div class="sw-list">' + rows + '</div></section>';
+      }).join("");
+      bodyEl.innerHTML = html || '<div class="empty">표시할 내역이 없어요.</div>';
+    }
+    function renderSweepBar() {
+      const bar = byId("sweepBar");
+      if (!bar) return;
+      const sp = sweepProgress();
+      if (!sp.total) { bar.hidden = true; return; }
+      bar.hidden = false;
+      const fill = byId("sweepFill");
+      if (fill) fill.style.width = Math.max(0, Math.min(100, sp.confirmed * 100 / sp.total)).toFixed(1) + "%";
+      const countEl = byId("sweepCount");
+      if (countEl) countEl.innerHTML = sp.confirmed + " / " + sp.total + '건 <span class="sb-pct">(' + sp.pct + '%)</span>';
+      const subEl = byId("sweepSub");
+      if (subEl) subEl.textContent = sweepCityText(sp) + " 공식 확정 (매일 03:00 순차 조회)";
+      bar.setAttribute("aria-label", "새벽 스윕 진행률 " + sp.confirmed + " / " + sp.total + "건 (" + sp.pct + "%) · 상세 내역 보기");
+      const ov = byId("sweepOverlay");
+      if (ov && !ov.hidden) renderSweepSheet();
+    }
+    function openSweepSheet() {
+      const ov = byId("sweepOverlay");
+      if (!ov) return;
+      const sp = sweepProgress();
+      if (!sp.total) return;
+      sweepCity = "ALL";
+      renderSweepSheet();
+      ov.hidden = false;
+      document.body.classList.add("brief-open");
+      const c = byId("sweepClose");
+      if (c) c.focus({ preventScroll: true });
+    }
+    function closeSweepSheet() {
+      const ov = byId("sweepOverlay");
+      if (!ov || ov.hidden) return;
+      ov.hidden = true;
+      const briefOv = byId("briefOverlay");
+      if (!briefOv || briefOv.hidden) document.body.classList.remove("brief-open");
+      const bar = byId("sweepBar");
+      if (bar) bar.focus({ preventScroll: true });
+    }
+    const sweepBarEl = byId("sweepBar");
+    if (sweepBarEl) sweepBarEl.addEventListener("click", openSweepSheet);
+    const sweepBackdropEl = byId("sweepBackdrop");
+    if (sweepBackdropEl) sweepBackdropEl.addEventListener("click", closeSweepSheet);
+    const sweepCloseEl = byId("sweepClose");
+    if (sweepCloseEl) sweepCloseEl.addEventListener("click", closeSweepSheet);
+    const sweepTabsEl = byId("sweepTabs");
+    if (sweepTabsEl) {
+      sweepTabsEl.addEventListener("click", (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest(".brief-tab") : null;
+        if (!btn) return;
+        sweepCity = btn.getAttribute("data-sweep-city") || "ALL";
+        renderSweepSheet();
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const ov = byId("sweepOverlay");
+        if (ov && !ov.hidden) closeSweepSheet();
+      }
+    });
+
     function renderRoutes() {
       const list = byId("routeList");
       const trip = tripNow();
@@ -3702,7 +3918,7 @@
     function carrierSrcText(r) {
       if (!r) return "";
       if (r.source === "ignav") return "API 추정";
-      if (r.source === "official" || String(r.source || "").indexOf("공식") >= 0) return "공식 확정";
+      if (isOfficialRoute(r)) return "공식 확정";
       return "";
     }
 
@@ -3884,6 +4100,7 @@
       renderTripTabs();
       renderUpdated();
       renderBriefing();
+      renderSweepBar();
       renderQuota();
       renderHero();
       renderFilterCounts();
