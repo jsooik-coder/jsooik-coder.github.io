@@ -3548,12 +3548,21 @@
       ta.hidden = true;
     }
 
+    function scrollShareSheetTo(el, pad) {
+      const sheet = byId("shareSheet");
+      if (!sheet || !el) return;
+      const y = Number(el.offsetTop) || 0;
+      const gap = typeof pad === "number" ? pad : 10;
+      try { sheet.scrollTop = Math.max(0, y - gap); } catch (e) {}
+    }
+
     function showShareManual(text) {
       const ta = byId("shareManual");
       if (!ta) return;
       ta.value = text;
       ta.hidden = false;
-      try { if (ta.scrollIntoView) ta.scrollIntoView({ block: "nearest" }); } catch (e) {}
+      scrollShareSheetTo(ta, 14);
+      if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => scrollShareSheetTo(ta, 14));
     }
 
     function openShareSheet(id) {
@@ -3966,16 +3975,19 @@
       const wrap = byId("shareImgWrap");
       const img = byId("shareImg");
       const save = byId("shareJpgSave");
-      if (img) img.src = url;
+      const reveal = () => { scrollShareSheetTo(wrap, 10); };
+      if (wrap) wrap.hidden = false;
       if (save) {
         save.href = url;
         save.setAttribute("download", name);
         save.hidden = false;
       }
-      if (wrap) {
-        wrap.hidden = false;
-        try { wrap.scrollIntoView({ block: "nearest" }); } catch (e) {}
+      if (img) {
+        img.onload = reveal; // 이미지 디코딩으로 높이가 잡힌 뒤 한 번 더 스크롤
+        img.src = url;
       }
+      reveal();
+      if (typeof requestAnimationFrame === "function") requestAnimationFrame(reveal);
     }
 
     function shareJpgDataUrl(canvas) {
