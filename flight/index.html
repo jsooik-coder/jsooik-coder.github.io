@@ -2,6 +2,9 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>항공권 가격 추적 · 멀티 노선 (LIS · TIA · MAD)</title>
   <meta name="description" content="인천(ICN)–리스본(LIS)·티라나(TIA)·마드리드(MAD) 2027년 항공권 가격 추적">
@@ -3311,11 +3314,35 @@
 
     // ══ 📤 일정 공유 (URL+요약 · JPG 카드 이미지 · 텍스트 복사) + ?trip=&route= 딥링크 ══
     const SHARE_PAGE_URL = "https://jsooik-coder.github.io/flight/";
+    // GitHub Pages HTML 캐시(max-age=600)가 낡은 버전을 보여 줄 때 한 번만 새 주소(?v=)로 다시 여는 빌드 표식
+    const PAGE_BUILD = "2027-01-02-share-samsung-v3";
     const SHARE_FONT = 'Pretendard, "Noto Sans CJK KR", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif';
     let shareRouteId = "";
     let shareObjUrl = "";
     let shareToastTimer = 0;
     let deepLinkDone = false;
+
+    function checkPageBuild() {
+      if (IS_APP_PAGE || location.protocol !== "https:") return;
+      let tried = "";
+      try { tried = sessionStorage.getItem("page_build_reload") || ""; } catch (e) {}
+      if (tried === PAGE_BUILD) return;
+      try {
+        fetch("./index.html?ping=" + Date.now(), { cache: "no-store" })
+          .then((r) => (r && r.ok ? r.text() : ""))
+          .then((t) => {
+            const m = String(t || "").match(/PAGE_BUILD\s*=\s*"([^"]+)"/);
+            if (!m || !m[1] || m[1] === PAGE_BUILD) return;
+            try { sessionStorage.setItem("page_build_reload", PAGE_BUILD); } catch (e1) {}
+            try {
+              const sp = new URLSearchParams(location.search || "");
+              sp.set("v", m[1]);
+              location.replace(location.pathname + "?" + sp.toString() + (location.hash || ""));
+            } catch (e2) {}
+          })
+          .catch(() => {});
+      } catch (e3) {}
+    }
 
     function shareToast(text) {
       const el = byId("shareToast");
@@ -5270,6 +5297,7 @@
 
     renderAll();
     loadData();
+    checkPageBuild();
   </script>
 </body>
 </html>
