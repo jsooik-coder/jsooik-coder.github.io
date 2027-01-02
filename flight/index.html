@@ -1242,6 +1242,141 @@
     .acc-close:focus-visible { outline: 2px solid var(--down); outline-offset: 1px; }
     .sched-detail > .acc-close, .hist-list > .acc-close { margin-top: 6px; background: var(--card); }
     .hist-raw > .acc-close { margin-top: 6px; }
+    /* ══ 📤 카드 공유 버튼(1단 2버튼: 공유 38% | 닫기 62%) + 일정 공유 바텀시트 ══ */
+    .acc-actions {
+      display: grid;
+      grid-template-columns: 38fr 62fr;
+      gap: 8px;
+      align-items: stretch;
+      margin-top: 8px;
+      min-width: 0;
+    }
+    .acc-actions > .acc-close { margin: 0; min-width: 0; }
+    .acc-share {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+      min-width: 0;
+      min-height: 42px;
+      margin: 0;
+      padding: 8px 6px;
+      border: 1px solid var(--down);
+      border-radius: 10px;
+      background: var(--down-bg);
+      color: var(--down);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: .01em;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .acc-share:active { transform: scale(.985); }
+    .acc-share:focus-visible { outline: 2px solid var(--down); outline-offset: 1px; }
+    .sh-preview {
+      background: var(--rc-soft);
+      border: 1px solid var(--rc-border);
+      border-radius: 12px;
+      padding: 10px 12px 11px;
+      margin-bottom: 10px;
+      min-width: 0;
+    }
+    .sh-prev-k { margin-bottom: 3px; font-size: 10px; font-weight: 800; color: var(--quiet); letter-spacing: -.01em; }
+    .sh-prev-main {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -.02em;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+    }
+    .sh-prev-sub { margin-top: 2px; font-size: 11px; font-weight: 600; color: var(--quiet); line-height: 1.45; overflow-wrap: anywhere; }
+    .sh-opts { display: flex; flex-direction: column; gap: 8px; }
+    .sh-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-width: 0;
+      min-height: 56px;
+      padding: 9px 12px;
+      text-align: left;
+      background: var(--rc-soft);
+      color: var(--text);
+      border: 1px solid var(--rc-border);
+      border-radius: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .sh-opt:active { transform: scale(.99); }
+    .sh-opt:focus-visible { outline: 2px solid var(--down); outline-offset: 1px; }
+    .sh-opt.primary { background: var(--key); color: var(--on-key); border-color: transparent; }
+    .sh-opt-ico { flex: 0 0 auto; font-size: 19px; line-height: 1; }
+    .sh-opt-txt { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
+    .sh-opt-main { font-size: 13px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; }
+    .sh-opt-sub { font-size: 10.5px; font-weight: 600; color: var(--quiet); line-height: 1.35; }
+    .sh-opt.primary .sh-opt-sub { color: rgb(255 255 255 / .72); }
+    @media (prefers-color-scheme: dark) {
+      .sh-opt.primary .sh-opt-sub { color: rgb(17 18 20 / .68); }
+    }
+    .sh-img-wrap { margin-top: 10px; }
+    .sh-img-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--rc-border);
+      background: #FFFFFF;
+    }
+    .sh-save {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin-top: 8px;
+      min-height: 46px;
+      padding: 8px 12px;
+      border: 1px solid var(--down);
+      border-radius: 10px;
+      background: var(--down-bg);
+      color: var(--down);
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .sh-save:active { transform: scale(.985); }
+    .sh-note { margin: 9px 0 0; font-size: 10.5px; font-weight: 600; color: var(--quiet); line-height: 1.45; overflow-wrap: anywhere; }
+    .sh-toast {
+      position: fixed;
+      left: 50%;
+      top: calc(14px + env(safe-area-inset-top, 0px));
+      transform: translate(-50%, -8px);
+      z-index: 1400;
+      max-width: calc(100vw - 32px);
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgb(17 18 20 / .94);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      line-height: 1.35;
+      text-align: center;
+      box-shadow: 0 8px 24px rgb(0 0 0 / .28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease-out, transform 160ms ease-out;
+    }
+    .sh-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
     /* ══ 🧭 1단 × 2버튼 도시 바 + 전체 폭 패널 ══ */
     .city-bars {
       display: grid;
@@ -1766,6 +1901,30 @@
       <button type="button" class="acc-close" id="sweepClose">✕ 닫기</button>
     </section>
   </div>
+
+  <div class="brief-overlay" id="shareOverlay" hidden>
+    <div class="brief-backdrop" id="shareBackdrop"></div>
+    <section class="brief-sheet" id="shareSheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+      <div class="brief-grip" aria-hidden="true"></div>
+      <div class="brief-head">
+        <h2 class="brief-title" id="shareTitle">📤 일정 공유</h2>
+        <span class="brief-date" id="shareBadge">✈️</span>
+      </div>
+      <div class="sh-preview" id="sharePreview"></div>
+      <div class="sh-opts">
+        <button type="button" class="sh-opt primary" id="shareUrlBtn"><span class="sh-opt-ico" aria-hidden="true">🔗</span><span class="sh-opt-txt"><span class="sh-opt-main">URL + 핵심 요약 공유 (추천)</span><span class="sh-opt-sub">링크를 누르면 이 일정 카드가 바로 열려요 · 카톡·문자로 전송</span></span></button>
+        <button type="button" class="sh-opt" id="shareJpgBtn"><span class="sh-opt-ico" aria-hidden="true">🖼️</span><span class="sh-opt-txt"><span class="sh-opt-main">JPG 이미지 저장 / 공유</span><span class="sh-opt-sub">카드형 요약 이미지(1080px)로 저장·전송</span></span></button>
+        <button type="button" class="sh-opt" id="shareTxtBtn"><span class="sh-opt-ico" aria-hidden="true">📝</span><span class="sh-opt-txt"><span class="sh-opt-main">텍스트만 복사</span><span class="sh-opt-sub">카톡·메모에 바로 붙여넣기 (링크 제외)</span></span></button>
+      </div>
+      <div class="sh-img-wrap" id="shareImgWrap" hidden>
+        <img id="shareImg" alt="항공권 일정 카드 이미지 미리보기">
+        <a class="sh-save" id="shareJpgSave" href="#" download="flight.jpg" hidden>💾 JPG 이미지 저장 / 공유</a>
+      </div>
+      <p class="sh-note" id="shareNote" hidden></p>
+      <button type="button" class="acc-close" id="shareClose">✕ 닫기</button>
+    </section>
+  </div>
+  <div class="sh-toast" id="shareToast" role="status" aria-live="polite"></div>
 
   <script>
 
@@ -3128,6 +3287,758 @@
       }
     });
 
+    // ══ 📤 일정 공유 (URL+요약 · JPG 카드 이미지 · 텍스트 복사) + ?trip=&route= 딥링크 ══
+    const SHARE_PAGE_URL = "https://jsooik-coder.github.io/flight/";
+    const SHARE_FONT = 'Pretendard, "Noto Sans CJK KR", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif';
+    let shareRouteId = "";
+    let shareObjUrl = "";
+    let shareToastTimer = 0;
+    let deepLinkDone = false;
+
+    function shareToast(text) {
+      const el = byId("shareToast");
+      if (!el || !text) return;
+      el.textContent = text;
+      el.classList.add("show");
+      if (shareToastTimer) clearTimeout(shareToastTimer);
+      shareToastTimer = setTimeout(() => {
+        el.classList.remove("show");
+        shareToastTimer = 0;
+      }, 2400);
+    }
+
+    function findShareContext(id) {
+      const trips = Array.isArray(state.trips) ? state.trips : [];
+      for (let i = 0; i < trips.length; i++) {
+        const routes = Array.isArray(trips[i].routes) ? trips[i].routes : [];
+        for (let j = 0; j < routes.length; j++) {
+          if (routes[j].id === id) return { trip: trips[i], route: routes[j] };
+        }
+      }
+      const t = tripNow();
+      const list = Array.isArray(t.routes) ? t.routes : [];
+      for (let j = 0; j < list.length; j++) {
+        if (list[j].id === id) return { trip: t, route: list[j] };
+      }
+      return null;
+    }
+
+    function shareUrlFor(r, trip) {
+      const code = String((trip && trip.destination) || "").toUpperCase();
+      return SHARE_PAGE_URL + "?trip=" + encodeURIComponent(code) + "&route=" + encodeURIComponent(String((r && r.id) || ""));
+    }
+
+    function shareCompactDates(r) {
+      return String((r && r.dates) || "").replace(/\s*~\s*/g, "~").replace(/\s+/g, " ").trim();
+    }
+
+    function shareHeadline(r) {
+      const air = String((r && r.airline) || "").trim();
+      const title = String((r && r.title) || "").trim();
+      if (!title) return air;
+      if (air && title.indexOf(air) === 0) return title;
+      return air ? air + " · " + title : title;
+    }
+
+    function shareLegInfo(r, dir) {
+      const isOut = dir === "out";
+      const legs = (isOut ? r.outLegs : r.inLegs) || [];
+      const timeStr = isOut ? r.outTime : r.inTime;
+      const direct = routeIsDirect(r);
+      const parts = [];
+      const lays = [];
+      legs.forEach((line) => {
+        const raw = String(line || "").trim();
+        if (!raw) return;
+        if (raw.indexOf("↳") === 0) {
+          const t = raw.replace(/^↳\s*/, "").replace(/\s+/g, " ").trim();
+          if (t) lays.push(t);
+          return;
+        }
+        const p = parseLegLine(raw);
+        if (p.tm) {
+          const plus = dayDiff(p.tm[1], p.tm[5]);
+          const arrTime = p.tm[6] ? p.tm[6] + (plus > 0 ? "+" + plus : "") : "";
+          parts.push({
+            flight: String(p.flight || "").trim(),
+            depTime: p.tm[2],
+            depCode: p.tm[3],
+            arrTime: arrTime,
+            arrCode: p.tm[7],
+            depDate: String(p.tm[1] || "").trim(),
+            raw: ""
+          });
+        } else {
+          parts.push({
+            flight: "",
+            depTime: "",
+            depCode: "",
+            arrTime: "",
+            arrCode: "",
+            depDate: "",
+            raw: raw
+          });
+        }
+      });
+      if (!parts.length && timeStr) {
+        const t = String(timeStr).replace(/\s*\((\d+)h(\d+)\)\s*$/, "").trim();
+        if (t) parts.push({ flight: "", depTime: "", depCode: "", arrTime: "", arrCode: "", depDate: "", raw: t });
+      }
+      const layItems = lays.map((t) => {
+        const m = t.match(/^([A-Z]{3})\s+환승\s*(.+)$/);
+        const hub = m ? m[1] : "";
+        const label = m ? "환승 " + m[1] + " " + m[2] : t;
+        let tag = "";
+        const mins = parseLayoverMinutes(t);
+        if (mins !== null) {
+          const info = hub ? schengenInfo(hub) : null;
+          const th = info ? info.threshold : 90;
+          if (mins < th) tag = "촉박";
+          else if (info && mins >= th + 45) tag = "여유";
+        }
+        return { text: label, tag: tag };
+      });
+      return { isOut: isOut, direct: direct, legs: parts, lays: layItems, dur: totalDurText(timeStr) };
+    }
+
+    function shareLegLine(l) {
+      if (l.raw) return l.raw;
+      return (l.flight ? l.flight + " " : "") + l.depTime + " " + l.depCode + " → " + (l.arrTime ? l.arrTime + " " : "") + l.arrCode;
+    }
+
+    function shareLegText(r, dir) {
+      const info = shareLegInfo(r, dir);
+      let out = info.legs.map(shareLegLine).join(" → ");
+      const bits = [];
+      if (info.lays.length) {
+        info.lays.forEach((l) => bits.push(l.text + (l.tag ? "(" + l.tag + ")" : "")));
+      } else if (info.direct && info.legs.length) {
+        bits.push("직항");
+      }
+      if (out && bits.length) out += " · " + bits.join(" · ");
+      if (out && info.dur) out += " · " + info.dur;
+      return out;
+    }
+
+    function shareLines(r, trip) {
+      const facts = extractFacts(r);
+      const total = Number(r.total) || 0;
+      const per = Math.round(total / 2);
+      const taxNum = Number(facts.taxNum) || 0;
+      const hasTax = taxNum > 0 && total > taxNum;
+      const sb = sourceBadge(r);
+      const routes = Array.isArray(trip.routes) ? trip.routes : [];
+      const st = routeStatus(r, bestRouteIds(routes));
+      const stText = st === "best" ? "최저 추천" : st === "warn" ? "환승 주의" : (sb.cls === "src-official" ? "공식 확정" : sb.text);
+      return {
+        tripLabel: String(trip.label || "").replace(/\s*↔\s*/g, " ↔ "),
+        destName: shortTripName(trip),
+        destCode: String(trip.destination || ""),
+        headline: shareHeadline(r),
+        dates: shareCompactDates(r),
+        nights: String(r.nights || ""),
+        adults: Number(trip.adults) || 2,
+        total: total,
+        per: per,
+        hasTax: hasTax,
+        fare: hasTax ? total - taxNum : 0,
+        tax: hasTax ? taxNum : 0,
+        bag: facts.bag,
+        ticket: facts.ticket,
+        out: shareLegInfo(r, "out"),
+        inn: shareLegInfo(r, "in"),
+        statusText: stText,
+        sourceText: sb.text,
+        updatedAt: String(state.updated_at || ""),
+        url: shareUrlFor(r, trip),
+        hub: String(r.hub || ""),
+        direct: routeIsDirect(r)
+      };
+    }
+
+    function shareText(r, trip, opts) {
+      const o = opts || {};
+      const L = shareLines(r, trip);
+      const lines = [];
+      lines.push("✈️ " + L.tripLabel + (L.headline ? " · " + L.headline : ""));
+      lines.push("📅 " + L.dates + (L.nights ? " · " + L.nights : "") + (L.adults ? " · 성인 " + L.adults + "인" : ""));
+      lines.push("💰 2인 총액 " + won(L.total) + "원 · 1인 " + won(L.per) + "원");
+      if (L.hasTax) lines.push("🧾 운임 " + won(L.fare) + "원 + 세금+FSC " + won(L.tax) + "원 (2인)");
+      lines.push("🧳 수하물 " + L.bag + (L.ticket && L.ticket !== "확인 필요" ? " · " + L.ticket : ""));
+      const outTxt = shareLegText(r, "out");
+      const inTxt = shareLegText(r, "in");
+      if (outTxt) lines.push("🛫 가는편 " + outTxt);
+      if (inTxt) lines.push("🛬 오는편 " + inTxt);
+      lines.push("📌 " + (L.updatedAt ? L.updatedAt + " 기준 · " : "") + L.sourceText);
+      if (o.withUrl !== false) lines.push("🔗 " + L.url);
+      return lines.join("\n");
+    }
+
+    function shareTitle(r, trip) {
+      const L = shareLines(r, trip);
+      return "✈️ " + L.destName + " 항공권 · " + (r.airline || "") + " · " + L.dates + " · " + won(L.total) + "원";
+    }
+
+    function sharePreviewHtml(r, trip) {
+      const L = shareLines(r, trip);
+      const subBits = [];
+      if (r.title) subBits.push(r.title);
+      if (L.nights) subBits.push(L.nights);
+      if (L.hub && !L.direct) subBits.push(L.hub.split("/").join("·") + " 경유");
+      subBits.push("1인 " + won(L.per) + "원");
+      return '<div class="sh-prev-k">공유할 일정</div>' +
+        '<div class="sh-prev-main">' + escHtml(String(r.airline || "") + " · " + L.dates + " · " + won(L.total) + "원") + '</div>' +
+        '<div class="sh-prev-sub">' + escHtml(subBits.join(" · ")) + '</div>';
+    }
+
+    function resetShareImage() {
+      const wrap = byId("shareImgWrap");
+      const img = byId("shareImg");
+      const save = byId("shareJpgSave");
+      if (wrap) wrap.hidden = true;
+      if (img) img.removeAttribute("src");
+      if (save) {
+        save.hidden = true;
+        save.setAttribute("href", "#");
+      }
+      if (shareObjUrl) {
+        try { URL.revokeObjectURL(shareObjUrl); } catch (e) {}
+        shareObjUrl = "";
+      }
+    }
+
+    function openShareSheet(id) {
+      const ctx = findShareContext(id);
+      const ov = byId("shareOverlay");
+      if (!ctx || !ov) return;
+      shareRouteId = id;
+      resetShareImage();
+      const prev = byId("sharePreview");
+      if (prev) prev.innerHTML = sharePreviewHtml(ctx.route, ctx.trip);
+      const badge = byId("shareBadge");
+      if (badge) {
+        const code = String(ctx.trip.destination || "");
+        badge.textContent = ((TRIP_FLAGS[code] || "✈️") + " " + (TRIP_NAMES[code] || "")).trim();
+      }
+      const note = byId("shareNote");
+      if (note) {
+        if (IS_APP_PAGE) {
+          note.hidden = false;
+          note.textContent = "🛡️ 미니앱에서는 보안상 링크+요약 복사를 추천합니다. JPG는 미리보기로 확인하고 저장을 시도할 수 있어요.";
+        } else {
+          note.hidden = true;
+          note.textContent = "";
+        }
+      }
+      const save = byId("shareJpgSave");
+      if (save) save.hidden = true;
+      ov.hidden = false;
+      document.body.classList.add("brief-open");
+      const c = byId("shareClose");
+      if (c) c.focus({ preventScroll: true });
+    }
+
+    function closeShareSheet() {
+      const ov = byId("shareOverlay");
+      if (!ov || ov.hidden) return;
+      ov.hidden = true;
+      resetShareImage();
+      const b = byId("briefOverlay");
+      const s = byId("sweepOverlay");
+      if ((!b || b.hidden) && (!s || s.hidden)) document.body.classList.remove("brief-open");
+      const rid = shareRouteId;
+      let back = null;
+      if (rid) {
+        const list = document.querySelectorAll(".acc-share");
+        for (let i = 0; i < list.length; i++) {
+          if (list[i].getAttribute("data-share-id") === rid) { back = list[i]; break; }
+        }
+      }
+      if (back) back.focus({ preventScroll: true });
+    }
+
+    async function shareCopyText(text) {
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (e) {}
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.left = "-9999px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { ta.setSelectionRange(0, ta.value.length); } catch (e2) {}
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return !!ok;
+      } catch (e3) {
+        return false;
+      }
+    }
+
+    async function shareByUrl() {
+      const ctx = shareRouteId ? findShareContext(shareRouteId) : null;
+      if (!ctx) return;
+      const payload = { title: shareTitle(ctx.route, ctx.trip), text: shareText(ctx.route, ctx.trip, { withUrl: true }) };
+      if (typeof navigator.share === "function") {
+        try {
+          await navigator.share(payload);
+          shareToast("공유 창을 열었어요");
+          return;
+        } catch (e) {}
+      }
+      const ok = await shareCopyText(payload.text);
+      shareToast(ok ? "링크+요약 복사됨" : "복사가 막혔어요 — 길게 눌러 직접 복사해 주세요");
+    }
+
+    async function shareByText() {
+      const ctx = shareRouteId ? findShareContext(shareRouteId) : null;
+      if (!ctx) return;
+      const text = shareText(ctx.route, ctx.trip, { withUrl: false });
+      const ok = await shareCopyText(text);
+      shareToast(ok ? "텍스트 복사됨" : "복사가 막혔어요 — 길게 눌러 직접 복사해 주세요");
+    }
+
+    // ── JPG 카드 이미지 (순수 Canvas · 외부 CDN 0 · 1080px 폭) ──
+    function shareRoundRect(ctx, x, y, w, h, r) {
+      let rr = Math.min(r, w / 2, h / 2);
+      if (rr < 0) rr = 0;
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.lineTo(x + w - rr, y);
+      ctx.arcTo(x + w, y, x + w, y + rr, rr);
+      ctx.lineTo(x + w, y + h - rr);
+      ctx.arcTo(x + w, y + h, x + w - rr, y + h, rr);
+      ctx.lineTo(x + rr, y + h);
+      ctx.arcTo(x, y + h, x, y + h - rr, rr);
+      ctx.lineTo(x, y + rr);
+      ctx.arcTo(x, y, x + rr, y, rr);
+      ctx.closePath();
+    }
+
+    function shareWrapLines(ctx, text, maxWidth) {
+      const out = [];
+      String(text || "").split("\n").forEach((para) => {
+        const words = para.split(/\s+/).filter(Boolean);
+        if (!words.length) { out.push(""); return; }
+        let line = "";
+        words.forEach((w) => {
+          const cand = line ? line + " " + w : w;
+          if (ctx.measureText(cand).width <= maxWidth) { line = cand; return; }
+          if (line) { out.push(line); line = ""; }
+          if (ctx.measureText(w).width <= maxWidth) { line = w; return; }
+          let chunk = "";
+          for (let i = 0; i < w.length; i++) {
+            const c2 = chunk + w.charAt(i);
+            if (ctx.measureText(c2).width <= maxWidth) chunk = c2;
+            else {
+              if (chunk) out.push(chunk);
+              chunk = w.charAt(i);
+            }
+          }
+          line = chunk;
+        });
+        if (line) out.push(line);
+      });
+      return out;
+    }
+
+    function drawShareCard(ctx, L, draw) {
+      const W = 1080;
+      const M = 64;
+      const innerW = W - M * 2;
+      const INK = "#111214";
+      const QUIET = "#5B6270";
+      const FAINT = "#8A919C";
+      const LINE = "#E2E8F0";
+      const PANEL = "#F5F7FA";
+      const BLUE = "#1D4ED8";
+      const GREEN = "#15803D";
+      const AMBER = "#B45309";
+      const RED = "#B91C1C";
+      const NAVY = "#0B1F3B";
+      const F = (weight, size) => weight + " " + size + "px " + SHARE_FONT;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+      const setFont = (font) => { ctx.font = font; };
+      const tx = (text, x, y, font, color, align) => {
+        if (!draw) return;
+        ctx.font = font;
+        ctx.fillStyle = color;
+        ctx.textAlign = align || "left";
+        ctx.fillText(text, x, y);
+        ctx.textAlign = "left";
+      };
+      const tw = (text, font) => { ctx.font = font; return ctx.measureText(text).width; };
+
+      // ── header ──
+      const subFont = F(600, 32);
+      const subLines = L.headline ? shareWrapLines(ctx, L.headline, innerW) : [];
+      const HH = (subLines.length ? 242 + (subLines.length - 1) * 46 : 186) + 46;
+      if (draw) {
+        const g = ctx.createLinearGradient(0, 0, W, HH);
+        g.addColorStop(0, "#0B1F3B");
+        g.addColorStop(1, "#1D4378");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, HH);
+      }
+      // kicker pill
+      const kFont = F(700, 28);
+      const kicker = "항공권 가격 추적";
+      const kw = tw(kicker, kFont) + 48;
+      if (draw) {
+        ctx.fillStyle = "rgba(255,255,255,0.16)";
+        shareRoundRect(ctx, M, 48, kw, 56, 28);
+        ctx.fill();
+      }
+      tx(kicker, M + 24, 48 + 38, kFont, "#DCE7F7");
+      // status pill (right)
+      const stFont = F(800, 28);
+      const stText = String(L.statusText || "");
+      const stW = tw(stText, stFont) + 48;
+      const stX = W - M - stW;
+      let stBg = "#334E77";
+      if (L.statusText === "최저 추천") stBg = "#15803D";
+      else if (L.statusText === "환승 주의") stBg = "#B45309";
+      else if (L.statusText === "공식 확정") stBg = "#2563EB";
+      if (draw) {
+        ctx.fillStyle = stBg;
+        shareRoundRect(ctx, stX, 48, stW, 56, 28);
+        ctx.fill();
+      }
+      tx(stText, stX + stW / 2, 48 + 38, stFont, "#FFFFFF", "center");
+      // title
+      tx(L.tripLabel, M, 186, F(800, 64), "#FFFFFF");
+      // subtitle lines
+      subLines.forEach((ln, i) => {
+        tx(ln, M, 242 + i * 46, subFont, "#C9D8EE");
+      });
+
+      // ── body cursor ──
+      let y = HH + 66;
+
+      // dates row
+      const dateFont = F(800, 56);
+      tx(L.dates, M, y + 50, dateFont, INK);
+      const rightMeta = [L.nights, "성인 " + L.adults + "인"].filter(Boolean).join(" · ");
+      tx(rightMeta, W - M, y + 46, F(600, 30), QUIET, "right");
+      y += 86;
+
+      // total price block
+      tx("2인 총액", M, y + 26, F(700, 28), QUIET);
+      const totFont = F(800, 90);
+      const perFont = F(700, 40);
+      const totText = won(L.total) + "원";
+      const perText = "1인 " + won(L.per) + "원";
+      const totW = tw(totText, totFont);
+      const perW = tw(perText, perFont);
+      tx(totText, M, y + 26 + 24 + 90, totFont, INK);
+      if (totW + perW + 32 <= innerW) {
+        tx(perText, W - M, y + 26 + 24 + 74, perFont, QUIET, "right");
+        y += 26 + 24 + 90 + 36;
+      } else {
+        y += 26 + 24 + 90 + 14;
+        tx(perText, M, y + 36, perFont, QUIET);
+        y += 36 + 34;
+      }
+
+      // facts boxes
+      const boxH = 106;
+      const gap = 16;
+      const bw = (innerW - gap) / 2;
+      const box = (x, yTop, w, label, value, valColor) => {
+        if (draw) {
+          ctx.fillStyle = PANEL;
+          shareRoundRect(ctx, x, yTop, w, boxH, 18);
+          ctx.fill();
+          ctx.strokeStyle = LINE;
+          ctx.lineWidth = 2;
+          shareRoundRect(ctx, x, yTop, w, boxH, 18);
+          ctx.stroke();
+        }
+        tx(label, x + 26, yTop + 42, F(600, 26), QUIET);
+        tx(value, x + 26, yTop + 88, F(800, 36), valColor || INK);
+      };
+      if (L.hasTax) {
+        box(M, y, bw, "운임 (2인)", won(L.fare) + "원", INK);
+        box(M + bw + gap, y, bw, "세금+FSC (2인)", won(L.tax) + "원", INK);
+      } else {
+        box(M, y, innerW, "운임 · 세금+FSC (2인)", "확인 필요", AMBER);
+      }
+      y += boxH + gap;
+      box(M, y, bw, "위탁수하물", L.bag, INK);
+      box(M + bw + gap, y, bw, "발권 형태", L.ticket, INK);
+      y += boxH + 28;
+
+      // flight panels
+      const legPanel = (yTop, label, info) => {
+        const PAD = 28;
+        const maxW = innerW - PAD * 2;
+        const items = [];
+        (info.legs || []).forEach((l) => {
+          const s = shareLegLine(l);
+          const isRaw = !!l.raw;
+          items.push({ lines: shareWrapLines(ctx, s, maxW), font: isRaw ? F(700, 30) : F(700, 36), color: INK, lh: isRaw ? 42 : 48, gapTop: 0 });
+        });
+        if (info.lays && info.lays.length) {
+          info.lays.forEach((l, i) => {
+            const s = l.text + (l.tag ? " (" + l.tag + ")" : "");
+            const col = l.tag === "촉박" ? RED : (l.tag === "여유" ? GREEN : "#2C4A7C");
+            items.push({ lines: shareWrapLines(ctx, s, maxW), font: F(700, 30), color: col, lh: 42, gapTop: i === 0 ? 8 : 1 });
+          });
+        } else if (info.direct && info.legs && info.legs.length) {
+          items.push({ lines: ["직항 · 무환승"], font: F(700, 30), color: GREEN, lh: 42, gapTop: 8 });
+        }
+        const headH = 46;
+        let contentH = 14;
+        items.forEach((it) => { contentH += it.gapTop + it.lines.length * it.lh; });
+        const totalH = PAD + headH + contentH + PAD - 8;
+        if (draw) {
+          ctx.fillStyle = PANEL;
+          shareRoundRect(ctx, M, yTop, innerW, totalH, 20);
+          ctx.fill();
+          ctx.strokeStyle = LINE;
+          ctx.lineWidth = 2;
+          shareRoundRect(ctx, M, yTop, innerW, totalH, 20);
+          ctx.stroke();
+        }
+        // header row: pill + date + duration
+        const pillFont = F(800, 28);
+        const pillW = tw(label, pillFont) + 40;
+        if (draw) {
+          ctx.fillStyle = NAVY;
+          shareRoundRect(ctx, M + PAD, yTop + PAD, pillW, headH, 12);
+          ctx.fill();
+        }
+        tx(label, M + PAD + pillW / 2, yTop + PAD + 33, pillFont, "#FFFFFF", "center");
+        const depDate = (info.legs && info.legs[0] && info.legs[0].depDate) || "";
+        if (depDate) tx(depDate, M + PAD + pillW + 16, yTop + PAD + 33, F(700, 30), QUIET);
+        if (info.dur) tx(info.dur, W - M - PAD, yTop + PAD + 33, F(700, 30), QUIET, "right");
+        // items
+        let cy = yTop + PAD + headH + 14;
+        items.forEach((it) => {
+          cy += it.gapTop;
+          it.lines.forEach((ln) => {
+            tx(ln, M + PAD, cy + 34, it.font, it.color);
+            cy += it.lh;
+          });
+        });
+        return yTop + totalH;
+      };
+      y = legPanel(y, "가는편", L.out) + 16;
+      y = legPanel(y, "오는편", L.inn) + 30;
+
+      // footer
+      if (draw) {
+        ctx.fillStyle = LINE;
+        ctx.fillRect(M, y, innerW, 2);
+      }
+      y += 30;
+      tx((L.updatedAt ? L.updatedAt + " 기준 · " : "") + L.sourceText, M, y + 24, F(600, 26), QUIET);
+      tx("jsooik-coder.github.io/flight", W - M, y + 24, F(700, 26), BLUE, "right");
+      y += 24 + 18;
+      const urlFont = F(600, 23);
+      let urlLines = [];
+      if (tw(L.url, urlFont) <= innerW) urlLines = [L.url];
+      else {
+        const cut = L.url.indexOf("&route=");
+        if (cut > 0 && tw(L.url.slice(cut + 1), urlFont) <= innerW) urlLines = [L.url.slice(0, cut), L.url.slice(cut + 1)];
+        else urlLines = shareWrapLines(ctx, L.url, innerW);
+      }
+      urlLines.forEach((ln) => {
+        tx(ln, M, y + 22, urlFont, FAINT);
+        y += 34;
+      });
+      return y + 24;
+    }
+
+    function renderShareCanvas(r, trip) {
+      const L = shareLines(r, trip);
+      const mc = document.createElement("canvas");
+      mc.width = 1080;
+      mc.height = 16;
+      const mctx = mc.getContext("2d");
+      const H = Math.ceil(drawShareCard(mctx, L, false));
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, 1080, H);
+      drawShareCard(ctx, L, true);
+      return canvas;
+    }
+
+    function showShareImage(url, name) {
+      const wrap = byId("shareImgWrap");
+      const img = byId("shareImg");
+      const save = byId("shareJpgSave");
+      if (img) img.src = url;
+      if (save) {
+        save.href = url;
+        save.setAttribute("download", name);
+        save.hidden = false;
+      }
+      if (wrap) {
+        wrap.hidden = false;
+        try { wrap.scrollIntoView({ block: "nearest" }); } catch (e) {}
+      }
+    }
+
+    function shareByJpg() {
+      const ctx = shareRouteId ? findShareContext(shareRouteId) : null;
+      if (!ctx) return;
+      const r = ctx.route;
+      const trip = ctx.trip;
+      let canvas = null;
+      try { canvas = renderShareCanvas(r, trip); }
+      catch (e) { shareToast("이미지를 만들지 못했어요"); return; }
+      const name = "flight-" + String(r.id || "route") + ".jpg";
+      const finish = (blob) => {
+        if (!blob) { shareToast("이미지를 만들지 못했어요"); return; }
+        if (shareObjUrl) { try { URL.revokeObjectURL(shareObjUrl); } catch (e) {} }
+        shareObjUrl = URL.createObjectURL(blob);
+        showShareImage(shareObjUrl, name);
+        if (!IS_APP_PAGE && typeof File === "function" && typeof navigator.share === "function" && typeof navigator.canShare === "function") {
+          let file = null;
+          let can = false;
+          try {
+            file = new File([blob], name, { type: "image/jpeg" });
+            can = !!navigator.canShare({ files: [file] });
+          } catch (e) { can = false; }
+          if (can && file) {
+            navigator.share({ files: [file], title: shareTitle(r, trip) }).then(() => {
+              shareToast("이미지 공유 창을 열었어요");
+            }).catch(() => {
+              const a = byId("shareJpgSave");
+              if (a) {
+                try { a.click(); shareToast("JPG 이미지 저장됨"); } catch (e2) {}
+              }
+            });
+            return;
+          }
+        }
+        if (!IS_APP_PAGE) {
+          const a = byId("shareJpgSave");
+          if (a) {
+            try { a.click(); shareToast("JPG 이미지 저장됨"); return; } catch (e3) {}
+          }
+        }
+        shareToast(IS_APP_PAGE ? "이미지 미리보기 생성됨 · 아래 저장 버튼을 눌러 주세요" : "아래 저장 버튼을 눌러 이미지를 저장해 주세요");
+      };
+      if (typeof canvas.toBlob === "function") {
+        canvas.toBlob(finish, "image/jpeg", 0.92);
+      } else {
+        try {
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
+          const bin = atob(dataUrl.split(",")[1]);
+          const arr = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          finish(new Blob([arr], { type: "image/jpeg" }));
+        } catch (e4) { shareToast("이미지를 만들지 못했어요"); }
+      }
+    }
+
+    // ── 딥링크: ?trip=LIS&route=<id> → 해당 도시 탭 전환 · 카드 자동 펼침 · 스크롤 ──
+    function applyDeepLink() {
+      if (deepLinkDone) return;
+      let tripCode = "";
+      let routeId = "";
+      try {
+        const sp = new URLSearchParams(String(location.search || ""));
+        tripCode = String(sp.get("trip") || "").trim().toUpperCase();
+        routeId = String(sp.get("route") || "").trim();
+      } catch (e) {
+        deepLinkDone = true;
+        return;
+      }
+      if (!tripCode && !routeId) { deepLinkDone = true; return; }
+      deepLinkDone = true;
+      const trips = Array.isArray(state.trips) ? state.trips : [];
+      if (!trips.length) return;
+      let target = null;
+      let route = null;
+      if (tripCode) {
+        target = trips.find((t) => String(t.destination || "").toUpperCase() === tripCode || String(t.id || "").toUpperCase() === tripCode) || null;
+      }
+      if (target && routeId) route = (target.routes || []).find((x) => x && x.id === routeId) || null;
+      if (routeId && !route) {
+        target = null;
+        for (let i = 0; i < trips.length; i++) {
+          const rr = (trips[i].routes || []).find((x) => x && x.id === routeId);
+          if (rr) { target = trips[i]; route = rr; break; }
+        }
+      }
+      if (!target) return;
+      if (routeId && !route) return;
+      if (state.active_trip_id !== target.id) {
+        state.active_trip_id = target.id;
+        rememberActiveTrip(state.active_trip_id);
+      }
+      let needFilter = "all";
+      if (route) {
+        const reg = route.region || "eu";
+        if (reg === "me" || reg === "cn") needFilter = reg;
+      }
+      activeFilter = needFilter;
+      document.querySelectorAll(".chip").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-filter") === needFilter));
+      });
+      calMonth = "";
+      setCityPanel("", false);
+      if (route) {
+        openIds.clear();
+        openIds.add(route.id);
+      }
+      renderAll();
+      if (route) {
+        accAfterLayout(() => {
+          const card = findRouteCard(route.id);
+          if (card && card.scrollIntoView) {
+            try { card.scrollIntoView({ behavior: "smooth", block: "start" }); }
+            catch (e) { card.scrollIntoView(true); }
+          }
+        });
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      const t = e.target;
+      if (!t || !t.closest) return;
+      const btn = t.closest(".acc-share");
+      if (!btn) return;
+      e.stopPropagation();
+      openShareSheet(btn.getAttribute("data-share-id"));
+    });
+
+    const shareOverlayEl = byId("shareOverlay");
+    if (shareOverlayEl) {
+      const sb = byId("shareBackdrop");
+      if (sb) sb.addEventListener("click", closeShareSheet);
+      const sc = byId("shareClose");
+      if (sc) sc.addEventListener("click", closeShareSheet);
+      const ub = byId("shareUrlBtn");
+      if (ub) ub.addEventListener("click", shareByUrl);
+      const jb = byId("shareJpgBtn");
+      if (jb) jb.addEventListener("click", shareByJpg);
+      const tb = byId("shareTxtBtn");
+      if (tb) tb.addEventListener("click", shareByText);
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const ov = byId("shareOverlay");
+        if (ov && !ov.hidden) closeShareSheet();
+      }
+    });
+
     function renderRoutes() {
       const list = byId("routeList");
       const trip = tripNow();
@@ -3222,7 +4133,10 @@
             legCardHtml(r, "out", trip) +
             legCardHtml(r, "in", trip) +
             tipHtml + histHtml +
-            '<button type="button" class="acc-close acc-close-card" data-acc-close>▲ 닫기</button>' +
+            '<div class="acc-actions">' +
+              '<button type="button" class="acc-share" data-share-id="' + escHtml(r.id) + '" aria-haspopup="dialog" aria-controls="shareOverlay" aria-label="이 일정 공유하기">📤 공유</button>' +
+              '<button type="button" class="acc-close acc-close-card" data-acc-close>▲ 닫기</button>' +
+            '</div>' +
             '</div>';
         }
         return '<article class="route-card st-' + status + (isOpen ? ' open' : '') + '" data-id="' + escHtml(r.id) + '" tabindex="0" role="button" aria-expanded="' + isOpen + '">' +
@@ -4194,6 +5108,7 @@
         loadFailed = false;
         renderAll();
         setStatus(STATUS_DEFAULT, false);
+        applyDeepLink();
       } catch (e) {
         loadFailed = true;
         setStatus(`⚠️ 데이터를 불러오지 못했어요 (${e.message}) — 새로고침을 눌러 다시 시도해 주세요.`, true);
