@@ -1340,19 +1340,39 @@
       justify-content: center;
       gap: 4px;
       margin-top: 8px;
-      min-height: 46px;
-      padding: 8px 12px;
+      min-height: 54px;
+      padding: 10px 12px;
       border: 1px solid var(--down);
       border-radius: 10px;
       background: var(--down-bg);
       color: var(--down);
-      font-size: 12.5px;
+      font-size: 14.5px;
       font-weight: 800;
+      letter-spacing: -.01em;
       text-decoration: none;
       text-align: center;
       -webkit-tap-highlight-color: transparent;
     }
     .sh-save:active { transform: scale(.985); }
+    .sh-hint { margin: 9px 0 0; font-size: 11.5px; font-weight: 700; color: var(--text); line-height: 1.5; overflow-wrap: anywhere; }
+    .sh-manual {
+      display: block;
+      width: 100%;
+      min-height: 96px;
+      margin: 9px 0 0;
+      padding: 9px 10px;
+      border: 1px solid var(--rc-border);
+      border-radius: 10px;
+      background: var(--rc-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.5;
+      resize: vertical;
+      -webkit-user-select: text;
+      user-select: text;
+    }
     .sh-note { margin: 9px 0 0; font-size: 10.5px; font-weight: 600; color: var(--quiet); line-height: 1.45; overflow-wrap: anywhere; }
     .sh-toast {
       position: fixed;
@@ -1361,11 +1381,11 @@
       transform: translate(-50%, -8px);
       z-index: 1400;
       max-width: calc(100vw - 32px);
-      padding: 10px 16px;
+      padding: 11px 18px;
       border-radius: 999px;
       background: rgb(17 18 20 / .94);
       color: #FFFFFF;
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 800;
       letter-spacing: -.01em;
       line-height: 1.35;
@@ -1918,9 +1938,11 @@
       </div>
       <div class="sh-img-wrap" id="shareImgWrap" hidden>
         <img id="shareImg" alt="항공권 일정 카드 이미지 미리보기">
-        <a class="sh-save" id="shareJpgSave" href="#" download="flight.jpg" hidden>💾 JPG 이미지 저장 / 공유</a>
+        <a class="sh-save" id="shareJpgSave" href="#" download="flight.jpg" hidden>💾 JPG 이미지 저장</a>
       </div>
+      <p class="sh-hint" id="shareHint" hidden></p>
       <p class="sh-note" id="shareNote" hidden></p>
+      <textarea class="sh-manual" id="shareManual" readonly hidden rows="4" aria-label="공유 문구 직접 복사"></textarea>
       <button type="button" class="acc-close" id="shareClose">✕ 닫기</button>
     </section>
   </div>
@@ -3304,7 +3326,7 @@
       shareToastTimer = setTimeout(() => {
         el.classList.remove("show");
         shareToastTimer = 0;
-      }, 2400);
+      }, 3400);
     }
 
     function findShareContext(id) {
@@ -3507,12 +3529,45 @@
       }
     }
 
+    function setShareHint(text) {
+      const el = byId("shareHint");
+      if (!el) return;
+      if (text) {
+        el.textContent = text;
+        el.hidden = false;
+      } else {
+        el.textContent = "";
+        el.hidden = true;
+      }
+    }
+
+    function hideShareManual() {
+      const ta = byId("shareManual");
+      if (!ta) return;
+      ta.value = "";
+      ta.hidden = true;
+    }
+
+    function showShareManual(text) {
+      const ta = byId("shareManual");
+      if (!ta) return;
+      ta.value = text;
+      ta.hidden = false;
+      try { if (ta.scrollIntoView) ta.scrollIntoView({ block: "nearest" }); } catch (e) {}
+    }
+
     function openShareSheet(id) {
-      const ctx = findShareContext(id);
+      if (!id) return;
       const ov = byId("shareOverlay");
-      if (!ctx || !ov) return;
+      if (!ov) return;
+      // touchend 직후 합성 click 등으로 같은 시트가 중복 호출되는 것을 차단
+      if (!ov.hidden && shareRouteId === id) return;
+      const ctx = findShareContext(id);
+      if (!ctx) return;
       shareRouteId = id;
       resetShareImage();
+      setShareHint("");
+      hideShareManual();
       const prev = byId("sharePreview");
       if (prev) prev.innerHTML = sharePreviewHtml(ctx.route, ctx.trip);
       const badge = byId("shareBadge");
@@ -3535,7 +3590,7 @@
       ov.hidden = false;
       document.body.classList.add("brief-open");
       const c = byId("shareClose");
-      if (c) c.focus({ preventScroll: true });
+      if (c) { try { c.focus({ preventScroll: true }); } catch (e) {} }
     }
 
     function closeShareSheet() {
@@ -3543,6 +3598,8 @@
       if (!ov || ov.hidden) return;
       ov.hidden = true;
       resetShareImage();
+      setShareHint("");
+      hideShareManual();
       const b = byId("briefOverlay");
       const s = byId("sweepOverlay");
       if ((!b || b.hidden) && (!s || s.hidden)) document.body.classList.remove("brief-open");
@@ -3554,18 +3611,14 @@
           if (list[i].getAttribute("data-share-id") === rid) { back = list[i]; break; }
         }
       }
-      if (back) back.focus({ preventScroll: true });
+      if (back) { try { back.focus({ preventScroll: true }); } catch (e) {} }
     }
 
-    async function shareCopyText(text) {
+    // 동기 textarea + execCommand 복사 (삼성 브라우저·WebView에서 user gesture 안에서 즉시 끝남)
+    function shareCopyLegacy(text) {
+      let ta = null;
       try {
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-          await navigator.clipboard.writeText(text);
-          return true;
-        }
-      } catch (e) {}
-      try {
-        const ta = document.createElement("textarea");
+        ta = document.createElement("textarea");
         ta.value = text;
         ta.setAttribute("readonly", "");
         ta.style.position = "fixed";
@@ -3573,38 +3626,70 @@
         ta.style.left = "-9999px";
         ta.style.opacity = "0";
         document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        try { ta.setSelectionRange(0, ta.value.length); } catch (e2) {}
-        const ok = document.execCommand("copy");
-        document.body.removeChild(ta);
+        try { ta.focus({ preventScroll: true }); } catch (e0) { try { ta.focus(); } catch (e1) {} }
+        try { ta.select(); } catch (e2) {}
+        try { ta.setSelectionRange(0, ta.value.length); } catch (e3) {}
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (e4) { ok = false; }
         return !!ok;
-      } catch (e3) {
+      } catch (e5) {
         return false;
+      } finally {
+        if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
       }
+    }
+
+    function shareCopyText(text) {
+      if (shareCopyLegacy(text)) return Promise.resolve(true);
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          return Promise.race([
+            navigator.clipboard.writeText(text).then(() => true).catch(() => false),
+            new Promise((resolve) => setTimeout(() => resolve(false), 800))
+          ]);
+        }
+      } catch (e) {}
+      return Promise.resolve(false);
     }
 
     async function shareByUrl() {
       const ctx = shareRouteId ? findShareContext(shareRouteId) : null;
       if (!ctx) return;
-      const payload = { title: shareTitle(ctx.route, ctx.trip), text: shareText(ctx.route, ctx.trip, { withUrl: true }) };
+      const r = ctx.route;
+      const trip = ctx.trip;
+      const url = shareUrlFor(r, trip);
+      const summaryOnly = shareText(r, trip, { withUrl: false });
+      hideShareManual();
       if (typeof navigator.share === "function") {
         try {
-          await navigator.share(payload);
+          await navigator.share({ title: shareTitle(r, trip), text: summaryOnly, url: url });
           shareToast("공유 창을 열었어요");
           return;
-        } catch (e) {}
+        } catch (e) {
+          if (e && e.name === "AbortError") return; // 사용자가 공유 창을 닫음 → 조용히 유지
+        }
       }
-      const ok = await shareCopyText(payload.text);
-      shareToast(ok ? "링크+요약 복사됨" : "복사가 막혔어요 — 길게 눌러 직접 복사해 주세요");
+      const ok = await shareCopyText(summaryOnly + "\n" + url);
+      if (ok) {
+        shareToast("링크+요약 복사됨");
+        return;
+      }
+      showShareManual(summaryOnly + "\n" + url);
+      shareToast("복사가 막혔어요 — 아래 칸을 길게 눌러 직접 복사해 주세요");
     }
 
     async function shareByText() {
       const ctx = shareRouteId ? findShareContext(shareRouteId) : null;
       if (!ctx) return;
       const text = shareText(ctx.route, ctx.trip, { withUrl: false });
+      hideShareManual();
       const ok = await shareCopyText(text);
-      shareToast(ok ? "텍스트 복사됨" : "복사가 막혔어요 — 길게 눌러 직접 복사해 주세요");
+      if (ok) {
+        shareToast("텍스트 복사됨");
+        return;
+      }
+      showShareManual(text);
+      shareToast("복사가 막혔어요 — 아래 칸을 길게 눌러 직접 복사해 주세요");
     }
 
     // ── JPG 카드 이미지 (순수 Canvas · 외부 CDN 0 · 1080px 폭) ──
@@ -3893,58 +3978,77 @@
       }
     }
 
+    function shareJpgDataUrl(canvas) {
+      try {
+        const u = canvas.toDataURL("image/jpeg", 0.92);
+        if (u && u.indexOf("data:image/") === 0 && u.indexOf(",") > 0) return u;
+      } catch (e) {}
+      return "";
+    }
+
+    function shareDataUrlToBlob(dataUrl) {
+      try {
+        const cut = dataUrl.indexOf(",");
+        if (cut < 0) return null;
+        const bin = atob(dataUrl.slice(cut + 1));
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return new Blob([arr], { type: "image/jpeg" });
+      } catch (e) {
+        return null;
+      }
+    }
+
     function shareByJpg() {
       const ctx = shareRouteId ? findShareContext(shareRouteId) : null;
       if (!ctx) return;
       const r = ctx.route;
       const trip = ctx.trip;
+      hideShareManual();
       let canvas = null;
       try { canvas = renderShareCanvas(r, trip); }
       catch (e) { shareToast("이미지를 만들지 못했어요"); return; }
+      // 비동기 toBlob 콜백 대신 0ms 동기 toDataURL → 삼성 브라우저 user gesture 만료 회피
+      const dataUrl = shareJpgDataUrl(canvas);
+      if (!dataUrl) { shareToast("이미지를 만들지 못했어요"); return; }
       const name = "flight-" + String(r.id || "route") + ".jpg";
-      const finish = (blob) => {
-        if (!blob) { shareToast("이미지를 만들지 못했어요"); return; }
+      const blob = shareDataUrlToBlob(dataUrl);
+      let shownUrl = dataUrl;
+      if (blob) {
         if (shareObjUrl) { try { URL.revokeObjectURL(shareObjUrl); } catch (e) {} }
-        shareObjUrl = URL.createObjectURL(blob);
-        showShareImage(shareObjUrl, name);
-        if (!IS_APP_PAGE && typeof File === "function" && typeof navigator.share === "function" && typeof navigator.canShare === "function") {
-          let file = null;
-          let can = false;
-          try {
-            file = new File([blob], name, { type: "image/jpeg" });
-            can = !!navigator.canShare({ files: [file] });
-          } catch (e) { can = false; }
-          if (can && file) {
-            navigator.share({ files: [file], title: shareTitle(r, trip) }).then(() => {
+        try {
+          shareObjUrl = URL.createObjectURL(blob);
+          shownUrl = shareObjUrl;
+        } catch (e1) {
+          shareObjUrl = "";
+          shownUrl = dataUrl;
+        }
+      }
+      showShareImage(shownUrl, name);
+      setShareHint("미리보기 생성됨 — 카톡 창이 안 열리면 아래 저장 버튼을 누르거나 이미지를 길게 눌러 저장하세요");
+      // 같은 클릭 스택 안에서(동기) 파일 공유 호출
+      if (!IS_APP_PAGE && blob && typeof File === "function" && typeof navigator.share === "function" && typeof navigator.canShare === "function") {
+        let file = null;
+        let can = false;
+        try {
+          file = new File([blob], name, { type: "image/jpeg" });
+          can = !!navigator.canShare({ files: [file] });
+        } catch (e2) { can = false; }
+        if (can && file) {
+          let p = null;
+          try { p = navigator.share({ files: [file], title: shareTitle(r, trip) }); } catch (e3) { p = null; }
+          if (p && typeof p.then === "function") {
+            p.then(() => {
               shareToast("이미지 공유 창을 열었어요");
-            }).catch(() => {
-              const a = byId("shareJpgSave");
-              if (a) {
-                try { a.click(); shareToast("JPG 이미지 저장됨"); } catch (e2) {}
-              }
+            }).catch((err) => {
+              if (err && err.name === "AbortError") return; // 취소는 조용히 (자동 다운로드 금지)
+              shareToast("공유 창이 막혔어요 — 아래 [💾 JPG 이미지 저장] 버튼을 눌러 주세요");
             });
             return;
           }
         }
-        if (!IS_APP_PAGE) {
-          const a = byId("shareJpgSave");
-          if (a) {
-            try { a.click(); shareToast("JPG 이미지 저장됨"); return; } catch (e3) {}
-          }
-        }
-        shareToast(IS_APP_PAGE ? "이미지 미리보기 생성됨 · 아래 저장 버튼을 눌러 주세요" : "아래 저장 버튼을 눌러 이미지를 저장해 주세요");
-      };
-      if (typeof canvas.toBlob === "function") {
-        canvas.toBlob(finish, "image/jpeg", 0.92);
-      } else {
-        try {
-          const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
-          const bin = atob(dataUrl.split(",")[1]);
-          const arr = new Uint8Array(bin.length);
-          for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-          finish(new Blob([arr], { type: "image/jpeg" }));
-        } catch (e4) { shareToast("이미지를 만들지 못했어요"); }
       }
+      shareToast("아래 [💾 JPG 이미지 저장] 버튼을 눌러 이미지를 저장해 주세요");
     }
 
     // ── 딥링크: ?trip=LIS&route=<id> → 해당 도시 탭 전환 · 카드 자동 펼침 · 스크롤 ──
@@ -4010,6 +4114,35 @@
       }
     }
 
+    // ── 삼성 브라우저 호환 탭 바인딩: click + touchend(손가락 이동 12px 미만) 둘 다 받고, 같은 버튼 중복은 450ms 가드 ──
+    function bindShareTap(el, handler) {
+      if (!el || typeof handler !== "function") return;
+      let sx = 0, sy = 0, st = 0, moved = false, last = 0;
+      const fire = (e) => {
+        const now = Date.now();
+        if (now - last < 450) return;
+        last = now;
+        try { handler(e); } catch (err) {}
+      };
+      el.addEventListener("touchstart", (e) => {
+        const t = e.touches && e.touches[0];
+        if (!t) return;
+        sx = t.clientX; sy = t.clientY; st = Date.now(); moved = false;
+      }, { passive: true });
+      el.addEventListener("touchmove", (e) => {
+        const t = e.touches && e.touches[0];
+        if (!t) return;
+        if (Math.abs(t.clientX - sx) > 12 || Math.abs(t.clientY - sy) > 12) moved = true;
+      }, { passive: true });
+      el.addEventListener("touchend", (e) => {
+        if (moved || Date.now() - st > 900) return;
+        if (e.cancelable) e.preventDefault(); // 뒤따르는 합성 click 중복·오버레이 오클릭 차단
+        fire(e);
+      }, { passive: false });
+      el.addEventListener("click", fire);
+    }
+
+    // 문서 위임 리스너(안전망): 직접 리스너가 붙지 않은 경우에도 열리도록 유지 (openShareSheet는 중복 호출에 안전)
     document.addEventListener("click", (e) => {
       const t = e.target;
       if (!t || !t.closest) return;
@@ -4023,14 +4156,10 @@
     if (shareOverlayEl) {
       const sb = byId("shareBackdrop");
       if (sb) sb.addEventListener("click", closeShareSheet);
-      const sc = byId("shareClose");
-      if (sc) sc.addEventListener("click", closeShareSheet);
-      const ub = byId("shareUrlBtn");
-      if (ub) ub.addEventListener("click", shareByUrl);
-      const jb = byId("shareJpgBtn");
-      if (jb) jb.addEventListener("click", shareByJpg);
-      const tb = byId("shareTxtBtn");
-      if (tb) tb.addEventListener("click", shareByText);
+      bindShareTap(byId("shareClose"), closeShareSheet);
+      bindShareTap(byId("shareUrlBtn"), shareByUrl);
+      bindShareTap(byId("shareJpgBtn"), shareByJpg);
+      bindShareTap(byId("shareTxtBtn"), shareByText);
     }
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
@@ -4176,6 +4305,13 @@
             toggle();
           }
         });
+        const shareBtn = el.querySelector(".acc-share");
+        if (shareBtn) {
+          bindShareTap(shareBtn, (ev) => {
+            if (ev && ev.stopPropagation) ev.stopPropagation();
+            openShareSheet(shareBtn.getAttribute("data-share-id"));
+          });
+        }
       });
       list.querySelectorAll(".hist").forEach((d) => {
         d.addEventListener("click", (e) => e.stopPropagation());
